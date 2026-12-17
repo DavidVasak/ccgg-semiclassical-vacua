@@ -1,0 +1,14 @@
+A=+0.0900 r_h=0.831947 |F|=7.9e-08 M=0.400013 kappa=0.624916 68s
+A=+0.1030 failed (|F|=1.5e-06), halving step
+A=+0.0965 r_h=0.834263 |F|=1.2e-08 M=0.399730 kappa=0.625269 88s
+A=+0.1050 r_h=0.837345 |F|=3.6e-08 M=0.399322 kappa=0.625765 68s
+A=+0.1159 failed (|F|=2.2e-03), halving step
+A=+0.1104 failed (|F|=8.3e-07), halving step
+A=+0.1077 r_h=0.838365 |F|=8.5e-08 M=0.399179 kappa=0.625935 81s
+A=+0.1113 r_h=0.839704 |F|=9.2e-09 M=0.398987 kappa=0.626164 77s
+A=+0.1159 r_h=0.841469 |F|=2.4e-08 M=0.398722 kappa=0.626474 70s
+A=+0.1219 failed (|F|=4.0e-04), halving step
+A=+0.1189 r_h=0.842630 |F|=4.7e-08 M=0.398541 kappa=0.626684 103s
+A=+0.1228 failed (|F|=1.4e-06), halving step
+A=+0.1209 failed (|F|=4.0e-05), halving step
+done

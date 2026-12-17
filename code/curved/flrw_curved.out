@@ -1,0 +1,20 @@
+Warning, (in anonymous procedure within FieldStrengths) `j` is implicitly
+declared local |../_maple/ccgg_core.mpl:27|
+Warning, (in anonymous procedure within FieldStrengths) `k` is implicitly
+declared local |../_maple/ccgg_core.mpl:29|
+Warning, (in Invariants) `i` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `j` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `m` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `nu` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `al` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `be` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+torsion of the Levi-Civita configuration (U = a'/n, W = 0) vanishes: true
+reduced density free of chi and theta: true
+L(K0) - L(3.4) = -3/a(t)^4*K0^2*g1+(-6*(U(t)-W(t))*(U(t)+W(t))/a(t)^4*g1+3*Mp^2/a(t)^2)*K0
+guess U^2 -> U^2 + K0 in the non-derivative terms only: difference -12/a(t)^4*K0*W(t)^2*g1

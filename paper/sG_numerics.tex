@@ -1,0 +1,701 @@
+%---------------------------------------------------------------------
+\section{Numerical construction of the black holes}
+\label{app:numerics}
+
+This appendix explains how the black holes of Sec.~\ref{sec:hairy} were computed
+and how far the numbers can be trusted. The construction is a standard one for
+static solutions with two horizons, but several steps need care in CCGG, and we
+describe them in the order in which they are carried out (Fig.~\ref{fig:shooting}).
+
+\paragraph{The two horizons.} A static black hole in a universe with a positive
+cosmological term has two horizons, the zeros of $h = g_{vv}$. The black-hole
+horizon $r_h$ is the inner one. The cosmological horizon $r_c > r_h$ is the outer
+one, the distance beyond which the expansion carries everything away from a
+static observer faster than light could return. For Schwarzschild-de Sitter,
+$h = 1 - 2GM/r - \lambda r^2/3$, and $r_h$ and $r_c$ are the two positive roots of
+$h = 0$. Between them $r$ is a spatial coordinate and a static observer can
+exist. The black hole is computed in this region.
+
+\paragraph{The construction in equations.} With the ten quantities $y(r)$ defined
+below, the field equations become a first-order system $y' = f(r, y; \lambda)$.
+Near each horizon $r_*$, $r_* = r_h$ or $r_c$, the solution that is regular there
+is a power series $y = Y_*(r; w_*)$ whose free coefficients $w_*$ are the
+parameters of the regular solutions. The construction solves
+\begin{equation}
+  F(w_h, w_c, \lambda) := \Lambda_B\,\Phi_{h\to m}\bigl[Y_h(r_h + \delta_h; w_h)\bigr]
+  - \Phi_{c\to m}\bigl[Y_c(r_c - \delta_c; w_c)\bigr] = 0 ,
+  \label{eq:matchF}
+\end{equation}
+where $\Phi_{h\to m}$ and $\Phi_{c\to m}$ denote the numerical integration of
+$y' = f$ from a point $\delta_h$ outside $r_h$, respectively $\delta_c$ inside $r_c$,
+to the matching radius $r_m$, and $\Lambda_B$ is the change of frame between the two
+halves described below. The ten components of $F$ are the matching conditions,
+and Newton's method adjusts $w_h$, $w_c$ and, where needed, $\lambda$ until $F$
+vanishes. The following paragraphs describe each ingredient.
+
+
+\paragraph{Unknowns and equations.} The solution consists of six functions of
+$r$, the metric functions $h$ and $\sigma$ of the frame (\ref{eq:EFframe}) and the
+connection functions $a_1$, $a_2$, $P$ and $Q$. They obey the nine reduced
+Euler-Lagrange equations of the parity-even sector, four from the vierbein, one
+from the areal radius and four from the connection. The equations contain $h$,
+$a_1$, $P$ and $Q$ up to second derivatives and $\sigma$ and $a_2$ up to first
+derivatives. We collect the ten quantities
+$y = (h, h', \sigma, a_1, a_1', a_2, P, P', Q, Q')$ and the six highest derivatives
+$z = (h'', \sigma', a_1'', a_2', P'', Q'')$. The equations are linear in $z$, so that
+at each radius they form nine linear equations $M(r, y)\,z = -b(r, y)$ for six
+unknowns. The system is overdetermined but consistent, because three combinations
+of the equations are constraints that follow from the others through the Noether
+identities (Sec.~\ref{sec:reduction}). We solve for $z$ by least squares, which
+turns the field equations into ten first-order equations $y' = f(r, y)$. As a
+check we evaluated all nine equations along a computed solution. They hold to
+$1.6\times10^{-9}$, while their individual terms are of order $40$.
+
+\paragraph{Why the horizons need special treatment.} At a horizon $h = 0$. The
+matrix $M$ then loses rank, because the highest derivatives are multiplied by
+factors that contain $h$. A horizon is therefore a singular point of the
+equations. A generic solution that reaches it is singular there, like
+$\ln(r - r_h)$, and the regular solutions form only a subfamily. One cannot simply
+start the integration at the horizon. Instead we represent the solution near each
+horizon $r_*$ by a power series,
+\begin{equation}
+  y_f(r) = \sum_{n=0}^{N} c_{fn}\left(\frac{r - r_*}{\rho}\right)^{n} ,
+  \label{eq:series}
+\end{equation}
+for each of the six functions $f$. The scale $\rho$ is chosen of the order of the
+radius of convergence, so that the scaled coefficients $c_{fn}$ are of comparable
+size. Inserting the series into the nine equations and expanding each equation in
+powers of $r - r_*$, all coefficients up to the order $N - 1$ must vanish.
+
+\paragraph{How the series coefficients are computed.} Expanding the long
+equations symbolically would be slow. We use instead that the Taylor
+coefficients of an analytic function are its Fourier coefficients on a circle.
+Each equation is evaluated at the $K = 4(N + 1)$ complex radii
+$r_* + \rho\,\mathrm{e}^{2\pi\mathrm{i}k/K}$, and a discrete Fourier transform
+returns its scaled Taylor coefficients to machine precision. The conditions on
+the $c_{fn}$ are then solved by Newton's method to a residual of about $10^{-11}$.
+
+Not all coefficients are fixed by the equations. Order by order, a few remain
+free, and these free coefficients are the parameters of the regular solutions
+near the horizon. Their number was determined beforehand by exact linear algebra
+(Sec.~\ref{sec:hairy}). At the black-hole horizon we impose $h(r_h) = 0$ and keep
+as free the first-order coefficients of $\sigma$, $a_1$, $a_2$ and $Q$. Together
+with $r_h$, which we choose, these are the five parameters. At the cosmological
+horizon we impose $h(r_c) = 0$ and keep as free the first-order coefficients of
+$h$, $a_1$ and $a_2$, the value of $P$, and the position $r_c$ itself. All other
+coefficients follow from the equations. We use the order $N = 12$, the scale
+$\rho = 0.4\,r_h$ at the black-hole horizon and $\rho = 0.12\,\Mp^{-1}$ at the
+cosmological horizon. The coefficients then decrease by a factor of about 2 and
+20 per order, respectively. The series is used only out to $0.2\rho$ from the
+horizon, where the neglected terms are below $10^{-10}$.
+
+\paragraph{Two frames.} The frame (\ref{eq:EFframe}) with $\sigma > 0$ follows
+ingoing light rays and is regular at the black-hole horizon, the one with
+$\sigma < 0$ follows outgoing light rays and is regular at the cosmological
+horizon. No single frame of this form is regular at both. Between the horizons
+both are regular, and they are related by a local Lorentz boost with the
+rapidity $\ln h$ together with a reversal of the null direction. In terms of the
+outgoing functions the ingoing ones are
+\begin{equation}
+\begin{aligned}
+  \sigma_{\mathrm{in}} &= -\sigma , \qquad a_{1,\mathrm{in}} = -a_1 , \qquad
+  a_{2,\mathrm{in}} = \frac{2a_1\sigma_{\mathrm{in}} - a_2h - h'}{h} , \\
+  P_{\mathrm{in}} &= P\cosh\ln h + Q\sinh\ln h , \qquad
+  Q_{\mathrm{in}} = -P\sinh\ln h - Q\cosh\ln h ,
+\end{aligned}
+\label{eq:frameconv}
+\end{equation}
+with $h$ unchanged. The factors $1/h$ show why the conversion can only be made
+away from the horizons.
+
+\paragraph{Integration and matching.} From the series at $r_h + 0.2\rho$ we
+integrate $y' = f(r, y)$ outward, and from the series at $r_c - 0.2\rho$ inward,
+both to the matching radius $r_m = 1.0\,\Mp^{-1}$. We use the explicit
+Runge-Kutta method of order eight by Dormand and Prince with step-size control
+\cite{Hairer1993} and the relative tolerance $10^{-12}$. At $r_m$ the outer half
+is converted with \eq{eq:frameconv}, and the difference of the ten components of
+$y$ is the matching residual $R$. The unknowns are the four free coefficients at
+$r_h$, the position $r_c$ and the four free coefficients at $r_c$, nine in all.
+Two of the ten matching conditions follow from the others through the
+constraints. One combination of the unknowns is the rescaling of time, which
+changes $h$ and $\sigma$ by constant factors together with a compensating boost
+of the frame, and leaves $R$ unchanged. We fix it by $\sigma(r_h) = 1$. Eight
+independent conditions then constrain eight unknowns, and at given $\lambda$ and
+$r_h$ the solutions are isolated, as the parameter count says.
+
+\paragraph{Newton's method.} We describe a solution by its departure
+$w = u - u_{\mathrm{SdS}}(\lambda)$ from the data $u_{\mathrm{SdS}}$ of
+Schwarzschild-de Sitter with the same $\lambda$ and $r_h$, and we treat $\lambda$
+as an unknown. To select a point on the branch we prescribe the numerical
+coordinate $\alpha = \hat v\cdot w$, the projection of $w$ on a fixed unit vector
+$\hat v$ along the zero mode. It is a
+convenient handle for the iteration but has no physical meaning by itself, and the
+main text uses the hair parameter $\chi$ of \eq{eq:chi} instead. The equations to
+solve are
+\begin{equation}
+  F(w, \lambda) = \bigl(R,\ \sigma(r_h) - 1,\ \hat v\cdot w - \alpha\bigr) = 0 ,
+\end{equation}
+twelve equations for ten unknowns, consistent for the reason given above. Each
+evaluation of $F$ requires two series solutions and two integrations and takes
+about two seconds on one processor core. Newton's method needs the Jacobian of
+$F$, which we compute by forward differences with the relative step $10^{-6}$ in
+the components of $w$. The step is the least-squares
+solution of the linearised equations. If it does not decrease the largest
+component of $F$, it is shortened to one half, one quarter or one tenth. After each accepted step the
+Jacobian is improved by Broyden's rank-one update \cite{Broyden1965}, and it is
+recomputed when the iteration stalls. A converged point takes between ten and
+eighty evaluations of $F$.
+
+\paragraph{Why $\lambda$ is hard to pin down.} Schwarzschild-de Sitter solves the
+equations for every $\lambda$, so that $F(0, \lambda) = 0$ for all $\lambda$, and
+the derivative $\partial F/\partial\lambda$ vanishes at $w = 0$. On the branch it
+grows in proportion to the hair, but it stays small. At $\alpha = 0.03$, i.e.\
+$\chi = -0.015\,\Mp$, we measured
+$|\partial F/\partial\lambda| \approx 5\times10^{-5}$. A residual $\epsilon$
+therefore leaves an error of about $\epsilon/(5\times10^{-5})$ in $\lambda$, i.e.\
+$2\times10^{-3}$ for $\epsilon = 10^{-7}$. If the iteration is stopped too early, the
+value of $\lambda$ is set by where the iteration happens to stop, not by the
+equations. We therefore iterate to
+$\epsilon \le 2\times10^{-9}$ for the branch in $\alpha$ and to
+$\epsilon \le 3\times10^{-8}$ for the scan in the horizon radius. For the same reason the finite-difference step in
+$\lambda$ must be large, $10^{-3}$, so that the change of $F$ stands out against
+the numerical noise of order $10^{-11}$. With a much smaller step the column of the
+Jacobian that belongs to $\lambda$ consists of noise, and the iteration stalls.
+
+\paragraph{Finding the bifurcation.} Linearised around Schwarzschild-de Sitter,
+the matching conditions with the gauge condition form an $11\times9$ matrix. A
+static perturbation that is regular at both horizons is a vector that this matrix
+annihilates, and its existence shows up as a vanishing smallest singular value.
+In practice this criterion is weak here. Because the hair changes the matching
+residual only a little, the smallest singular value is between $10^{-4}$ and
+$10^{-3}$ over a wide range of $\lambda$, and its minimum is shallow. The sign change
+of a minor of this matrix does not indicate a zero mode either when the matrix is
+nearly singular in another direction. We therefore locate the bifurcation from the
+branch itself. The branch points satisfy the straight line (\ref{eq:branchline}),
+and its value at $\chi = 0$ is $\lambda_b$. The vector $\hat v$ that defines
+$\alpha$ is the singular vector of the smallest singular value of this matrix at
+$\lambda = 0.259\,\Mp^2$. Any fixed vector with a non-zero overlap with the hair
+would serve. The coordinate $\alpha$ is related to the hair parameter by
+$\chi = -0.509\,\alpha\,\Mp$ for $r_h = 0.3\,\Mp^{-1}$, to within $10^{-3}$ along the
+computed branch.
+
+\paragraph{Following the branch.} Starting from a converged point, the next one
+is predicted by linear extrapolation from the two nearest computed points and
+then corrected by Newton's method. In $\alpha$ we used steps between $0.005$
+and $0.07$ at $r_h = 0.3\,\Mp^{-1}$. In the horizon radius we used steps of $0.005$ to
+$0.03\,\Mp^{-1}$ at fixed $\alpha = 0.03$, and we obtained $\lambda_b$ by
+subtracting $0.0244\,\chi/\Mp$, with the slope of \eq{eq:branchline}. Points whose residual stayed
+above $10^{-8}$ were recomputed from starting values of $\lambda$ shifted by
+$\pm0.006$. Both starting values led to the same $\lambda$ within
+$2\times10^{-6}$, much closer than the bound from the residual.
+
+\paragraph{Checks.} The construction reproduces Schwarzschild-de Sitter to
+$10^{-12}$ and vacuum B in its outgoing form exactly. For the most strongly
+haired solution, $\chi = 0.188\,\Mp$, we repeated the computation with the matching radius
+moved to $r_m = 0.7$ and $1.4\,\Mp^{-1}$ and with the order of the series raised
+to $N = 15$. The value of $\lambda$ changed by at most $2.2\times10^{-7}$.
+Quantities that depend on the normalisation of time, such as $h$ itself, were
+only compared through ratios that do not, such as $\kappa_h/\kappa_c$.
+
+\paragraph{Beyond the cosmological horizon.} The data at $r_c$ also determine the
+solution for $r > r_c$, where $h < 0$ and $r$ is a time coordinate. We integrated
+the outgoing equations from $r_c + 0.2\rho$ to $r = 150\,r_c$ with the relative
+tolerance $10^{-10}$. To measure the torsion there we use the effective vector
+torsion $\beta_{\mathrm{eff}} = 2\Delta P/(Hr^2)$ with the contortion
+$\Delta P = P - (h - 1)/2\sigma$ and $H = \sqrt{\lambda/3}$. For vacuum B the exact
+solution gives $\Delta P = \beta r(H^2r^2 + 2Hr + 2)/2(Hr + 1)$ with
+$\beta = \Hw - H$, so that $\beta_{\mathrm{eff}} \to \Hw - H$ at large $r$.
+
+\paragraph{Observables for test particles.} For Table~\ref{tab:probes} the
+solution was evaluated at 4000 radii and interpolated by cubic splines. The mass
+function follows from $h/\sigma^2$, the photon sphere from the zero of the
+derivative of $h/r^2$, and the static radius from the zero of $h'$. The reference
+values of Schwarzschild-de Sitter are $r_{\mathrm{ph}} = 3M$ and
+$r_{\mathrm{st}} = (3M/\lambda)^{1/3}$. As a check of the statement on circular orbits we
+computed the effective potential of timelike geodesics in Schwarzschild-de Sitter
+and found no stable circular orbit for the parameters of Table~\ref{tab:probes},
+and the known threshold $\lambda M^2 = 7.11\times10^{-4}$ when $\lambda$ is
+lowered.
+
+\paragraph{Thresholds of de Sitter space.} The squared masses of
+Fig.~\ref{fig:dsmasses} were obtained with the code of App.~\ref{app:flrw} at ten
+values of $\lambda$. On de Sitter space the two exponents of a massive multiplet
+add up to $-3H$. We identified the pairs by this property and took $m^2$ as their
+product. The straight lines (\ref{eq:dSlines}) reproduce all values within
+$5\times10^{-4}$, and the thresholds follow from their zeros.
+
+\paragraph{Asymptotically flat black holes in the modified theory.} For
+Sec.~\ref{sec:modbh} the equations were derived with the modified torsion term, and
+the same series and integration were used at the black-hole horizon. At
+$\lambda = 0$ the cosmological horizon is replaced by a condition at a large radius
+$R$. The perturbations of Schwarzschild obey the linear equations
+$\delta y' = J(r)\,\delta y$, with the Jacobian $J = \partial f/\partial y$ computed
+by central differences at 500 radii and interpolated by cubic splines. Three
+independent perturbations that are regular at the horizon and keep
+$\sigma(r_h) = 1$ were integrated to $R = r_h + 20\,\Mp^{-1}$. There they were
+projected on the three left eigenvectors of $J(R)$ that belong to the growing
+solutions. The determinant of the resulting $3\times3$ matrix changes sign where a
+combination of the perturbations has no growing part. Its zeros were located by
+bisection. They do not move when $R$ is increased to $r_h + 30\,\Mp^{-1}$. A zero
+was accepted only if the corresponding perturbation, integrated again, actually
+decays. The nonlinear branch was computed with the unknowns $\sigma_1$, $a_{1,1}$,
+$a_{2,1}$, $Q_1$ and $r_h$ and five conditions, the vanishing of the three growing
+parts at $R = r_h + 10\,\Mp^{-1}$, $\sigma(r_h) = 1$ and the prescribed value of a
+numerical coordinate along the branch, constructed like $\alpha$.
+As for $\lambda$ in Sec.~\ref{sec:hairy}, the bifurcation parameter $r_h$ is only
+weakly determined, and its finite-difference step is $10^{-3}$. The residuals are
+below $6\times10^{-8}$. The mass was obtained by fitting the mass function on
+$r_h + 4 \le r \le r_h + 10$ to $M + \sum_i c_i\,\mathrm{e}^{-m_ir}/r$ with the three
+masses $m_i$, and the asymptotic value of $\sigma$, which normalises the surface
+gravity, by the same kind of fit. In the stable de Sitter window the zero modes were
+located by the singular values of the linearised two-sided matching conditions,
+with the matching radius midway between the horizons.
+
+\paragraph{Reference state at large radius.} The growing parts at $R$ must be
+measured relative to a solution without hair. Schwarzschild with the same horizon
+radius and $\sigma = 1$ is not suitable, since a hairy black hole has a different
+mass and normalisation of time at that radius, and this difference would leak into
+the growing directions and bias the branch at strong hair. The
+reference at $R$ is Schwarzschild with the same mass function
+$m = \frac{R}{2}(1 - h/\sigma^2)$ and the same $\sigma$ as the solution at $R$, and
+the growing parts are those of the difference. All branch data of
+Sec.~\ref{sec:modbh} were recomputed in this way, with residuals below
+$10^{-7}$.
+
+\paragraph{Perturbations that depend on time.} For the stability analysis the
+reduced Lagrangian was derived for fields that depend on $v$ and $r$. Each field
+was written as its static value plus $\epsilon F(r)\,\mathrm{e}^{\Omega v}$, and
+the Euler-Lagrange equations were linearised in $\epsilon$. This gives nine linear
+equations for the six functions $F$, with coefficients that depend on $\Omega$,
+$\lambda$ and the background up to its second derivatives. The background
+equations hold to $10^{-16}$, and at $\Omega = 0$ the linear system reproduces the
+Jacobian of the static problem to $3\times10^{-10}$. One solution is known in
+closed form. A reparametrisation $v \to v + \epsilon\,\mathrm{e}^{\Omega v}$,
+combined with the boost that restores the form (\ref{eq:EFframe}) of the frame,
+changes the fields by $\delta h = -2h$, $\delta\sigma = -\sigma$,
+$\delta a_1 = -a_1 + \Omega$, $\delta a_2 = 0$, $\delta P = Q$ and $\delta Q = P$.
+It is pure gauge and is removed by the condition $\delta\sigma(r_h) = 0$. The
+linearised equations were derived twice, with SymPy for fixed couplings and with
+Maple for symbolic $g_1$ and $g_3$ (\texttt{code/tdep/tdep\_derive.mpl}). At
+$g_3 = \frac57\Mp^2$ and $3\Mp^2$ the two agree to $2\times10^{-15}$ at random
+arguments. The Maple form was used for the scan in $g_3$ of Sec.~\ref{sec:hairy}.
+For complex $\Omega$ the coefficient vectors of the regular and the outgoing
+solutions are complex, and the null spaces are taken from the complex singular
+value decomposition. For real $\Omega$ this reproduces the real computation.
+
+\paragraph{Regular solutions at the horizon.} At the black-hole horizon the
+exponents of the linear system are $0$, $-\Omega/\kappa_h$, $-1 - \Omega/\kappa_h$ and
+$-2 - \Omega/\kappa_h$. The last three belong to waves that leave the black hole and
+are singular on the future horizon for $\Omega > 0$. Among the solutions with
+exponent zero four are analytic for $\Omega > 0$, and five for $\Omega = 0$, where
+the static mass shift is added. We construct them by the series method of the
+static problem on a circle of radius $0.1\,r_h$ with 24 to 28 terms. The analytic
+solutions are fixed by prescribing the first derivatives of $\delta a_1$,
+$\delta a_2$ and $\delta Q$ at the horizon and by $\delta\sigma(r_h) = 0$. They then
+depend continuously on $\Omega$, and the determinant changes sign at a mode
+instead of only touching zero. For small $\Omega$ the outgoing solution
+$(r - r_h)^{-\Omega/\kappa_h}$ is nearly analytic, and separating it needs care. With
+a circle of radius $0.4\,r_h$ and 20 terms the rate of family 1 near $r_b$ came out
+$20$ per cent too low. With the settings above it is converged to $10^{-6}$ in the
+number of terms and in the radius, and rates down to $10^{-4}\,\Mp$ are resolved,
+as the linear approach of family 1 to zero at $r_b$ shows. The static zero mode
+$r_*$ was found by the singular values of the series system for static
+perturbations. The sixth smallest of them, which is of order $10^{-5}$ elsewhere,
+falls linearly to zero at $r_* = 3.306\,\Mp^{-1}$, for 20 and for 28 terms. The
+hairy backgrounds were evaluated from their own series on the circle and from the
+dense output of their integration elsewhere. The series of the background has
+13 terms and is accurate on the small circle only. On a circle of radius
+$0.4\,r_h$ its second derivatives err by up to $7\times10^{-2}$, which in a first
+attempt produced spurious modes.
+
+\paragraph{Conditions far away.} For $\lambda = 0$ the three growing Yukawa
+solutions must vanish at $R = r_h + 10\,\Mp^{-1}$, the end of the computed hairy
+background, or at $R = r_h + 30\,\Mp^{-1}$ for Schwarzschild. This gives a
+$3\times3$ determinant. Its rows are normalised by a fixed component of the left
+eigenvectors, so that the determinant is a smooth function of $\Omega$. Each zero
+was confirmed by an independent construction, the smallest singular value of the
+matching matrix built from the null space of the series, which falls by four to
+six orders of magnitude at a mode. For Schwarzschild-de Sitter the perturbation
+must instead be outgoing at the cosmological horizon. In the coordinate $v$ such a
+wave behaves like $(r_c - r)^{\Omega/\kappa_c}$, and the exponents of the linear
+system at $r_c$ are $0$ and $\Omega/\kappa_c - 2$, $\Omega/\kappa_c - 1$,
+$\Omega/\kappa_c$. The three outgoing solutions are therefore
+$(r_c - r)^{\Omega/\kappa_c - 2}$ times an analytic function. We compute this
+function by the series method after the power has been factored out, which leaves
+two negative powers in the equations that are included in the Fourier
+projection. The four regular solutions from the black-hole horizon and the three
+outgoing solutions from the cosmological horizon are integrated to the matching
+radius $\sqrt{r_hr_c}$. The seven vectors there are linearly dependent at a mode,
+which we detect by their smallest singular value. For the modified theory at
+$\lambda = 0.002\,\Mp^2$ this reproduces both families of the flat case. A mode of
+CCGG was accepted if the singular value at the minimum is at least fifty times
+smaller than nearby and if its position does not move when the number of terms or
+the matching radius is changed.
+
+\paragraph{An exact condition at infinity.} For Schwarzschild the condition of the
+previous paragraph removes the growing Yukawa solutions at a finite radius $R$ with
+the eigenvectors of the linear system at $R$. These eigenvectors are correct only up
+to terms of order $1/R$. For a real $\Omega$ the error does no harm, since the
+excluded solutions grow exponentially and dominate at $R$. For a complex $\Omega$
+whose imaginary part, the frequency, lies near or above the lightest mass, the
+excluded and the allowed solutions oscillate and grow or decay only slowly. The
+condition at $R$ then reflects part of an outgoing wave, the region inside $R$ acts
+as a resonator, and spurious modes appear whose positions move when $R$ is changed.
+We therefore impose the condition at infinity exactly, in four steps
+(\texttt{code/tdep/schw\_asym.py}).
+
+Firstly, three of the nine linear equations contain no second derivative. They are
+constraints, and the other six preserve them, which we checked to $10^{-11}$. The
+physical perturbations therefore form a seven-dimensional space, and we eliminate
+$\delta a_1$, $\delta a_1'$ and $\delta a_2$ with the constraints. Secondly, the
+reduced system for $Z = (\delta h, \delta h', \delta\sigma, \delta P, \delta P',
+\delta Q, \delta Q')$ has the form $Z' = B(r)Z$ with
+$B = B_0 + B_1/r + B_2/r^2 + \dots$ at large $r$. Far from the black hole spacetime is
+flat, and a massive field with mass $m$ and time dependence $\mathrm{e}^{\Omega v}$
+behaves like $\mathrm{e}^{-\Omega r \pm kr}$ with $k^2 = \Omega^2 + m^2$, since
+$v = t + r$ there. Accordingly the eigenvalues of $B_0$ are $-\Omega \pm k_j$ for the
+three multiplets with a spherically symmetric component, $0^+$, $1b$ and $2b$, with
+their masses from Sec.~\ref{sec:modflat}, and zero for the gauge solution. We checked
+this identification numerically at the example point, at T3 and T57 and for CCGG at
+the sample couplings. The eigenvalues of $B_0$ give back these masses to twelve
+digits, e.g.\ $m^2 = 0.386139$, $0.200571$ and $0.102273\,\Mp^2$ at T57. A mode
+must not contain the three solutions $\mathrm{e}^{(k_j - \Omega)r}$, where $k_j$ is
+the root with positive real part. For real $\Omega$ these are the growing Yukawa
+solutions. For complex $\Omega$ the condition is their continuation, and for a
+frequency above $m_j$ it means that the wave of that multiplet only leaves the black
+hole. Thirdly, instead of the four allowed solutions we use the adjoint equation
+$w' = -wB$ for row vectors $w$. For any solution $Z$ the product $wZ$ is constant,
+since $(wZ)' = -wBZ + wBZ = 0$. The three adjoint solutions that behave like
+$\mathrm{e}^{-(k_j - \Omega)r}$ give a product that is constant and decays at
+infinity for each allowed solution, so the product vanishes. A mode is therefore
+characterised exactly by
+\begin{equation}
+  w_j Z = 0, \qquad j = 1, 2, 3.
+  \label{eq:adjointcond}
+\end{equation}
+We compute the $w_j$ at $R = 100\,\Mp^{-1}$ (larger for $r_h > 4\,\Mp^{-1}$ and for small
+$|\Omega|$) from an expansion in powers of $1/r$
+whose coefficients follow recursively from those of $B$. The expansion is asymptotic.
+Its terms first decrease and then grow, and if it is stopped at the smallest term
+its error falls like $\mathrm{e}^{-\delta R}$, where $\delta$ is the smallest
+distance between an excluded and an allowed exponent. In our searches
+$\delta \ge 0.16\,\Mp$, except close to a mass, where $k_j$ and with it $\delta$ become
+small. From $R$ the $w_j$ are integrated inward. They grow inward faster than all
+other adjoint solutions, so the integration is stable if the three are kept
+orthonormal along the way. Fourthly, at $r_m = r_h + 2\,\Mp^{-1}$ they are combined
+with the three regular solutions from the horizon, and a mode is a zero of the
+$3\times3$ determinant of (\ref{eq:adjointcond}).
+
+The expansion started at $R$ and integrated inward agrees with the expansion started
+at $0.45R$ to better than $4\times10^{-5}$, and to $10^{-10}$ or better at $0.6R$.
+The real rates of the finite-radius method are reproduced to $10^{-6}$, e.g.\
+$\Omega = 0.11323698\,\Mp$ at the example point and $r_h = 2\,\Mp^{-1}$ for $R$
+between $60$ and $150\,\Mp^{-1}$ and $r_m$ between $r_h + 1$ and $r_h + 4\,\Mp^{-1}$,
+and $0.05181618\,\Mp$ at T3 and $r_h = 1.3\,\Mp^{-1}$. Two technical points matter.
+The elimination of $\delta a_1$, $\delta a_1'$, $\delta a_2$ fails where the
+constraints do not determine them, at points of the complex $r$ plane that move out
+to $|r| \approx 0.35/|\Omega|$ for small $\Omega$. The expansion is therefore made on
+a circle outside these points, and the inward integration uses the full ten
+components. And the smallest singular value of the matching matrix varies slowly
+with $\Omega$, so that a coarse grid does not show the modes as deep minima. We
+located them instead with Muller's method, which fits a parabola in the complex
+$\Omega$ plane through the determinant at the last three points and takes its nearest
+zero as the next point. It was started from every local minimum of the grid and from
+every second grid point, with grid spacings between $0.015$ and $0.04\,\Mp$, which gives
+about 215 to 265 starts for each black hole, and each run was confined to a disc of
+radius $0.25\,\Mp$ around its start.
+
+\paragraph{Wald entropy and mass.} The entropy (\ref{eq:Wald}) needs the
+derivative of the Lagrangian with respect to the curvature component
+$R^{01}{}_{01}$ at the horizon. For the reduced Lagrangian it is the sum of the
+Einstein-Hilbert part and $-8\rho^2R^{01}{}_{01}$ from the quadratic term, where
+$\rho = r$ is the areal radius. The first law along the branch was tested by
+central differences of $M$ and $S_{\mathrm W}$ between neighbouring points. The
+entropy at equal mass was obtained by integrating $\mathrm{d}M/T_H$ along the
+branch with a monotone cubic interpolation in $\chi$, which avoids the cancellation
+between the two terms of (\ref{eq:Wald}). The mass is read off from a least-squares
+fit of the far field, a constant plus the Yukawa tails of the three massive
+multiplets, on $r_h + 4 \le r \le r_h + 10$. For the error estimate of
+Sec.~\ref{sec:wald} the fit was repeated on $r_h + 3$ and $r_h + 6$ to $r_h + 10$
+and with a fourth Yukawa rate, and the interpolation with a cubic spline and an
+Akima spline. Two of the 28 points of the branch, whose outer integration did not
+reproduce the stored mass to $10^{-5}$ when repeated, were left out of this
+estimate.
+
+\paragraph{Full homogeneous system.} For Sec.~\ref{sec:ghosts} we wrote the
+Lagrangian of CCGG for a homogeneous but otherwise general tetrad $e^i{}_\mu(t)$ and
+connection $\omega_{ij\mu}(t)$ directly in code, with curvature, torsion and the
+three invariants of \eq{eq:L} evaluated numerically in the orthonormal frame. The
+local Lorentz invariance allows us to set $\omega_{ij0} = 0$, as the gauge
+invariance of electrodynamics allows $A_0 = 0$, and the freedom to choose the time
+and the spatial coordinates allows $e^i{}_0 = \delta^i_0$. This temporal gauge
+leaves the 12 components $e^i{}_a$ and the 18 components $\omega_{ija}$ as
+dynamical variables. The Euler-Lagrange equations follow by automatic
+differentiation, i.e.\ the computer differentiates the coded Lagrangian exactly by
+the chain rule, without symbolic algebra and without finite differences (JAX
+\cite{JAX2018}). The equations are linear in the accelerations, with a kinetic
+matrix that is invertible on every state considered. The equations of the gauge-fixed
+components, $\partial L/\partial e^i{}_0 = 0$ and $\partial L/\partial\omega_{ij0} = 0$,
+are the ten constraints, among them the Friedmann constraint. Under the constant
+rescaling $q \to sq$ of all variables with a spatial coordinate index the
+Lagrangian is homogeneous of degree three. In the variables $\tilde q = e^{-Ht}q$
+the equations are therefore autonomous, and every de Sitter state with Hubble rate
+$H$ is a fixed point. Initial data are projected onto the constraint surface by a
+minimum-norm Newton iteration, to $10^{-13}$, and integrated with DOP853 at
+relative tolerance $10^{-9}$. The constraints stay below $10^{-10}$ along every
+solution that returns to the state. Runs were stopped when a variable exceeded
+$10^3$ or the spatial tetrad became degenerate, and counted as undecided if they
+exhausted a budget of computing time. Data for which the homogeneous slices are not
+spacelike were discarded. The scripts are in \texttt{code/ghost}.
+
+\paragraph{Small black holes and other couplings.} For black holes much smaller
+than $L = \sqrt{g_1}/\Mp$ the surface gravity is large and the modes of interest lie at
+$\Omega \sim \kappa_h \gg \kappa_c$. Values of $\Omega$ with $\Omega/\kappa_c$
+within $2\times10^{-3}$ of an integer, where the outgoing exponents at $r_c$
+coincide with regular ones, were shifted by $0.3$ per cent. At the sample
+couplings the two fast modes were followed from larger black holes, and each was
+located by a bounded minimisation of the logarithm of the smallest singular value
+within $\pm6$ per cent of the extrapolated rate. At $r_h = 0.04$ and
+$0.08\,\Mp^{-1}$ they have singular values of $10^{-14}$ to $10^{-11}$ against
+$10^{-7}$ to $3\times10^{-6}$ at $\Omega$ shifted by $\pm6$ per cent. For $r_h = 0.3$
+and $0.8\,\Mp^{-1}$ the accepted modes pass the criterion above with margins of
+$10^3$ to $10^6$. Modes at other values of $g_3$ were computed with the equations
+for symbolic $g_3$ described above. A coarse scan in $\Omega$ does not suffice there,
+because the dips of the smallest singular value can be much narrower than the
+grid. The first scans at $g_3 = 3\Mp^2$, with 30 to 100 values of $\Omega$, missed the
+slow mode for this reason. Every candidate minimum was therefore refined on a fine
+grid, and the modes were followed in $g_3$ by continuation from known modes
+(\texttt{code/sds/g3\_scan.py}, \texttt{g3\_refine.py} and \texttt{mode\_track.py},
+the last also for complex $\Omega$). At $g_3 = 3\Mp^2$ the slow mode has
+$\Omega/\kappa_h = 0.0961$, $0.0925$ and $0.0906$ at $r_h = 0.08$, $0.04$ and
+$0.02\,\Mp^{-1}$.
+
+\paragraph{The small-hole limit.} By the scaling symmetry the limit $r_h/L \to 0$ is
+the limit $g_1 \to \infty$ at fixed $r_h = 2M$ with $\lambda = O(1/g_1) \to 0$, i.e.\
+Schwarzschild with a large curvature-squared coupling. We take it in the linearised
+radial equations, derived anew in Maple with symbolic $g_1$ and $g_3$
+(\texttt{code/sds/smallhole\_limit.mpl}), in four steps.
+
+\medskip
+Firstly, the flat directions. The curvature-squared term depends on the vierbein
+only through the metric and is a Yang-Mills action of the connection. Hence the
+trace of the vierbein equation and its antisymmetric part in the $(0,1)$ plane
+contain no $g_1$, which the derivation confirms for arbitrary fields. Around
+Schwarzschild the part of the linearised equations proportional to $g_1$ is
+annihilated by three families of perturbations with a free radial function each.
+The first is a boost of the connection alone, $\delta a_1 = -\partial_v\beta$,
+$\delta a_2 = -\beta'$, $\delta P = -\beta Q$, $\delta Q = -\beta P$. The second is a
+Weyl rescaling of the vierbein, returned to the gauge of \eq{eq:EFframe} by a radial
+diffeomorphism and a boost. The third is the direction $\delta a_1 = \alpha$, $\delta Q = -\delta P = \frac12 r^2\alpha'$,
+$\delta\sigma = 0$ with $\delta h$ of second order in $\alpha$, which has no symmetry
+behind it. The count of free functions in the local solutions, three, shows that
+there are no others. Along these directions the Einstein and torsion terms decide,
+which is why $g_3$ survives the limit.
+
+\medskip
+Secondly, a first-order system. Differential elimination (Maple's \texttt{rifsimp},
+which differentiates the equations and eliminates until every highest derivative
+is solved for and no hidden constraint is left) reduces
+the nine linearised equations for the six functions $\delta h$, $\delta\sigma$,
+$\delta a_1$, $\delta a_2$, $\delta P$, $\delta Q$ to
+\begin{equation}
+  Y' = M(r)\,Y , \qquad
+  Y = (\delta h, \delta\sigma, \delta a_1, \delta a_2, \delta P, \delta Q, \delta Q') ,
+  \label{eq:Ysystem}
+\end{equation}
+a system of order seven, as the count of regular and outgoing solutions at finite
+size requires (four and three). Its matrix depends on the coupling as
+$M = g_1 M_1 + M_0 + g_1^{-1}M_{-1} + O(g_1^{-2})$.
+
+\medskip
+Thirdly, the limit. The matrix $M_1 = v\,w^{\mathrm T}$ has rank one with
+$w^{\mathrm T}v = 0$, and the row $w^{\mathrm T}$ obeys
+$(w^{\mathrm T})' + w^{\mathrm T}M_0 = c\,w^{\mathrm T}$ with a scalar function $c(r)$.
+The combination $\phi = w^{\mathrm T}Y$ therefore obeys
+$\phi' = c\,\phi + g_1^{-1}w^{\mathrm T}M_{-1}Y + O(g_1^{-2})$, without a term of order
+$g_1$. It is not a fast mode but a small quantity, $\phi = \eta/g_1$, and in the
+variables $Y$ and $\eta$ the limit is regular,
+\begin{equation}
+  Y' = M_0\,Y + v\,\eta , \qquad \eta' = c\,\eta + w^{\mathrm T}M_{-1}Y , \qquad
+  w^{\mathrm T}Y = 0 .
+  \label{eq:smallholelimit}
+\end{equation}
+This is again a system of order seven. It contains only $\Omega r_h$ and $g_3/\Mp^2$,
+so that its modes are numbers $\Omega/\kappa_h$ that depend on $g_3$ alone.
+The derivation sets $\lambda = 0$, whereas in the stable windows $g_1\lambda$ is of
+order one, e.g.\ $g_1\lambda_c = 3(4\Mp^2 + g_3)/16$. Keeping $g_1\lambda$ fixed in the
+limit adds terms proportional to it to the matrix of \eq{eq:smallholelimit}, but the
+modes do not change. At $g_1\lambda = 1$, $2.6$ and $4\,\Mp^2$ the rates
+$\Omega/\kappa_h = 1.93031894$ ($g_3 = \frac57\Mp^2$), $0.08991264$ ($3\Mp^2$) and
+$0.73418863 + 0.33317197\,\mathrm{i}$ ($4\Mp^2$) agree with those at $\lambda = 0$ in
+all eight digits (\texttt{code/sds/smallhole\_limit\_lam.mpl}). In the static limit the
+boost equation (\ref{eq:betahyp}) is likewise unchanged
+(\texttt{code/sds/smallhole\_static\_lam.mpl}).
+
+\medskip
+Fourthly, the modes. At the horizon the exponents of \eq{eq:smallholelimit} are $0$
+four times, $-\Omega/\kappa_h$ and $-\Omega/\kappa_h - 1$ twice, so that four solutions
+are regular. At infinity three solutions decay as $\mathrm{e}^{-2\Omega r}$, i.e.\ they
+are outgoing, and four behave as powers of $r$. A mode is a zero of the $7\times7$
+determinant of the four regular and three outgoing solutions. The regular ones are
+Frobenius series, power series in $r - r_h$ multiplied by a power $(r - r_h)^s$, here
+with $s = 0$, whose Taylor coefficients we obtain by FFT on a circle around $r_h$,
+the outgoing ones are integrated inward from $r = r_h(3 + \ell)$, $\ell \ge 60$, where
+any start converges to them because they grow inward. Both are continued along the
+line $\mathrm{Im}\,r = 0.6\,r_h$ to avoid a point where the elimination is singular,
+$2\Omega r^2 - 4r + r_h = 0$, at which all solutions are regular, and matched at
+$r = (3 + 0.6\,\mathrm{i})\,r_h$. The zeros were found by the secant method on the
+determinant, Newton's method with the derivative replaced by the slope through the
+last two points, and accepted if the smallest singular value of the normalised matching
+matrix there lies at least three orders of magnitude below its value at
+$\Omega \pm 0.03\kappa_h$. Moving the matching point between $2.2$ and $4.5\,r_h$ and
+the line between $0.4$ and $0.9\,r_h$ changes the roots by less than $10^{-7}$. The
+rates were followed in $g_3$ in steps of $0.005$ to $0.05\,\Mp^2$, and above $8\,\Mp^2$ by factors $1.25$
+(\texttt{code/sds/smallhole\_modes.py}). A start at $\ell \le 3000$ limits this to
+$\mathrm{Re}\,\Omega \gtrsim 0.01\,\kappa_h$, because the outgoing solutions must
+outgrow the others over the distance $\ell$, which for small $\Omega$ grow inward
+like high powers of $1/r$. Near $\Omega = 0$ we therefore start the outgoing
+solutions at $\lvert r\rvert = 100/\Omega$ on the ray $\arg r = 0.08$, which passes
+the singular point near $r \approx 2/\Omega$, and integrate inward in geometric
+steps (\texttt{code/sds/smallhole\_static.py}). The roots do not change, to
+$10^{-9}$, when the start is moved to $50/\Omega$ or $200/\Omega$, and the modes can
+be followed down to $\Omega \approx 10^{-4}\,\kappa_h$.
+
+\medskip
+Fifthly, the static limit and the zero crossings. The elimination of the second
+step divides by $\Omega$ and does not hold at $\Omega = 0$. Repeated for static
+perturbations, it gives a system of order eight
+(\texttt{code/sds/smallhole\_static.mpl}). The additional solution is the change of the mass, $\delta h = -2\delta M/r$,
+which solves the static equations but not those with $\Omega \neq 0$. Now
+$M_1 = V\,W^{\mathrm T}$ has rank two, with $W^{\mathrm T}V = 0$ and
+$(W^{\mathrm T})' + W^{\mathrm T}M_0 = C\,W^{\mathrm T}$ for the diagonal matrix
+\begin{equation}
+  C = \mathrm{diag}\left(-\frac{2(g_3 - 2\Mp^2)}{g_3\,r} ,\ -\frac{5r - 3r_h}{r(r - r_h)}\right) ,
+  \label{eq:Cstatic}
+\end{equation}
+so that $\eta = g_1W^{\mathrm T}Y$ has two components and the limit is regular as in
+\eq{eq:smallholelimit}. Its second component is proportional to
+$g_1(\delta a_2 + \delta P' + \delta Q')/r^4$, i.e.\ to the part of order $1/g_1$ of a
+combination that vanishes in the limit. The static limit system has
+the following properties.
+\begin{itemize}
+\item Near the horizon every solution behaves as a power $(r - r_h)^s$ times a
+  power series, and the possible exponents are $s = 0$ six times, $-1$ and $-2$. Five
+  solutions are analytic there, i.e.\ ordinary power series in $r - r_h$, which is
+  what regularity of a static perturbation at the horizon requires. The sixth with
+  $s = 0$ contains $\ln(r - r_h)$. For every
+  $g_3$ two of the analytic ones are known exactly, the change of the mass and the
+  rescaling $v \to (1 + c)v$ together with the boost that restores the frame
+  (\ref{eq:EFframe}).
+\item At infinity, after a rescaling of the components by powers of $r$, the
+  solutions behave as $r^\nu$ with $\nu = 1$, $-1$, $-2$ (twice, the two exact
+  solutions), $-3$ (twice), $-4$ and $-6$, for every $g_3$.
+\item As $\Omega \to 0$ the three outgoing solutions tend to the static solutions
+  with $\nu = -6$ and $-4$ and to one combination of the change of the mass with a
+  solution of $\nu = -3$, the one in which $\eta_2$ falls off faster than $r^{-3}$. We
+  checked this at $g_3 = 0.5$ and $3\Mp^2$. Two spaces of solutions are compared
+  through their values at one radius, here $r = 20\,r_h$, as subspaces of the
+  space of all initial data. If every outgoing solution lies in the span of these
+  four, the largest angle between an outgoing solution and that span vanishes. It
+  falls in proportion to $\Omega$, to below $10^{-4}$ at $\Omega = 10^{-5}\kappa_h$. With the other
+  solution of $\nu = -3$, or with the rescaling of $v$ in place of the change of the
+  mass, it stays above $0.09$.
+\end{itemize}
+Since the change of the mass is analytic at the horizon, a rate passes through
+zero exactly where an analytic solution lies in the span of the solutions with
+$\nu = -6$ and $-4$, the solution of $\nu = -3$ just named, and the change of the
+mass. In general the five analytic solutions and the four with $\nu \le -3$ share
+one direction. The condition is then that it contains no
+component of the other solution with $\nu = -3$, one real equation in $g_3$. We
+solve it by integrating the analytic solutions outward from Frobenius series at
+$r_h$ and the decaying ones inward from $r = 10^8 r_h$ and matching at $3r_h$. Its
+roots for $0.15\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$ are $g_3 = 0.213831$, $0.358360$,
+$0.750132$ and $3.831646\,\Mp^2$, and they move by less than $2\times10^{-8}$ when the
+matching point and the start of the inward integration are changed. At the
+couplings (\ref{eq:g3tower}) the two sets share two directions, so that the
+condition holds without an equation. These couplings follow in closed form
+(\texttt{code/sds/smallhole\_tower.mpl}). On the subspace of the boosts of the
+connection, $\delta\sigma = \delta a_1 = 0$, $\delta Q = \beta r_h/2r$ and
+$\delta P = (2r - r_h)\,\delta Q/r_h$, which are $\delta P = -\beta Q$ and $\delta Q = -\beta P$ on
+Schwarzschild, the static limit system closes for every $g_3$. Differential
+elimination gives, in units $r_h = 1$, $\eta_1 = -2(r - 1)^2\eta_2$ and a first-order system for
+$\beta$ and $\eta_2$, and eliminating $\eta_2$ leaves
+\begin{equation}
+  g_3\,r^2(r - r_h)\,\beta'' + g_3\,r(2r - r_h)\,\beta'
+  - 2\left[g_3(r - r_h) - 2\Mp^2r_h\right]\beta = 0 ,
+  \label{eq:betaode}
+\end{equation}
+which becomes \eq{eq:betahyp} with $t = r_h/r$ and $\beta = t^2u$. Its Taylor
+coefficients $u = \sum_k c_kt^k$ obey
+$c_{k+1}/c_k = [(k + 2)^2 - 2 - 4\Mp^2/g_3]/(k + 1)(k + 4)$, so that the series
+breaks off after $t^n$ exactly at the couplings (\ref{eq:g3tower}). For $n \le 6$ the
+modes were inserted into all eight equations of the static limit system, and for
+$n \le 4$ they agree with the rational solutions found independently by a search
+for all rational solutions at fixed $g_3$. Following the modes with the far start
+described above confirms every root. The slow mode, for instance, has
+$\Omega/\kappa_h = 1.2\times10^{-4}$ at $g_3 = 3.830\,\Mp^2$ and
+$4.8\times10^{-5}$ at $3.831\,\Mp^2$ and vanishes at $3.8316458\,\Mp^2$. The other zeros, including those at $\frac47$ and
+$\frac27\,\Mp^2$, agree within $3\times10^{-6}$.
+
+\paragraph{Black holes inside vacuum B.} The black holes of Sec.~\ref{sec:hairy} whose
+static region carries the torsion of vacuum B are computed by multiple shooting.
+Between the horizon series at $r_h$ (ingoing frame) and the series at $r_c$ (outgoing
+frame) we place $15$ nodes on a geometric grid. The ten-component states at the nodes
+are unknowns, and so are the free series data at both horizons and $\lambda$. The
+equations are the jumps of the state across each segment, divided by the size of the
+state there, and $\sigma(r_h) = 1$. A single integration from one horizon to the
+other, as in the matching of the previous paragraphs, fails here, because torsion
+modes grow like powers of $r$ over the factor $r_c/r_h \approx 30$ and amplify any
+error by $10^3$ to $10^4$. On the last segment the solution is integrated inward in
+the outgoing frame and converted at the node, since in the ingoing frame the
+connection of B has a pole at $r_c$. The hair $\chi$ is held fixed and $\lambda$ is
+solved for, so that the branch is followed in $\chi$. The hair is a soft direction of
+the equations, with singular values of the Jacobian down to $10^{-7}$, so that the
+Jacobian is taken by central differences and the system is solved by Gauss-Newton
+steps with a singular value decomposition and a line search. Two things change along
+the branch and are followed. The radius of convergence of the horizon series shrinks
+with the hair, to about $r_h/(1 + 3\lvert\chi r_h\rvert)$, and the circle of the
+series is moved inward with it. The cosmological horizon moves, and the nodes are
+redistributed when it has moved by more than a few per cent. The construction
+reproduces Schwarzschild-de Sitter, returns to it from a guess with artificial
+hair, and reproduces the hairy black hole of Fig.~\ref{fig:branch} at
+$r_h = 0.3\,\Mp^{-1}$, $\chi = -0.0367\,\Mp$, with $\lambda$ within $4\times10^{-6}\,\Mp^2$.
+
+\paragraph{Radial modes on a numerical background.} The perturbation equations of
+the previous paragraphs hold for any static background. For a numerical background
+we take the horizon series near $r_h$, on a circle that stays inside its radius of
+convergence, and elsewhere a spline of the integrated solution. The four regular
+solutions at $r_h$ are obtained as before. At $r_c$ the series cannot be used, since
+the ingoing-frame connection of B has a pole there. Instead we start three random
+perturbations that satisfy the constraints near $r_c$ and integrate them inward,
+orthonormalising them at intermediate points. Integrated inward, the outgoing
+solutions grow like $e^{2\Omega r_*}$ relative to all others, so that the span of the
+three converges to the outgoing solutions. Both sets are matched at
+$r_m = \sqrt{r_h r_c}$. For the matching we use a determinant that is an analytic
+function of $\Omega$. Each set of solutions is normalised on fixed components, and
+seven fixed rows of the matrix of the seven solutions are taken. Its zeros are found
+by Muller's method, a secant method that fits a parabola through three points.
+On Schwarzschild-de Sitter ($g_3 = 10\,\Mp^2$, $r_h = 0.08$ and $0.1\,\Mp^{-1}$) the
+modes agree with those of the series at $r_c$ to seven digits.
+
+\paragraph{Rezzolla-Zhidenko coefficients.} For Sec.~\ref{sec:rz} the metric
+functions $N^2$ and $B$ of \eq{eq:EFtoRZ} were evaluated from the near-horizon
+series for $r < r_h + 0.2\rho$, from the integrated solution up to
+$R = r_h + 10\,\Mp^{-1}$, and beyond $R$ from the fitted Yukawa tails of the mass
+function and of $\sigma$. The functions $\tilde A$ and $\tilde B$ follow from
+\eq{eq:RZAB} with $a_0 = b_0 = 0$. Their horizon values $a_1$ and $b_1$ in
+Fig.~\ref{fig:rz}a were obtained from polynomial fits of degree six on
+$0 < x \le 0.06$. The global fits of Table~\ref{tab:rz} minimise the squared
+deviation of $N^2$ and of $B$ on 360 points with $2\times10^{-4} \le x \le 0.999$,
+denser near $x = 1$, with $a_2, a_3 \ge -0.95$. The shadow radius was obtained by
+minimising $r/N(r)$ on $1.05\,r_h \le r \le 4\,r_h$, once for the exact and once for
+the fitted metric.
+
+\paragraph{Software.} The reduced equations were derived with SymPy and converted
+into numerical functions with common subexpressions removed. The radial equations
+for symbolic couplings, the small-hole limit and its static form were derived with Maple. The numerical work
+used NumPy and SciPy. The computation of one branch point takes one to three
+minutes on one processor core. The time-dependent equations take about
+$80\,\mathrm{s}$ to derive, one evaluation of the determinant takes one to three
+seconds, and a scan of one black hole over 30 values of $\Omega$ takes two to
+fifteen minutes.

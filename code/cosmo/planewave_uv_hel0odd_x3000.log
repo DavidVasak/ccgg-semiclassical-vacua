@@ -1,0 +1,10 @@
+
+hel0long_b3_dS_H0.375, x0 = 3000 -> 30 (d = 6), modes sigma/H at x0: -20.472+3018.73i -2.500+3000.00i +16.972+2981.27i
+  mode -20.472+3018.73i: max 6.30, after the first record 1.19, final |h| - |w| 2.56e-01  bounded
+     |w|: 1.0e+00 5.3e+00 6.3e+00 5.5e+00 4.3e+00 3.2e+00 2.3e+00 1.6e+00 1.1e+00 7.9e-01 5.4e-01 3.7e-01 2.6e-01
+  mode -2.500+3000.00i: max 1.00, after the first record 1.00, final |h| - |w| 3.46e-03  bounded
+     |w|: 1.0e+00 5.2e-01 2.8e-01 1.6e-01 9.6e-02 6.0e-02 3.8e-02 2.5e-02 1.7e-02 1.1e-02 7.5e-03 5.1e-03 3.5e-03
+  mode +16.972+2981.27i: max 6.97, after the first record 1.12, final |h| - |w| 2.69e-01  bounded
+     |w|: 1.0e+00 6.2e+00 6.9e+00 5.9e+00 4.6e+00 3.4e+00 2.4e+00 1.7e+00 1.2e+00 8.3e-01 5.7e-01 3.9e-01 2.7e-01
+     x:   3.0e+03 2.0e+03 1.4e+03 9.5e+02 6.5e+02 4.4e+02 3.0e+02 2.0e+02 1.4e+02 9.5e+01 6.5e+01 4.4e+01 3.0e+01
+  => hel0long_b3_dS_H0.375: largest amplification of any mode 6.97, after the first record 1.19 (x = 2.04e+03)

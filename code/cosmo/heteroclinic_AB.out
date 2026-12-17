@@ -1,0 +1,62 @@
+1. Field equations (3.8)-(3.11) derived from the Lagrangian density (ccgg_core.mpl)
+   with a = exp(H0 t), U = a Hw(t), W = 0:
+   E_n = diff(Hw(t),t)^2*g1+2*H0*Hw(t)*diff(Hw(t),t)*g1-g1*Hw(t)^4+(Mp^2+1/4*g3+H0^2*g1)*Hw(t)^2-1/3*Mp^2*lambda-1/4*H0^2*g3
+   E_a = -diff(Hw(t),t)^2*g1+(-2*H0*g1*Hw(t)+2*Mp^2+1/2*g3)*diff(Hw(t),t)+g1*Hw(t)^4+(-H0^2*g1+Mp^2+1/4*g3)*Hw(t)^2+1/2*H0*(4*Mp^2+g3)*Hw(t)-3/4*H0^2*g3-Mp^2*lambda
+   E_U = diff(diff(Hw(t),t),t)*g1+3*H0*diff(Hw(t),t)*g1-2*g1*Hw(t)^3+(Mp^2+1/4*g3+2*H0^2*g1)*Hw(t)-1/4*H0*(4*Mp^2+g3)
+   E_W vanishes for W = 0                                          OK (identically zero)
+
+2. (3.8) + (3.9): g1 drops out, Hw' appears linearly
+   E_n + E_a = (2*Mp^2+1/2*g3)*diff(Hw(t),t)+(2*Mp^2+1/2*g3)*Hw(t)^2+1/2*H0*(4*Mp^2+g3)*Hw(t)-H0^2*g3-4/3*Mp^2*lambda
+   g1 absent from E_n + E_a                                        OK (identically zero)
+   => Hw' = q - H0 Hw - Hw^2 with q = 2/3*(3*H0^2*g3+4*Mp^2*lambda)/(4*Mp^2+g3)
+   q independent of Hw                                             OK (identically zero)
+   E_n with Hw' eliminated = -1/12*(48*H0^2*g1*g3-48*Mp^4+64*Mp^2*g1*lambda-24*Mp^2*g3-3*g3^2)/(4*Mp^2+g3)*Hw(t)^2+1/36*(3*H0^2*g3+4*Mp^2*lambda)*(48*H0^2*g1*g3-48*Mp^4+64*Mp^2*g1*lambda-24*Mp^2*g3-3*g3^2)/(4*Mp^2+g3)^2
+   degree in Hw: 2
+   coefficient of Hw^1 vanishes                                    OK (identically zero)
+   coefficient of Hw^2: -1/12*(48*H0^2*g1*g3-48*Mp^4+64*Mp^2*g1*lambda-24*Mp^2*g3-3*g3^2)/(4*Mp^2+g3)
+   coefficient of Hw^0: 1/36*(3*H0^2*g3+4*Mp^2*lambda)*(48*H0^2*g1*g3-48*Mp^4+64*Mp^2*g1*lambda-24*Mp^2*g3-3*g3^2)/(4*Mp^2+g3)^2
+   A non-constant Hw needs both coefficients to vanish:
+     Hw^2: H0^2 = 1/48*(48*Mp^4-64*Mp^2*g1*lambda+24*Mp^2*g3+3*g3^2)/g3/g1
+     Hw^0: H0^2 = [-4/3*Mp^2*lambda/g3, 1/48*(48*Mp^4-64*Mp^2*g1*lambda+24*Mp^2*g3+3*g3^2)/g3/g1]  (the first root is q = 0, where the Hw^2 condition fails)
+     Hw^2 condition is H0^2 = kappa (Hubble rate of A and B, Eq. kappa) OK (identically zero)
+     q = p = (4Mp^2+g3)/(8 g1) there                               OK (identically zero)
+     Hw^0 coefficient vanishes there as well                       OK (identically zero)
+   (A constant Hw gives the vacua themselves: torsion-free de Sitter, A and B.)
+
+3. At H0^2 = kappa the flow Hw' = p - H0 Hw - Hw^2 solves all four equations identically
+   E_n  (lambda from H0^2 = kappa, p0 = p)                         OK (identically zero)
+   E_a  (lambda from H0^2 = kappa, p0 = p)                         OK (identically zero)
+   E_U  (lambda from H0^2 = kappa, p0 = p)                         OK (identically zero)
+   E_W  (lambda from H0^2 = kappa, p0 = p)                         OK (identically zero)
+
+4. Explicit solution
+   fixed points W^2 + H0 W - p = 0: W_B = -1/2*H0+1/2*(H0^2+4*p0)^(1/2), W_A = -1/2*H0-1/2*(H0^2+4*p0)^(1/2), Delta = W_B - W_A = (H0^2+4*p0)^(1/2)
+   Hw(t) = W_B + Delta/(C exp(Delta t) - 1) solves the Riccati equation OK (identically zero)
+   C = 0: Hw = W_A for all t;  C -> infinity: Hw = W_B;  C < 0: smooth, W_A (t -> -inf) to W_B (t -> +inf);
+   C > 0: Hw -> -infinity at t_s = -ln(C)/Delta and returns from +infinity to W_B (a torsion singularity
+   at finite time with a smooth metric). Every solution with Hw > W_A tends to B; Hw < W_A diverges.
+   Linearised: d(Hw - W)/dt = -(2W + H0)(Hw - W): rate -Delta at B, +Delta at A.
+   rate at B: -(2 W_B + H0) + Delta                                OK (identically zero)
+   rate at A: -(2 W_A + H0) - Delta                                OK (identically zero)
+
+5. de Sitter gauge theory (Huang-Zhang-Guo 2008, Huang-Ma 2009): g3 = 2 Mp^2, lambda = lambda_0 = 3Mp^2/(2 g1)
+   kappa = 1/8*Mp^2/g1 = lambda_0/12 = Lambda/12 (Huang-Ma);  p = 3/4*Mp^2/g1 = 6 kappa
+   W_B = 2*h, W_A = -3*h, Delta = 5*h  (h = sqrt(kappa))
+   vector torsion T+ = H - Hw = -h*(C*exp(5*h*t)+4)/(C*exp(5*h*t)-1)
+   T+ -> 4h (vacuum A) for C = 0, -h (vacuum B) for C -> infinity, singular at t = -ln(C)/(5h):
+   the one-parameter family of Huang-Ma with constant C (their eqs. 3.21-3.26).
+
+6. Isotropic exponents of A and B (iso_perturbations.mpl) and their eigenvectors
+   sigma = 2*W0-2*H0:  constraint gives dH = -dW*(4*Mp^2+g3)*(H0-4*W0)/(-4*Mp^2*W0+2*H0*g3+W0*g3)
+     vector equation (3.10) consistent                             OK (identically zero)
+   sigma = -H0-2*W0:  constraint gives dH = 0
+     vector equation (3.10) consistent                             OK (identically zero)
+   sigma_2 = -(H + 2W) keeps the metric fixed (dH = 0): it is the linearisation of the family above.
+   sigma_1 = 2(W - H) changes the metric: dH <> 0 except at W = H/4, where sigma_1 = sigma_2 = -3H/2
+   and the two directions coalesce (a point on B below lambda_c, both exponents negative there).
+   check: sigma_1 = sigma_2 <=> W = H/4                            OK (identically zero)
+   dSGT values (W_B = 2h, W_A = -3h):
+     B: sigma_1 = 2*h, sigma_2 = -5*h
+     A: sigma_1 = -8*h, sigma_2 = 5*h
+   General couplings: on B sigma_2 = -Delta < 0 always and sigma_1 > 0 iff W_B > H iff lambda > lambda_c;
+   on A sigma_2 = +Delta > 0 always.

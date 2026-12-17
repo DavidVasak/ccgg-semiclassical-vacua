@@ -1,0 +1,8 @@
+amp: A=0.0100 lambda=0.28828 |R|=1.0e-04 ok |w|=0.011 1241s
+amp: A=0.0230 lambda=0.33929 |R|=2.1e-06 ok |w|=0.025 436s
+amp: A=0.0399 lambda=nan |R|=1.0e+09 reject |w|=-1.000 0s
+amp: A=0.0270 lambda=0.35497 |R|=3.1e-05 ok |w|=0.029 232s
+amp: A=0.0322 lambda=0.37416 |R|=9.1e-05 ok |w|=0.034 513s
+amp: A=0.0390 lambda=0.39953 |R|=1.6e-04 reject |w|=0.042 471s
+amp: A=0.0356 lambda=0.38663 |R|=1.4e-04 reject |w|=0.038 274s
+amp: A=0.0339 lambda=0.38041 |R|=1.2e-04 reject |w|=0.036 385s

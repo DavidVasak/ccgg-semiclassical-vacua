@@ -1,0 +1,12 @@
+lam=0.2 H=0.6783 Hw=0.2671 oscillating sigma: [-1.0174+0.0886j -1.0174+0.4376j]
+eps=0.1   start: dH=-7.21e-03 sh2=7.84e-05 dSS=+2.21e-03 dRR=-1.45e-03 cons=2e-16 | end t=60.0: dH=-1.9e-12 sh2=-2.2e-16 dSS=-1.6e-12 dRR=+8.4e-13 cons=1e-12  -> back to B (2s)
+eps=0.3   start: dH=-1.27e-01 sh2=2.37e-02 dSS=+1.95e-02 dRR=-2.40e-02 cons=2e-14 | end t=60.0: dH=+2.8e-14 sh2=2.2e-16 dSS=+2.6e-14 dRR=-9.8e-15 cons=2e-14  -> back to B (1s)
+eps=1     start: dH=-4.47e-01 sh2=2.97e-01 dSS=+9.26e-02 dRR=-1.14e-01 cons=7e-16 | end t=60.0: dH=+3.8e-14 sh2=2.2e-16 dSS=+3.5e-14 dRR=-1.4e-14 cons=3e-14  -> back to B (1s)
+eps=2     start: dH=-5.06e-01 sh2=6.18e-01 dSS=+8.00e-01 dRR=+8.63e-01 cons=9e-16 | end t=60.0: dH=-1.4e-13 sh2=0.0e+00 dSS=-1.1e-13 dRR=+6.2e-14 cons=1e-12  -> back to B (1s)
+eps=3     start: dH=-6.53e-01 sh2=6.08e-01 dSS=+9.69e-02 dRR=-1.23e-01 cons=2e-15 | end t=60.0: dH=-1.5e-13 sh2=-4.4e-16 dSS=-1.3e-13 dRR=+6.5e-14 cons=1e-13  -> back to B (1s)
+eps=5     start: dH=-6.65e-01 sh2=9.75e-01 dSS=+4.90e-01 dRR=-1.30e-01 cons=2e-14 | end t=17.5: dH=+2.3e-06 sh2=7.2e-12 dSS=+2.7e-06 dRR=+2.7e-06 cons=2e-10  -> LEAVES B (wall time) (120s)
+lam=0.2 H=0.6783 Hw=0.2671 oscillating sigma: [-1.0174+0.0886j -1.0174+0.4376j]
+eps=0.1   start: dH=+3.51e-02 sh2=1.19e-02 dSS=+3.68e-02 dRR=+3.59e-02 cons=2e-16 | end t=60.0: dH=-1.3e-14 sh2=0.0e+00 dSS=-1.2e-14 dRR=+2.7e-15 cons=9e-15  -> back to B (3s)
+eps=0.3   start: dH=+4.32e-03 sh2=2.66e-02 dSS=+6.09e-02 dRR=+2.60e-02 cons=2e-16 | end t=60.0: dH=+9.5e-14 sh2=4.4e-16 dSS=+8.6e-14 dRR=-3.5e-14 cons=7e-14  -> back to B (1s)
+eps=1     start: dH=+1.36e-01 sh2=1.07e+00 dSS=+4.37e-01 dRR=+9.10e-01 cons=2e-15 | end t=60.0: dH=-1.7e-14 sh2=4.4e-16 dSS=-1.9e-14 dRR=+1.0e-14 cons=3e-13  -> back to B (1s)
+eps=2     start: dH=+nan sh2=nan dSS=+2.45e+01 dRR=+5.15e+01 cons=8e-14 | end t=0.2: dH=+1.0e+00 sh2=1.7e+01 dSS=-3.0e+03 dRR=-2.4e+03 cons=8e+01  -> LEAVES B (wall time) (120s)

@@ -1,0 +1,6 @@
+k= -1  depends on chi/theta: False False
+Ld = (12*g1*(-U(t)**4 + 6*U(t)**2*W(t)**2 + 2*U(t)**2 - W(t)**4 - 2*W(t)**2 - 1)*n(t)**2 + 3*(-4*g1*Derivative(U(t), t)**2 + 4*g1*Derivative(W(t), t)**2 + g3*Derivative(a(t), t)**2)*a(t)**2 + (-4*Mp**2*lambda*a(t)**2*n(t) + 12*Mp**2*U(t)**2*n(t) - 12*Mp**2*W(t)**2*n(t) + 12*Mp**2*a(t)*Derivative(U(t), t) - 12*Mp**2*n(t) + 3*g3*U(t)**2*n(t) - 6*g3*U(t)*Derivative(a(t), t) - 12*g3*W(t)**2*n(t))*a(t)**2*n(t))/(4*a(t)*n(t))
+static n : -(-12*Mp**2*U0**2*a0**2 + 12*Mp**2*W0**2*a0**2 + 4*Mp**2*a0**4*lambda + 12*Mp**2*a0**2 + 12*U0**4*g1 - 72*U0**2*W0**2*g1 - 3*U0**2*a0**2*g3 - 24*U0**2*g1 + 12*W0**4*g1 + 12*W0**2*a0**2*g3 + 24*W0**2*g1 + 12*g1)/(4*a0)
+static a : -3*(-4*Mp**2*U0**2*a0**2 + 4*Mp**2*W0**2*a0**2 + 4*Mp**2*a0**4*lambda + 4*Mp**2*a0**2 - 4*U0**4*g1 + 24*U0**2*W0**2*g1 - U0**2*a0**2*g3 + 8*U0**2*g1 - 4*W0**4*g1 + 4*W0**2*a0**2*g3 - 8*W0**2*g1 - 4*g1)/(4*a0**2)
+static U : 3*U0*(4*Mp**2*a0**2 - 8*U0**2*g1 + 24*W0**2*g1 + a0**2*g3 + 8*g1)/(2*a0)
+static W : -6*W0*(Mp**2*a0**2 - 6*U0**2*g1 + 2*W0**2*g1 + a0**2*g3 + 2*g1)/a0

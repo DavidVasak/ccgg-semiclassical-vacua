@@ -1,0 +1,7 @@
+S r_h=0.30 fam2 roots [1.25867]  (Omega/kappa = [0.7552])
+S r_h=0.40 fam2 roots [0.9332]  (Omega/kappa = [0.7466])
+S r_h=0.50 fam2 roots [0.73828]  (Omega/kappa = [0.7383])
+S r_h=0.90 fam2 roots [0.38525]  (Omega/kappa = [0.6934])
+S r_h=1.50 fam2 roots [0.19378]  (Omega/kappa = [0.5813])
+S r_h=2.50 fam2 roots [0.05957]  (Omega/kappa = [0.2978])
+S r_h=2.80 fam2 roots [0.03454]  (Omega/kappa = [0.1934])

@@ -1,0 +1,4 @@
+w1 lowest power 3 time 169s
+w2 lowest power 2 time 58s
+w3 lowest power 3 time 216s
+w4 lowest power 4 time 225s

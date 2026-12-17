@@ -1,0 +1,8 @@
+schw regular point r=0.5 N=8 K=3: null dim 10, projected rank 8
+schw regular point r=0.5 N=10 K=3: null dim 10, projected rank 8
+schw regular point r=0.5 N=10 K=4: null dim 10, projected rank 8
+schw regular point r=0.5 N=12 K=4: null dim 10, projected rank 8
+schw horizon r=2M N=8 K=3: null dim 10, projected rank 5
+schw horizon r=2M N=10 K=3: null dim 10, projected rank 5
+schw horizon r=2M N=10 K=4: null dim 10, projected rank 5
+schw horizon r=2M N=12 K=4: null dim 10, projected rank 5

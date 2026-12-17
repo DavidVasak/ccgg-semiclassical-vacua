@@ -1,0 +1,469 @@
+%=====================================================================
+\section{Static, spherically symmetric solutions}
+\label{sec:static}
+
+We now turn to the second setting of Sec.~\ref{sec:where}. Static, spherically
+symmetric solutions answer three questions. Which vacua can host a mass, i.e.\
+which black holes or localised objects exist? How do the homogeneous vacua look
+to an observer at rest at a fixed distance from a centre? And are the black holes
+stable? The third question connects the theory with observed black holes and
+turns out to constrain the torsion coupling.
+
+The section follows the same steps as the cosmological one. We write down the
+most general static, spherically symmetric vierbein and connection
+(Sec.~\ref{sec:ansatz}), insert them into the action and obtain ordinary
+differential equations in the radius. Their structure, which equations are
+constraints and which propagate, is explained with $r$ in the role of time. We
+then go through the torsion sectors one by one, from no torsion
+(Sec.~\ref{sec:notorsion}) to configurations with a regular centre
+(Sec.~\ref{sec:regular}), black holes (Sec.~\ref{sec:hair}) and black holes with
+torsion hair (Sec.~\ref{sec:hairy}). Fig.~\ref{fig:staticmap} summarises the
+results.
+
+\subsection{Ansatz}
+\label{sec:ansatz}
+
+The symmetry group consists of time translations and rotations about a centre.
+Its rotation part fixes a point of each sphere and is compact, so that the
+reduction of Sec.~\ref{sec:reduction} applies. In the coordinates
+$x^\mu = (t, r, \theta, \phi)$ the most general invariant configuration has the
+vierbein components
+\begin{equation}
+  e^0{}_t = F , \quad e^0{}_r = N , \quad e^1{}_r = G , \quad
+  e^2{}_\theta = \rho , \quad e^3{}_\phi = \rho\sin\theta ,
+  \label{eq:ansatz}
+\end{equation}
+and the spin-connection components
+\begin{align}
+  \omega_{01t} &= w_1 , & \omega_{01r} &= w_2 , &
+  \omega_{23t} &= w_7 , & \omega_{23r} &= w_8 , & \omega_{23\phi} &= \cos\theta ,
+  \nonumber\\
+  \omega_{02\theta} &= w_3 , & \omega_{02\phi} &= w_4\sin\theta , &
+  \omega_{03\theta} &= -w_4 , & \omega_{03\phi} &= w_3\sin\theta , & & \nonumber\\
+  \omega_{12\theta} &= w_5 , & \omega_{12\phi} &= w_6\sin\theta , &
+  \omega_{13\theta} &= -w_6 , & \omega_{13\phi} &= w_5\sin\theta , & &
+  \label{eq:ansatzomega}
+\end{align}
+with $\omega_{ji\mu} = -\omega_{ij\mu}$ and all other components zero. Here, as
+in Sec.~\ref{sec:fields}, $\omega_{ij\mu} = \eta_{ik}\omega^k{}_{j\mu}$ is the gauge
+field with its first index lowered. The component $\omega_{23\phi} = \cos\theta$ is
+the Levi-Civita connection of the unit sphere, which any spherically symmetric
+connection must contain. The twelve functions depend on $r$. After the variation we set $N = 0$ and
+$\rho = r$, so that $r$ is the areal radius. The eight functions $w_k$ are
+equivalent to the eight independent components of a spherically symmetric
+torsion, listed in Appendix~\ref{app:static}. 
+Table~\ref{tab:wmeaning} gives the meaning of the eight functions.
+In the orthonormal frame the vector part has a timelike component $v_0$ and a radial component $v_1$, the axial part
+the components $s^0$ and $s^1$, and the tensor part four further components (Table~\ref{tab:sectors}).
+
+\paragraph{Parity and time reversal.} In the orthonormal frame a spherically
+symmetric field can only be built from the radial unit vector $n_a$, the
+Kronecker symbol $\delta_{ab}$ and the Levi-Civita symbol $\epsilon_{abc}$. The
+components $w_1$, $w_2$, $w_3$ and $w_5$ are built from $n_a$ and $\delta_{ab}$.
+They describe boosts along the radius and rotations that turn the radial frame
+vector towards a tangential one, and they keep their sign under spatial
+reflection, like an electric field. The components $w_4$, $w_6$, $w_7$ and $w_8$
+contain $\epsilon_{abc}$. Two of them, $w_7$ and $w_8$, rotate the frame about the
+radial direction, the other two connect a frame direction on the sphere with the
+coordinate direction perpendicular to it. Like a magnetic field or an angular
+momentum they change sign under spatial reflection. Since the action is even under
+reflection, the equations of $w_4$, $w_6$, $w_7$ and $w_8$ are odd in these four
+functions and are satisfied identically when the four vanish. This is the
+parity-even sector. In the same way, under time reversal $w_2$ and $w_3$ are odd.
+%Table~\ref{tab:sectors} lists the sectors analysed below.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{>{\raggedright}p{1.6cm}>{\raggedright}p{2.4cm}>{\raggedright}p{1.4cm}>{\raggedright\arraybackslash}p{7.4cm}}
+\toprule
+function & components & parity & what it does to a frame carried along \\
+\midrule
+$w_1$ & $\omega_{01t}$ & even & boost along the radius per unit time, the gravitational acceleration of a static observer \\
+$w_2$ & $\omega_{01r}$ & even & boost along the radius per unit radius \\
+$w_3$ & $\omega_{02\theta}$, $\omega_{03\phi}$ & even & boost towards the direction of motion on the sphere \\
+$w_5$ & $\omega_{12\theta}$, $\omega_{13\phi}$ & even & rotation of the radial frame vector towards the direction of motion on the sphere, $1/G$ without torsion \\
+$w_4$, $w_6$ & $\omega_{02\phi}$, $\omega_{03\theta}$, $\omega_{12\phi}$, $\omega_{13\theta}$ & odd & as $w_3$, $w_5$, but towards the direction perpendicular to the motion \\
+$w_7$, $w_8$ & $\omega_{23t}$, $\omega_{23r}$ & odd & rotation about the radial direction per unit time or radius \\
+\bottomrule
+\end{tabular}
+\caption{The eight connection functions of the static, spherically symmetric
+ansatz (\ref{eq:ansatzomega}). Without torsion all vanish except
+$w_1 = F'/G$ and $w_5 = 1/G$.}
+\label{tab:wmeaning}
+\end{table}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lll}
+\toprule
+Sector & Non-vanishing torsion & Connection \\
+\midrule
+torsion-free & none & $w_1 = F'/G$, $w_5 = 1/G$, others zero \\
+axial, radial & $s^1 = p/r$ & $w_4 = p$, $w_7 = Fp/r$ \\
+axial, timelike & $s^0 = -y/r$ & $w_6 = y$, $w_8 = Gy/r$ \\
+vector, radial & $v_1 = \tfrac32 u$ & $w_1 = F'/G + Fu$, $w_5 = 1/G + ru$ \\
+vector, timelike & $v_0 = \tfrac32 z$ & $w_2 = Gz$, $w_3 = rz$ \\
+parity even & vector and tensor & $w_1$, $w_2$, $w_3$, $w_5$ free \\
+\bottomrule
+\end{tabular}
+\caption{Torsion sectors of the static, spherically symmetric ansatz. In the
+axial and vector sectors the functions not listed take their torsion-free
+values.}
+\label{tab:sectors}
+\end{table}
+
+\paragraph{Evolution and constraint equations.} The reduced equations are
+ordinary differential equations in $r$. It helps to read them as evolution
+equations with $r$ in the role of time, as in Sec.~\ref{sec:evolution}, where the
+time direction is now the radial one. An equation that contains no second radial
+derivative is then a constraint, which restricts the data at each radius, and an
+equation of second order propagates one degree of freedom outward. The twelve
+equations, derived with Maple and checked against an independent derivation, are
+listed in Appendix~\ref{app:static} with all second derivatives on the left-hand
+side, so that their order can be read off directly. The result is the following.
+\begin{itemize}
+\item \emph{Constraints.} The equations obtained by varying $N$ and $G$ are the
+  components with $\rho = r$ of the vierbein equation (\ref{eq:V}), and those of
+  $w_2$ and $w_8$ are the components with $\nu = r$ of the connection equation
+  (\ref{eq:C}). They contain no second radial derivatives. The equation of $G$ contains $G$ without derivatives and is the
+  radial analogue of the Hamiltonian constraint of General Relativity. The equations of $w_2$
+  and $w_8$ are linear in these two functions and fix them algebraically in terms
+  of the others. 
+\item \emph{Gauge.} $N$ and $\rho$ can be changed by a change of the coordinates
+  $t$ and $r$. They are varied and then fixed, $N = 0$ and $\rho = r$, as required
+  by the rules of Sec.~\ref{sec:reduction}.
+\item \emph{Torsion modes.} The equations of $w_1$, $w_3$, $w_4$, $w_5$,
+  $w_6$ and $w_7$ are of second order in these functions and carry the six torsion
+  modes radially. 
+\item \emph{Gravitational potential.} The equation of $F$ is of second order in $F$ and determines the
+  gravitational potential.
+\end{itemize}
+The static sector thus carries six torsion modes, each of which needs two
+numbers at a given radius, its value and its radial derivative.
+
+\subsection{No torsion}
+\label{sec:notorsion}
+
+Without torsion the connection is Levi-Civita and the non-vanishing components of $R^{\mu\nu}{}_{\rho\sigma}$ are
+\begin{align}
+  \mathcal{R}_1 &:= R^{tr}{}_{tr} = \frac{GF'' - F'G'}{FG^3} , &
+  \mathcal{R}_2 &:= R^{t\theta}{}_{t\theta} = \frac{F'}{rFG^2} , \nonumber\\
+  \mathcal{R}_3 &:= R^{r\theta}{}_{r\theta} = -\frac{G'}{rG^3} , &
+  \mathcal{R}_4 &:= R^{\theta\phi}{}_{\theta\phi} = \frac{1 - G^2}{r^2G^2} ,
+  \label{eq:abcd}
+\end{align}
+the curvatures of the four kinds of coordinate planes, $t$-$r$, $t$-$\theta$,
+$r$-$\theta$ and $\theta$-$\phi$. They follow from the Christoffel symbols of the
+metric $F^2\mathrm{d}t^2 - G^2\mathrm{d}r^2 - r^2\mathrm{d}\Omega^2$, for example
+$\mathcal{R}_4 = (1 - G^2)/r^2G^2$ is the curvature of the sphere of radius $r$
+corrected by the radial stretching $G$. The first two contain the time direction and
+belong to the boost generators of the Lorentz group, the last two are purely
+spatial and belong to the rotation generators. Without torsion the connection
+equation is the Codazzi condition of Sec.~\ref{sec:vacuumgeneric}, and the
+vierbein equation becomes algebraic in the $\mathcal{R}_k$. Its $t$, $r$ and
+$\theta$ components are (\texttt{code/tors/static\_torsionfree.mpl})
+\begin{subequations}
+\label{eq:E}
+\begin{align}
+  g_1\left(\mathcal{R}_1^2 + 2\mathcal{R}_2^2 - 2\mathcal{R}_3^2 - \mathcal{R}_4^2\right)
+  - \Mp^2\left(2\mathcal{R}_3 + \mathcal{R}_4 + \lambda\right) &= 0 , \label{eq:Ett}\\
+  g_1\left(\mathcal{R}_1^2 - 2\mathcal{R}_2^2 + 2\mathcal{R}_3^2 - \mathcal{R}_4^2\right)
+  - \Mp^2\left(2\mathcal{R}_2 + \mathcal{R}_4 + \lambda\right) &= 0 , \\
+  g_1\left(\mathcal{R}_4^2 - \mathcal{R}_1^2\right)
+  - \Mp^2\left(\mathcal{R}_1 + \mathcal{R}_2 + \mathcal{R}_3 + \lambda\right) &= 0 .
+\end{align}
+\end{subequations}
+The difference of the first two factorises into
+$(\mathcal{R}_2 - \mathcal{R}_3)[\Mp^2 + 2g_1(\mathcal{R}_2 + \mathcal{R}_3)] = 0$.
+For $\mathcal{R}_2 = \mathcal{R}_3$ one has $FG = 1$, and the remaining equations
+give $\mathcal{R}_1 + \mathcal{R}_4 + 4\mathcal{R}_2 + 2\lambda = 0$ and
+$(\mathcal{R}_1 - \mathcal{R}_4)[\Mp^2 + 2g_1(\mathcal{R}_1 + \mathcal{R}_4)] = 0$.
+The branch $\mathcal{R}_1 = \mathcal{R}_4$ yields
+\begin{equation}
+  F^2 = \frac{1}{G^2} = 1 - \frac{r_s}{r} - \frac{\lambda}{3}\,r^2 ,
+  \label{eq:sds}
+\end{equation}
+with $r_s$ free. The branch $\mathcal{R}_1 + \mathcal{R}_4 = -\Mp^2/2g_1$ gives de
+Sitter space for the special value $\lambda = 3\Mp^2/4g_1$ and is contained in
+(\ref{eq:sds}). The remaining branch, $\mathcal{R}_2 + \mathcal{R}_3 = -\Mp^2/2g_1$ with
+$\mathcal{R}_2 \neq \mathcal{R}_3$, is empty, as follows in three steps. On this
+branch the first two equations coincide, and together with the third they give
+$\mathcal{R}_1 = \mathcal{R}_4 = \Mp^2/2g_1 - \lambda$, a constant, while
+$\mathcal{R}_3$ is left open by the algebra. Next, $\mathcal{R}_4$ contains only
+$G$, and a constant $\mathcal{R}_4$ fixes $G^2 = 1/(1 + \mathcal{R}_4r^2)$. For this
+$G$ the definition (\ref{eq:abcd}) gives $\mathcal{R}_3 = \mathcal{R}_4$, so that
+$\mathcal{R}_1$, $\mathcal{R}_3$ and $\mathcal{R}_4$ are equal constants. Finally,
+$\mathcal{R}_2 = -\Mp^2/2g_1 - \mathcal{R}_3$ determines $F$, and inserting $F$ and
+$G$ into $\mathcal{R}_1$ gives a function of $r$ that is constant only for
+$\mathcal{R}_2 = \mathcal{R}_3$, which was excluded.
+
+\emph{For every $g_1 \neq 0$ and every $\lambda$, the static, spherically
+symmetric, torsion-free vacuum solutions with the areal radius as coordinate are
+exactly the Schwarzschild-de Sitter metrics (\ref{eq:sds}).} They are Einstein
+spaces and belong to the class (ii) of Sec.~\ref{sec:vacuumgeneric}. The
+statement that the Schwarzschild metric solves the CCGG equations
+\cite{Kehm2017} is the special case $\lambda = 0$. The quadratic curvature term
+therefore does not modify the geometry of a static, spherically symmetric vacuum
+configuration at any distance, and the only torsion-free solution with a regular
+centre is de Sitter or Minkowski space.
+
+\subsection{Regular centre with torsion}
+\label{sec:regular}
+
+Can torsion form a localised object without a horizon, a lump with a smooth
+centre? Such an object would be the gravitational analogue of a soliton, and it
+would also tell us which static configurations can sit inside a vacuum. Near a
+smooth centre every function can be expanded in powers of $r$,
+$F = 1 + f_1r^2 + \dots$ and $G = 1 + h_1r^2 + \dots$, and the torsion functions start
+with the powers of $r$ that smoothness at the origin requires. Inserting these
+series into the twelve equations and solving them order by order is a purely
+algebraic task, which we carried out by computer algebra (Appendix~\ref{app:static}).
+It shows which kinds of torsion are compatible with a smooth centre and how many
+free parameters remain. Whether a local solution continues to a regular object of
+finite mass is a separate question, answered only for the simplest sectors.
+
+\paragraph{Axial torsion.} The axial sectors of Table~\ref{tab:sectors} have a
+radial part $p$ and a timelike part $y$. If both are present, the constraint
+obtained by varying $w_2$ reads $r(yp' - py') + 2py = 0$, i.e.\ $p/y \propto r^{-2}$, whereas
+regularity requires $p \propto r^2$ and $y \propto r$. Hence $py = 0$. For the
+radial component, $p = p_0r^2 + \dots$, the lowest order gives
+$h_1 = f_1 + \lambda/3$ and
+$p_0^2 = (4g_1\lambda - 3\Mp^2)(6f_1 + \lambda)/27g_1$. The next order of the
+vierbein equations requires
+$36f_1g_1 + 8g_1\lambda - 6\Mp^2 - 3g_3 = 0$ and
+$72f_1g_1 + 16g_1\lambda + 15\Mp^2 + 3g_3 = 0$ simultaneously. This is possible
+only for $g_3 = -3\Mp^2$, and for this value the following order fails. For the
+timelike component, $y = y_0r + \dots$, the conditions up to the sixth order have
+no common solution with $y_0 \neq 0$ for generic couplings, nor for the special
+value $g_3 = -\Mp^2$. \emph{With totally antisymmetric torsion the only solution
+with a regular centre is torsion-free.} This agrees with the observation that
+totally antisymmetric torsion alone does not alter the focusing of timelike
+congruences \cite{vandeVenn2024}.
+
+\paragraph{Vector torsion.} The timelike component alone,
+$z = b_0 + b_1r^2 + \dots$, admits no regular solution at the sample couplings.
+Through the sixth order the series conditions force $b_0 = 0$. The reason becomes
+clear below. A timelike vector torsion drags a radial one along, so that the two
+cannot be separated.
+For the radial component, $u = a_0r + a_1r^3 + \dots$, there is exactly one
+solution with $a_0 \neq 0$. Its metric is de Sitter space,
+\begin{equation}
+  F^2 = \frac{1}{G^2} = 1 - \kappa r^2 , \qquad
+  a_0 = \frac{\Mp^2\left(12\Mp^2 + 3g_3 - 16g_1\lambda\right)}{18\,g_1g_3} ,
+  \label{eq:staticdS}
+\end{equation}
+with the curvature $\kappa$ of \eq{eq:kappa}, i.e.\ the squared Hubble rate of
+the torsionful homogeneous vacua. These values follow from the lowest order, and
+all equations of the next order are then satisfied identically for arbitrary
+couplings. At the sample couplings the solution was verified through the eighth
+order in $r$, with the coefficients of $F$ and $G$ in agreement with
+(\ref{eq:staticdS}) and without any free parameter. Adding the timelike
+component gives a one-parameter family with free $b_0$ on the same de Sitter
+metric, with $z = b_0/F$ and $a_0$ shifted by $b_0^2/3$. For $\kappa < 0$ the
+same solution has an anti-de Sitter metric. In all these solutions the torsion
+has only a vector part. In coordinates it reads
+$v = v_t\,\mathrm{d}t + v_r\,\mathrm{d}r$ with $v_t = Fv_0 = \frac32 b_0$ constant and
+$v_r = Gv_1$ a function of $r$ alone. A radial component $v_r(r)\,\mathrm{d}r$ is
+always a gradient, and $v_t\,\mathrm{d}t$ is one because $v_t$ does not depend on
+$r$, which is what $z = b_0/F$ means. The vector torsion is therefore the gradient
+$v_\mu = \frac32\partial_\mu\ln\Omega$ with
+$\ln\Omega = b_0t + \int^r Gu\,\mathrm{d}r'$. This is a property of the solutions
+found, not an assumption. Its consequence is that the connection is the
+Levi-Civita connection of the conformally rescaled vierbein $\Omega\,e^i{}_\mu$,
+as for the homogeneous vacua.
+
+\paragraph{The vacua A and B in static coordinates.} In the one-parameter family
+the norm $v_\mu v^\mu$ is constant for two values of $b_0^2$. These members are
+the vacua A and B. This can be shown in closed form. In static coordinates
+$(T, r)$ of de Sitter space with $H^2 = \kappa$, the cosmic time of
+Sec.~\ref{sec:cosmo} is
+\begin{equation}
+  t = T + \frac{1}{2H}\ln\left(1 - H^2r^2\right) .
+  \label{eq:cosmicstatic}
+\end{equation}
+This is the standard relation between the two forms of de Sitter space. In the
+cosmological form $\mathrm{d}s^2 = \mathrm{d}t^2 - \mathrm{e}^{2Ht}(\mathrm{d}\varrho^2
++ \varrho^2\mathrm{d}\Omega^2)$ the areal radius is $r = \mathrm{e}^{Ht}\varrho$.
+Written in $t$ and $r$, the metric has a cross term $\mathrm{d}t\,\mathrm{d}r$, and
+\eq{eq:cosmicstatic} is the choice of $T$ that removes it and gives
+$\mathrm{d}s^2 = (1 - H^2r^2)\,\mathrm{d}T^2 - \mathrm{d}r^2/(1 - H^2r^2)
+- r^2\mathrm{d}\Omega^2$. In these coordinates
+the torsion vector of A and B, $v = \frac32(\Hw - H)\,\mathrm{d}t$, has the
+frame components
+\begin{equation}
+  v_0 = \frac{3}{2}\,\frac{\Hw - H}{F} , \qquad
+  v_1 = -\frac{3}{2}\,\frac{(\Hw - H)\,Hr}{F} , \qquad F = \sqrt{1 - H^2r^2} ,
+  \label{eq:ABstatic}
+\end{equation}
+i.e.\ $z = b_0/F$ with $b_0 = \Hw - H$. Inserting this configuration into all
+reduced equations gives zero, with $\Hw$ and $H$ of either vacuum. The norm is
+$v_\mu v^\mu = \frac94(\Hw - H)^2$. The frame components diverge at the horizon
+$r = 1/H$, because the static observers move faster and faster relative to the
+comoving observers, but the torsion vector itself is regular there. Vacuum B is
+thus static in static coordinates, and a static black hole inside vacuum B is a
+consistent object to look for.
+
+\paragraph{General torsion.} A spherically symmetric contortion that is smooth
+at the centre is built from $x^a$, $\delta_{ab}$ and $\epsilon_{abc}$ with eight
+even functions $k_1,\dots,k_8$ of $r$ (Appendix~\ref{app:static}),
+\begin{align}
+  w_1 &= \frac{F'}{G} + Frk_1 , & w_2 &= G\left(k_2 + r^2k_3\right) , &
+  w_3 &= rk_2 , & w_4 &= r^2k_4 , \nonumber\\
+  w_5 &= \frac1G - r^2k_6 , & w_6 &= r\left(k_7 - r^2k_8\right) , &
+  w_7 &= Frk_5 , & w_8 &= Gk_7 .
+  \label{eq:smooth}
+\end{align}
+The sectors of Table~\ref{tab:sectors} correspond to $k_5 = k_4$ for the radial
+axial part, $k_8 = 0$ for the timelike axial part, $k_6 = -k_1$ for the radial
+vector part and $k_3 = 0$ for the timelike vector part. With this ansatz we
+expanded all twelve equations at the sample couplings, the vierbein equations
+through the fourth and the connection equations through the second order beyond
+the leading one, which gives 28 conditions on 30 coefficients. Their linearisation
+around flat spacetime and around the radial vector solution has in both cases a
+solution space whose projection on the ten leading coefficients $f_1$, $h_1$ and
+$k_i(0)$ is six-dimensional. To the orders considered, the solutions with a
+regular centre therefore form a family with at most six parameters, one for each
+of the six torsion modes. In this family $f_1$ and $h_1$ vary independently, so
+that the metric is in general not de Sitter space once the tensor part of the
+torsion is admitted. Whether the family contains an asymptotically flat member
+with a non-vanishing mass is a boundary value problem. Each of the six modes has
+a growing and a decaying branch at large distance, so that six conditions have to
+be met with six parameters. Isolated solutions are therefore possible, as for the
+particle-like solutions of the Einstein-Yang-Mills equations
+\cite{BartnikMcKinnon1988}, but we have not found one, and the question is open.
+
+\paragraph{Cores inside de Sitter space.} For $\lambda > 0$ the natural question
+is not an asymptotically flat core but a torsion lump inside de Sitter space,
+regular at the centre and at the cosmological horizon. Near torsion-free de Sitter
+space such a lump starts as a static spherical perturbation that is regular at
+both ends, i.e.\ as a quasinormal mode of zero frequency. Quasinormal modes are the
+oscillations of a field that are regular at the centre and carry nothing in from
+beyond the horizon. Their frequencies are complex because energy leaks out through
+the horizon. For a field of squared
+mass $m^2$ on de Sitter space with Hubble rate $H$ the quasinormal frequencies of
+the spherical modes are $\omega = -\mathrm{i}H(2n + \Delta_\pm)$, $n = 0, 1, \dots$
+\cite{NatarioSchiappa2004},
+with $\Delta_\pm = \frac32 \pm \sqrt{\frac94 - m^2/H^2}$. A zero frequency
+requires $\Delta = -2n$, i.e.\ $m^2 = -2n(2n + 3)H^2$, and a nontrivial lump
+therefore needs $m^2 \le -10H^2$. In the window $\lambda_c < \lambda < \lambda_{\mathrm{ax}}$
+all multiplets have $m^2 > 0$ (Sec.~\ref{sec:dSstab}), so that no static torsion
+lump branches off de Sitter space there. For the vector torsion, with
+$m^2(H) = m^2(0) + 16\Mp^2H^2/g_3$, the condition $m^2 = -10H^2$ is met at
+$\lambda \approx 0.26\,\Mp^2$ at the sample couplings, where de Sitter space is
+already unstable. The
+estimate uses the scalar formula for $\Delta$ and is meant as an order of
+magnitude. The radial modes of Schwarzschild-de Sitter in Sec.~\ref{sec:hairy}
+confirm it in the window, where the only static zero modes found are those at which
+black holes with torsion hair branch off. Horizonless torsion cores with masses of order
+$\sqrt{g_1}\,\Mp$, which might replace the unstable black holes of CCGG, would therefore have
+to be genuinely nonlinear objects. We have not found any.
+
+\subsection{Black holes}
+\label{sec:hair}
+
+A black hole is physically meaningful only if the vacuum around it is stable. A
+static solution therefore has to approach one of the stable states of
+Sec.~\ref{sec:stability} far from the hole, or at the cosmological horizon.
+
+\paragraph{Torsion-free black holes.} The Schwarzschild-de Sitter metrics
+(\ref{eq:sds}) solve the equations for all couplings. For $\lambda = 0$ the
+Schwarzschild metric approaches flat spacetime, which is unstable. In the window
+$\lambda_c < \lambda < \lambda_{\mathrm{ax}}$, where torsion-free de Sitter space
+is stable, Schwarzschild-de Sitter is the natural black hole of CCGG, with torsion
+present at most as a perturbation. Its radial stability is analysed in
+Sec.~\ref{sec:hairy}. It turns out to be unstable for every horizon radius computed at
+the sample couplings, and small black holes are unstable at every $g_3$ computed,
+$0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$.
+
+\paragraph{Torsion outside a horizon.} Can a black hole with the Schwarzschild
+metric carry a weak static torsion outside its horizon? We answer this sector by
+sector, starting with the parity-odd torsion.
+\begin{itemize}
+\item \emph{Radial axial torsion is excluded.} In this sector, $w_4 = p$ and
+  $w_7 = Fp/r$ (Table~\ref{tab:sectors}), the two equations of $w_4$ and $w_7$
+  combine, without approximation, to
+  \begin{equation}
+    p\left(\mathcal{R}_1 - \mathcal{R}_2 - \mathcal{R}_3 + \mathcal{R}_4\right) = 0 ,
+    \label{eq:pbracket}
+  \end{equation}
+  with the curvature components (\ref{eq:abcd}) of the metric. On the
+  Schwarzschild metric $\mathcal{R}_1 = \mathcal{R}_4$ and
+  $\mathcal{R}_2 = \mathcal{R}_3$, but $\mathcal{R}_1 \neq \mathcal{R}_2$, so that
+  the bracket does not vanish and $p = 0$. The same holds on every metric on which
+  the bracket does not vanish.
+\item \emph{For the other odd components a boundary-value problem decides.} Linearised
+  around Schwarzschild, the parity-odd functions decouple from the even ones. The
+  pair $(w_4, w_7)$ obeys two coupled equations of second order, the pair
+  $(w_6, w_8)$ one equation of second order and one constraint. The odd sector thus
+  carries three modes. Each has two solutions near the horizon, one regular and
+  one singular, and two far away, one growing and one decaying. A static hair
+  exists only if a solution that is regular at the horizon is also the decaying
+  one far away, which is one condition per mode.
+\end{itemize}
+For fields with a positive squared mass this condition is in general not met, which
+is the content of the no-hair theorems for massive fields \cite{Bekenstein1972}.
+In CCGG flat spacetime has tachyonic torsion modes, so that these theorems do not
+apply, and hair cannot be excluded in this way. Sec.~\ref{sec:hairy} shows that it
+does exist, in the parity-even sector.
+
+\paragraph{Black holes inside vacuum B.} For $\lambda < \lambda_c$ the stable
+state is vacuum B, and a black hole has to be embedded in it. Three results,
+obtained at the sample couplings (\ref{eq:sample}), restrict where such a solution
+can be found.
+\begin{enumerate}
+\item \emph{The metric cannot be Schwarzschild-de Sitter.} Inserting
+  $F^2 = 1/G^2 = 1 - r_s/r - Kr^2$ together with a vector torsion that is the
+  gradient of $\beta T + f(r)$ into the reduced equations, the equation of $w_3$
+  gives $r_s\beta = 0$ and the equation of $w_1$ gives $r_s = 0$, for every $K$,
+  $\beta$ and $f$.
+\item \emph{Vector torsion alone cannot add a mass.} We have counted the static
+  solutions near vacuum B by expanding the linearised equations in a Taylor
+  series at a regular point between the centre and the horizon. With vector
+  torsion only, whether a gradient or not, the local solutions form a
+  two-parameter family. One parameter is $b_0$ of the family
+  (\ref{eq:staticdS}), the other a rescaling of $T$. There is no mass parameter.
+\item \emph{The tensor part opens room.} In the full parity-even sector,
+  $\{F, G, w_1, w_2, w_3, w_5\}$, which contains the tensor torsion, the local
+  solutions form an eleven-parameter family.
+\end{enumerate}
+A black hole inside B, if it exists, must therefore carry tensor torsion. Whether
+it exists is decided by the regularity at the black-hole horizon and at the
+cosmological horizon. Both conditions have to be imposed in a frame that is
+regular at the horizons, since the static frame is not, as \eq{eq:ABstatic}
+shows. This analysis is reported in Sec.~\ref{sec:hairy}.
+
+Fig.~\ref{fig:staticmap} summarises the static results.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  sec/.style={draw,rounded corners=2pt,fill=gray!8,align=center,text width=3.15cm,minimum height=0.9cm},
+  res/.style={draw,rounded corners=2pt,align=left,text width=3.15cm,inner sep=4pt},
+  ok/.style={res,fill=cOk!10,draw=cOk!70!black},
+  no/.style={res,fill=cUn!8,draw=cUn!70!black},
+  op/.style={res,fill=yellow!10,draw=orange!70!black},
+  arr/.style={-{Stealth[length=2mm]},thin}]
+\node[draw,rounded corners=2pt,fill=gray!15,align=center,text width=8cm] (top) at (5.85,1.7)
+  {\textbf{static, spherically symmetric}\\ 12 functions of $r$, six torsion modes};
+\node[sec] (s1) at (0,0) {\textbf{no torsion}};
+\node[sec] (s2) at (3.9,0) {\textbf{axial torsion}};
+\node[sec] (s3) at (7.8,0) {\textbf{vector torsion}};
+\node[sec] (s4) at (11.7,0) {\textbf{parity even}\\ incl.\ tensor torsion};
+\foreach \s in {s1,s2,s3,s4} \draw[arr] (top.south) -- (\s.north);
+\node[ok,below=0.35cm of s1] (r1) {only Schwarzschild-de Sitter, for every $g_1$\\ (Sec.~\ref{sec:notorsion})};
+\node[no,below=0.35cm of s2] (r2) {no regular centre\\ radial part excluded outside horizons};
+\node[ok,below=0.35cm of s3] (r3) {regular centre only on de Sitter, $H^2 = \kappa$\\ family contains A and B};
+\node[op,below=0.35cm of s4] (r4) {regular centres with $\le 6$ parameters\\ asymptotically flat member open};
+\node[no,below=0.3cm of r3] (r3b) {vector torsion alone cannot give B a central mass};
+\node[op,below=0.3cm of r4] (r4b) {black holes with torsion hair (Sec.~\ref{sec:hairy}), unstable};
+\node[no,below=0.3cm of r1] (r1b) {stable exterior only for $\lambda_c < \lambda < \lambda_{\mathrm{ax}}$, radially unstable};
+\foreach \a/\b in {s1/r1,s2/r2,s3/r3,s4/r4,r1/r1b,r3/r3b,r4/r4b} \draw[arr] (\a) -- (\b);
+\end{tikzpicture}
+\caption{Static, spherically symmetric solutions of CCGG by torsion sector. Green,
+established solutions. Red, established non-existence or instability. Yellow,
+open questions. The vector sector contains the vacua A and B in static coordinates,
+\eq{eq:ABstatic}. With vector torsion alone the static solutions near B have no
+free parameter that could play the role of a central mass, so that a black hole
+embedded in vacuum B needs the tensor part of the torsion.}
+\label{fig:staticmap}
+\end{figure}

@@ -1,0 +1,12 @@
+F lowest power 4 time 34s
+N lowest power 3 time 10s
+G lowest power 4 time 28s
+rho lowest power 4 time 12s
+w1 lowest power 3 time 5s
+w2 lowest power 2 time 2s
+w3 lowest power 3 time 8s
+w4 lowest power 4 time 7s
+w5 lowest power 4 time 9s
+w6 lowest power 3 time 7s
+w7 lowest power 3 time 4s
+w8 lowest power 2 time 2s

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this repository."
+title: "Semiclassical vacua of Covariant Canonical Gauge Gravity: code and data"
+authors:
+  - family-names: "Vasak"
+    given-names: "D."
+    affiliation: "Frankfurt Institute for Advanced Studies (FIAS)"
+    email: "vasak@fias.uni-frankfurt.de"
+license: MIT
+repository-code: "https://github.com/DavidVasak/ccgg-semiclassical-vacua"
+url: "https://github.com/DavidVasak/ccgg-semiclassical-vacua"

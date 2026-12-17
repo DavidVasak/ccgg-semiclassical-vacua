@@ -1,0 +1,4 @@
+r_h=0.080 kappa_h=6.234: minimum at Omega=5.7676 (Omega/kappa_h=0.9252) sv=1.2e-12, edges 3.3e-06 2.1e-06
+r_h=0.080 kappa_h=6.234: minimum at Omega=12.0307 (Omega/kappa_h=1.9299) sv=9.1e-12, edges 1.0e-06 9.2e-07
+r_h=0.040 kappa_h=12.492: minimum at Omega=11.5666 (Omega/kappa_h=0.9259) sv=7.5e-14, edges 3.8e-07 2.5e-07
+r_h=0.040 kappa_h=12.492: minimum at Omega=24.1121 (Omega/kappa_h=1.9302) sv=3.8e-14, edges 9.6e-08 9.6e-08

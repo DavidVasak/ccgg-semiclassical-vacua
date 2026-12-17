@@ -1,0 +1,19 @@
+Warning, (in anonymous procedure within FieldStrengths) `j` is implicitly
+declared local |../_maple/ccgg_core.mpl:27|
+Warning, (in anonymous procedure within FieldStrengths) `k` is implicitly
+declared local |../_maple/ccgg_core.mpl:29|
+Warning, (in Invariants) `i` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `j` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `m` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `nu` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `al` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `be` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+20 functions: [Ac, As, psic, psis, b3c, b3s, btc, bts, bxc, bxs, r3c, r3s, rtc, rts, rxc, rxs, m0c, m0s, m1c, m1s]
+Warning, (in Dispersion) `q` is implicitly declared local
+|planewave_hel0.mpl:104|

@@ -1,0 +1,53 @@
+exgen r_h=3.500 hunt ax35 part 0/2: 51 starts (4 local minima in the map)
+  start 0.005+0.330i: left the disc (last -0.2026+0.4784i)
+  start 0.005+1.200i -> Omega = -0.00700010 +1.20000000i  resid 4.3e-02 not converged
+  start 0.025+0.000i: left the disc (last -0.0006+0.2613i)
+  start 0.145+0.000i: left the disc (last 0.1782+0.3360i)
+  start 0.265+0.000i: left the disc (last 0.3893+0.2732i)
+  start 0.385+0.000i: left the disc (last 0.5280+0.2576i)
+  start 0.085+0.090i: left the disc (last -0.0032+0.3384i)
+  start 0.205+0.090i: left the disc (last 0.1525+0.4065i)
+  start 0.325+0.090i: left the disc (last 0.3453+0.4726i)
+  start 0.025+0.180i: left the disc (last -0.1474+0.3767i)
+  start 0.145+0.180i: left the disc (last -0.0386+0.3715i)
+  start 0.265+0.180i: left the disc (last 0.1553+0.4803i)
+  start 0.385+0.180i: left the disc (last 0.3796+0.4766i)
+  start 0.085+0.270i -> Omega = -0.03484707 +0.48101088i  resid 1.1e-13 NEW
+  start 0.205+0.270i: left the disc (last 0.0028+0.4504i)
+  start 0.325+0.270i: left the disc (last 0.2241+0.5340i)
+  start 0.025+0.360i -> Omega = -0.03484707 +0.48101088i  resid 9.3e-14 
+  start 0.145+0.360i: left the disc (last -0.0930+0.4492i)
+  start 0.265+0.360i: left the disc (last 0.0655+0.5690i)
+  start 0.385+0.360i: left the disc (last 0.2919+0.5928i)
+  start 0.085+0.450i -> Omega = -0.03484707 +0.48101088i  resid 8.4e-14 
+  start 0.205+0.450i: left the disc (last -0.0236+0.5989i)
+  start 0.325+0.450i: left the disc (last 0.1554+0.6620i)
+  start 0.025+0.540i -> Omega = -0.00010125 +0.54569988i  resid 6.6e-05 not converged
+  start 0.145+0.540i -> Omega = -0.05494700 +0.61341413i  resid 3.4e-02 not converged
+  start 0.265+0.540i: left the disc (last 0.5438+0.7007i)
+  start 0.385+0.540i: left the disc (last 0.1718+0.8246i)
+  start 0.085+0.630i -> Omega = -0.00991139 +0.60100466i  resid 6.5e-02 not converged
+  start 0.205+0.630i: left the disc (last 0.3352+0.8697i)
+  start 0.325+0.630i: left the disc (last 0.0618+0.9356i)
+  start 0.025+0.720i -> Omega = -0.01320625 +0.71158839i  resid 5.6e-02 not converged
+  start 0.145+0.720i -> Omega = -0.04124254 +0.87657484i  resid 3.2e-02 not converged
+  start 0.265+0.720i: left the disc (last 0.1000+0.9617i)
+  start 0.385+0.720i: left the disc (last 0.0937+1.0013i)
+  start 0.085+0.810i -> Omega = -0.01387785 +0.85996141i  resid 3.6e-02 not converged
+  start 0.205+0.810i -> Omega = -0.00033286 +0.91553901i  resid 6.2e-02 not converged
+  start 0.325+0.810i: left the disc (last 0.0412+0.9677i)
+  start 0.025+0.900i -> Omega = -0.06746236 +0.88514967i  resid 3.1e-02 not converged
+  start 0.145+0.900i -> Omega = -0.04701710 +0.92522793i  resid 3.1e-02 not converged
+  start 0.265+0.900i: left the disc (last -0.0120+0.9351i)
+  start 0.385+0.900i: left the disc (last -0.0453+0.9429i)
+  start 0.085+0.990i -> Omega = -0.04392941 +1.00892714i  resid 2.9e-02 not converged
+  start 0.205+0.990i -> Omega = -0.00436621 +0.96916028i  resid 7.7e-02 not converged
+  start 0.325+0.990i: left the disc (last 0.0548+0.8706i)
+  start 0.025+1.080i -> Omega = -0.05602654 +1.14511492i  resid 2.7e-02 not converged
+  start 0.145+1.080i -> Omega = -0.03588264 +1.08445890i  resid 2.8e-02 not converged
+  start 0.265+1.080i: left the disc (last 0.0180+0.9565i)
+  start 0.385+1.080i: left the disc (last 0.6145+1.2795i)
+  start 0.085+1.170i -> Omega = -0.01132156 +1.09686300i  resid 5.7e-02 not converged
+  start 0.205+1.170i -> Omega = -0.01034190 +1.16612610i  resid 3.8e-02 not converged
+  start 0.325+1.170i: left the disc (last 0.4417+1.4460i)
+hunt done: 1 distinct roots, 0 with Re Omega > 0: []  (996 s)

@@ -1,0 +1,5 @@
+ctele3 L=10 r_h=1.8500  growing Omega: [0.0056312]   (poles []; growth rates at R [1.853 0.941 0.542])  52s
+ctele3 L=10 r_h=1.8800  growing Omega: [0.0027406]   (poles []; growth rates at R [1.855 0.942 0.543])  50s
+ctele3 L=10 r_h=1.9000  growing Omega: [0.0008221]   (poles []; growth rates at R [1.857 0.942 0.544])  58s
+ctele3 L=10 r_h=1.9200  growing Omega: [0.0005933]   (poles []; growth rates at R [1.858 0.943 0.544])  57s
+ctele3 L=10 r_h=1.9500  growing Omega: []   (poles [(0.00158, '3e+04')]; growth rates at R [1.861 0.944 0.545])  55s

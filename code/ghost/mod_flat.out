@@ -1,0 +1,15 @@
+|rhs| at flat = 0.0e+00
+   sigma = (-0-2j)                  x1
+   sigma = -0.8165j                 x3
+   sigma = (-0-0.57735j)            x1
+   sigma = (-0-0.5j)                x8
+   sigma = (-0-0.40825j)            x5
+   sigma = (-0+0j)                  x18
+   sigma = (-0+0.40825j)            x5
+   sigma = (-0+0.5j)                x8
+   sigma = (-0+0.57735j)            x1
+   sigma = 0.8165j                  x3
+   sigma = (-0+2j)                  x1
+amp=0.01 (oscillating modes only): max deviation per tenth of the run 3.0e-01 6.9e-01 1.3e+00 2.1e+01  end t=1176 (blow-up) cons=5e-11 200s
+amp=0.003 (oscillating modes only): max deviation per tenth of the run 2.6e-02 5.0e-02 7.2e-02 9.3e-02 1.1e-01 1.3e-01 1.5e-01 1.7e-01 1.9e-01 2.1e-01  end t=3000 (ok) cons=8e-12 86s
+amp=0.001 (oscillating modes only): max deviation per tenth of the run 1.3e-02 2.5e-02 3.7e-02 4.9e-02 6.1e-02 7.3e-02 8.6e-02 9.8e-02 1.1e-01 1.2e-01  end t=3000 (ok) cons=6e-13 92s

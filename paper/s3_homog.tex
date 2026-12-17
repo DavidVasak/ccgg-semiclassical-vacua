@@ -1,0 +1,539 @@
+%=====================================================================
+\section{Homogeneous and isotropic vacua}
+\label{sec:cosmo}
+
+We look for vacua in the cosmological setting of Sec.~\ref{sec:where}. The fields
+depend on time only and are invariant under translations and rotations of the
+spatial sections, which we take to be spatially flat. This is a statement about
+the slicing of spacetime by surfaces of constant time, not about the curvature of
+spacetime. De Sitter space, for instance, is curved but has spatially flat
+sections in the coordinates used below. Curved sections are discussed in
+Sec.~\ref{sec:curved}. The equations follow from the reduced action
+(Sec.~\ref{sec:reduction}). Every equation of this section was derived anew by
+computer algebra for arbitrary couplings, and the intermediate steps are given in
+Appendix~\ref{app:flrw}.
+
+\subsection{Ansatz and reduced action}
+
+In this section $a(t)$ denotes the scale factor, and spatial indices are written
+$b, c, d, \dots$. The spatial frame is aligned with the coordinate axes. The
+spatial vierbein is then diagonal, $e^b{}_c = a\,\delta^b_c$, so that a frame
+vector and the coordinate vector along the same axis differ only by the factor
+$a$. Only for this reason can we use the same letters for spatial frame and
+coordinate indices. For a non-diagonal triad the identification would not be
+possible. The most general
+homogeneous and isotropic vierbein and connection have the components
+\begin{equation}
+  e^0{}_t = n , \quad e^b{}_c = a\,\delta^b_c , \qquad
+  \omega^0{}_{bc} = \omega^b{}_{0c} = U\,\delta_{bc} , \quad
+  \omega^b{}_{cd} = -W\,\epsilon_{bcd} ,
+  \label{eq:flrw}
+\end{equation}
+all other components zero, with four functions $n$, $a$, $U$, $W$ of $t$. In
+$\omega^i{}_{j\mu}$ the first two indices are Lorentz indices and the last is the
+coordinate index. With the first index lowered, $\omega_{ij\mu} =
+\eta_{ik}\omega^k{}_{j\mu}$, the components are $\omega_{0bc} = -\omega_{b0c} =
+U\delta_{bc}$ and $\omega_{bcd} = W\epsilon_{bcd}$, which shows the antisymmetry in
+the Lorentz indices. The sign in front of $W$ is chosen so that $W$ is the
+coefficient of $\epsilon_{bcd}$ in $\omega_{bcd}$. The ansatz is complete because the
+only tensors that are invariant under spatial rotations are $\delta_{bc}$ and
+$\epsilon_{bcd}$. The lapse $n$ is kept for the variation and set to one afterwards.
+
+Inserted into the definitions (\ref{eq:Sdef}) and (\ref{eq:Rdef}), the ansatz gives
+the torsion in one line. For example,
+$S^b{}_{tc} = \frac12(\partial_ce^b{}_t - \partial_te^b{}_c + \omega^b{}_{0c}e^0{}_t)
+= \frac12(-\dot a + nU)\delta^b_c$ and $S^b{}_{cd} = \frac12a(\omega^b{}_{cd} -
+\omega^b{}_{dc}) = -aW\epsilon_{bcd}$. These are the only non-vanishing components,
+\begin{equation}
+  S^b{}_{tc} = \tfrac12\left(nU - \dot a\right)\delta^b_c , \qquad
+  S^b{}_{cd} = -aW\,\epsilon_{bcd} .
+  \label{eq:SflrwUW}
+\end{equation}
+In the same way the curvature (\ref{eq:Rdef}) has, up to the antisymmetries in its two
+index pairs, the components
+\begin{align}
+  R^0{}_{btc} &= \dot U\,\delta_{bc} , &
+  R^0{}_{bcd} &= 2UW\,\epsilon_{bcd} , \nonumber\\
+  R^b{}_{ctd} &= -\dot W\,\epsilon_{bcd} , &
+  R^b{}_{cde} &= \left(U^2 - W^2\right)\left(\delta_{bd}\delta_{ce}
+  - \delta_{be}\delta_{cd}\right) .
+\end{align}
+The time derivatives $\dot U$ and $\dot W$ come from $\partial_t\omega$, the terms
+$U^2$, $UW$ and $W^2$ from the commutator $[\omega, \omega]$. Inserting these
+components into \eq{eq:L}, with the vacuum energy included through $\lambda$,
+and contracting the indices with $g^{tt} = 1/n^2$ and $g^{bc} = -\delta^{bc}/a^2$
+(Appendix~\ref{app:flrw}) gives the Lagrangian
+\begin{align}
+  \mathcal{L} &= \Mp^2\left(\frac{3\left(U^2 - W^2\right)}{a^2} + \frac{3\dot U}{an} - \lambda\right)
+  - 3g_1\left(\frac{U^4 - 6U^2W^2 + W^4}{a^4} + \frac{\dot U^2 - \dot W^2}{a^2n^2}\right)
+  \nonumber\\
+  &\quad + \frac{3g_3}{4a^2}\left[\left(U - \frac{\dot a}{n}\right)^2 - 4W^2\right] ,
+  \label{eq:LUW}
+\end{align}
+and the reduced action $\int na^3\mathcal{L}\,\mathrm{d}t$.
+
+\paragraph{Hubble rate and connection rate.} It is convenient to introduce the
+three relative quantities or rates
+\begin{equation}
+  H = \frac{\dot a}{na} , \qquad \Hw = \frac{U}{a} , \qquad y = \frac{W}{a} .
+  \label{eq:rates}
+\end{equation}
+Then the torsion (\ref{eq:SflrwUW}) becomes
+\begin{equation}
+  S^b{}_{tc} = \tfrac{an}{2}\left(\Hw - H\right)\delta^b_c , \qquad
+  S^b{}_{cd} = -a^2y\,\epsilon_{bcd} .
+  \label{eq:Sflrw}
+\end{equation}
+In the decomposition (\ref{eq:decomp}) this is a timelike vector part and an
+axial part. At $n = 1$, with $S^\lambda{}_{\mu\nu} = e_i{}^\lambda S^i{}_{\mu\nu}$ and
+$e_b{}^c = \delta_b^c/a$,
+\begin{equation}
+  v_t = S^\lambda{}_{t\lambda} = \frac{1}{a}\sum_b S^b{}_{tb} = \tfrac32\left(\Hw - H\right) ,
+  \qquad s^t = \tfrac16\,\epsilon^{t\lambda\mu\nu}S_{\lambda\mu\nu} = -y ,
+  \label{eq:vsflrw}
+\end{equation}
+while all other components of $v$ and $s$ vanish. A tensor part is not compatible
+with isotropy, since it would need a symmetric traceless spatial tensor, and no
+such tensor is invariant under rotations.
+
+$H$ is the familiar Hubble rate of the metric. $\Hw$ is not an expansion rate. It
+is a parameter of the connection, namely the rate at which parallel transport
+tilts the four-velocity of comoving observers from one observer to the next. To
+see this, consider comoving observers with four-velocity $u$ and let $\xi^b$ be the
+frame components of the separation vector between two neighbouring observers.
+Their coordinate separation is constant, so that $\xi^b$ grows with the scale
+factor, and $(\DD_u\xi)^b = \dot\xi^b = H\xi^b$ at $n = 1$, since the connection
+(\ref{eq:flrw}) has no time component. This is the growth of distances. The
+change of the four-velocity from one observer to the next, as judged by parallel
+transport, is $(\DD_\xi u)^b = \omega^b{}_{0c}\,\xi^c/a = \Hw\,\xi^b$. Without
+torsion the two derivatives agree, $\DD_u\xi - \DD_\xi u = [u, \xi] = 0$, and
+$\Hw = H$. In this case parallel transport tilts the four-velocity exactly as
+much as the observers move apart. With torsion the two rates differ by the
+torsion,
+\begin{equation}
+  \DD_u\xi - \DD_\xi u = \left(H - \Hw\right)\xi .
+\end{equation}
+Fig.~\ref{fig:rates} illustrates the two rates. The vector torsion of the
+configuration is $v_t = \frac32(\Hw - H)$, \eq{eq:vsflrw}. The rate $y$ measures
+the axial torsion, $s^t = -y$, which twists the parallel transport about the
+direction of $\xi$. It is the part considered in the earlier cosmological work
+on CCGG \cite{vandeVenn2023,Kirsch2023}.
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=2mm]}]
+% ---- (a) metric
+\begin{scope}
+\node[anchor=west] at (-0.6,5.0) {\textbf{(a)} metric, distances grow at the rate $H$};
+\draw[->,gray] (-0.5,0) -- (4.6,0) node[below left]{space};
+\draw[->,gray] (-0.5,0) -- (-0.5,4.6) node[left]{$t$};
+\draw[thick] (0.3,0.3) -- (0.3,4.3) node[above]{1};
+\draw[thick] (1.5,0.3) .. controls (1.7,1.6) and (2.4,2.9) .. (3.9,4.3) node[above]{2};
+\draw[->,thick,cTF] (0.3,1.0) -- (1.62,1.0) node[midway,above]{$\xi$};
+\draw[->,thick,cTF] (0.3,3.2) -- (2.98,3.2) node[midway,above]{$\xi$ later};
+\node[align=left,anchor=west] at (0.1,-0.55) {comoving observers 1 and 2:\\ $\dot\xi = H\xi$ (growth of distances)};
+\end{scope}
+% ---- (b) connection, local inertial frame of observer 1
+\begin{scope}[xshift=7.0cm]
+\node[anchor=west] at (-0.9,5.0) {\textbf{(b)} connection, velocities compared at one time};
+\draw[->,gray] (-0.5,0.6) -- (4.6,0.6) node[below left]{space};
+\draw[thick] (0.3,0.6) -- (0.3,1.1);
+\draw[->,thick] (0.3,1.1) -- (0.3,3.4) node[left]{$u_1$};
+\draw[->,thick,cTF] (0.3,1.1) -- (3.3,1.1) node[midway,below]{$\xi$};
+\draw[->,densely dotted,very thick,gray] (3.3,1.1) -- (3.3,3.4);
+\draw[->,dashed,thick,cB] (3.3,1.1) -- (3.85,3.33);
+\draw[->,thick] (3.3,1.1) -- (4.45,3.2) node[right]{$u_2$};
+\draw[gray] (3.3,3.55) -- (3.3,3.8); \draw[gray] (4.45,3.3) -- (4.45,3.8);
+\draw[<->,gray] (3.3,3.72) -- (4.45,3.72) node[midway,above,black]{$H\xi$};
+\draw[<->,cB] (3.72,2.75) -- (4.2,2.75) node[right,cB]{$\Hw\xi$};
+\node[align=left,anchor=west,gray] at (-0.6,-0.1) {dotted, $u_1$ carried to 2 by the Levi-Civita connection};
+\node[align=left,anchor=west,cB] at (-0.6,-0.5) {dashed, $u_1$ carried to 2 by the connection $\omega$};
+\end{scope}
+\end{tikzpicture}
+\caption{Hubble rate and connection rate. (a) Two comoving observers move apart,
+and the frame components of their separation $\xi$ grow at the Hubble rate $H$
+of the metric. (b) The four-velocities compared at one time, drawn in the local
+inertial frame of observer 1. The four-velocity $u_2$ of observer 2 differs from
+$u_1$ carried to observer 2 by parallel transport. With the Levi-Civita
+connection the difference is $H\xi$, the relative velocity of the Hubble flow.
+With the connection $\omega$ of CCGG it is $\Hw\xi$. The torsion is the mismatch
+between the two transports, $(H - \Hw)\xi$. The picture shows vacuum B, where
+$0 < \Hw < H$.}
+\label{fig:rates}
+\end{figure}
+
+\medskip
+In terms of the rates~\eqref{eq:rates}, with $U = a\Hw$, $W = ay$ and
+$\dot U/(an) = \dot H_\omega/n + H\Hw$, $\dot W/(an) = \dot y/n + Hy$, the
+Lagrangian (\ref{eq:LUW}) reads
+\begin{align}
+  \frac{\mathcal{L}}{3} &= -g_1\left[\left(\frac{\dot H_\omega}{n} + H\Hw\right)^2
+  - \left(\frac{\dot y}{n} + Hy\right)^2
+  + \Hw^4 - 6\Hw^2y^2 + y^4\right] \nonumber\\
+  &\quad + \Mp^2\left(\frac{\dot H_\omega}{n} + H\Hw + \Hw^2 - y^2 - \tfrac13\lambda\right)
+  + \tfrac14 g_3\left(H - \Hw\right)^2 - g_3\,y^2 ,
+  \label{eq:Lred}
+\end{align}
+with $H = \dot a/na$. The lapse enters only through the time derivatives, as it
+must, since $\mathrm{d}t/n$ is the proper time of the comoving observers.
+The first bracket is the quadratic curvature term, the second the Einstein-Cartan
+term, and the last two terms are the torsion term, i.e.\ the squares of the
+vector and of the axial torsion.
+
+\subsection{Field equations}
+
+\paragraph{Which variables are varied.} The Euler-Lagrange equations of a
+mechanical system are obtained by varying its coordinates, here the four functions
+$n$, $a$, $U$ and $W$ of the ansatz. The Hubble rate $H = \dot a/na$ is not one of
+them. It is a velocity, and varying it as if it were an independent coordinate
+would give the algebraic condition $\partial\mathcal{L}/\partial H = 0$ instead of
+the equation of motion of $a$. The rates $\Hw = U/a$ and $y = W/a$, by contrast,
+are related to $U$ and $W$ at each instant without derivatives. Replacing
+$(n, a, U, W)$ by $(n, a, \Hw, y)$ is a change of coordinates, which gives an
+equivalent set of equations, $E_{\Hw} = aE_U$, $E_y = aE_W$ and
+$E_a|_{\Hw, y} = E_a|_{U, W} + \Hw E_U + yE_W$, as we checked by computer algebra
+(Appendix~\ref{app:flrw}). We vary with respect to $n$, $a$, $U$ and $W$, in this
+order, set $n = 1$ afterwards and divide by $3a^3$, $3a^2$, $6a^2$ and $-6a^2$.
+This gives
+\begin{align}
+  g_1\left[\left(\dot H_\omega + H\Hw\right)^2 - \left(\dot y + Hy\right)^2
+  - \Hw^4 + 6\Hw^2y^2 - y^4\right] \qquad & \nonumber\\
+  + \Mp^2\left(\Hw^2 - y^2 - \tfrac13\lambda\right)
+  - \tfrac14 g_3\left(H^2 - \Hw^2 + 4y^2\right) &= 0 ,
+  \label{eq:n}\\
+  -g_1\left[\left(\dot H_\omega + H\Hw\right)^2 - \left(\dot y + Hy\right)^2
+  - \Hw^4 + 6\Hw^2y^2 - y^4\right] \qquad & \nonumber\\
+  + \Mp^2\left(2\dot H_\omega + 2H\Hw + \Hw^2 - y^2 - \lambda\right) \qquad & \nonumber\\
+  - \tfrac14 g_3\left(2\dot H + 3H^2 - 2\dot H_\omega - 2H\Hw - \Hw^2 + 4y^2\right) &= 0 ,
+  \label{eq:a}\\
+  g_1\left[\ddot H_\omega + 3H\dot H_\omega + \left(\dot H + 2H^2\right)\Hw - 2\Hw^3 + 6\Hw y^2\right]
+  \qquad & \nonumber\\
+  + \left(\Mp^2 + \tfrac14 g_3\right)\left(\Hw - H\right) &= 0 ,
+  \label{eq:P}\\
+  g_1\left[\ddot y + 3H\dot y + \left(\dot H + 2H^2\right)y - 6\Hw^2y + 2y^3\right]
+  \qquad & \nonumber\\
+  + \left(\Mp^2 + g_3\right)y &= 0 .
+  \label{eq:Q}
+\end{align}
+The torsion-free case is $\Hw = H$, $y = 0$.
+
+\paragraph{Structure.} The structure of Sec.~\ref{sec:evolution} is visible
+directly. Eqs.~(\ref{eq:P}) and (\ref{eq:Q}) are the evolution equations of the
+two torsion modes of this sector, the vector mode $\Hw$ and the axial mode $y$.
+They have the form of oscillators with the friction term $3H$ caused by the
+expansion. The restoring forces contain the weights $4\Mp^2 + g_3$ and
+$\Mp^2 + g_3$ of the irreducible parts (\ref{eq:weights}), and the inertia is
+$g_1$. \eq{eq:n} contains no second derivative and is the constraint that
+generalises the Friedmann equation. It comes from the lapse and would be lost if
+$n = 1$ were set before the variation. \eq{eq:a} is the equation of motion of
+the scale factor. It contains $\dot H$, i.e.\ $\ddot a$, so it is of second order in
+$a$ like the Raychaudhuri equation of General Relativity, which determines the
+acceleration of the expansion. Written for $H$ it is of first order and
+determines how $H$ evolves. The term with $\dot H$ comes only from the torsion
+term, through the square $(H - \Hw)^2$ in \eq{eq:Lred}. For $g_3 = 0$ the equation
+therefore contains no derivative of $H$, and the expansion follows the torsion
+algebraically.
+
+The reduced action $\int na^3\mathcal{L}\,\mathrm{d}t$ is invariant under a change
+of the time variable, $t \to \tilde t(t)$. The reason is that the full action is
+invariant under all diffeomorphisms, and this one maps the ansatz
+(\ref{eq:flrw}) into itself. Only the lapse changes, $n \to n\,\mathrm{d}t/\mathrm{d}\tilde t$,
+while $a$, $U$ and $W$ are scalars under it, and \eq{eq:Lred} contains $n$ only
+in the combination $n\,\mathrm{d}t$ and $\mathrm{d}/n\mathrm{d}t$. Invariance under
+a transformation that depends on an arbitrary function implies an identity
+between the field equations, here the Noether identity. With
+$E_n$, $E_a$, $E_U$ and $E_W$ the left-hand sides of
+Eqs.~(\ref{eq:n})--(\ref{eq:Q}), this implies the Noether identity
+\begin{equation}
+  \dot E_n = -3HE_n + HE_a + 2\left(\dot H_\omega + H\Hw\right)E_U
+  - 2\left(\dot y + Hy\right)E_W ,
+  \label{eq:noetherflrw}
+\end{equation}
+which holds for arbitrary functions $H$, $\Hw$ and $y$, as we verified by
+computer algebra (Appendix~\ref{app:flrw}). If the evolution equations hold,
+$E_a = E_U = E_W = 0$, it reads $\dot E_n = -3HE_n$, so that $E_n$ stays zero if it
+is zero initially. The constraint (\ref{eq:n}) is therefore preserved by the
+evolution. Conversely, if $E_n = E_U = E_W = 0$ at all times, the identity gives
+$HE_a = 0$, so that \eq{eq:a} follows from the other three equations wherever
+$H \neq 0$.
+
+\paragraph{Kinetic terms.} The kinetic terms of the two torsion modes in
+\eq{eq:Lred}, $-g_1\dot H_\omega^2$ and $+g_1\dot y^2$, have opposite signs for
+either sign of $g_1$. The vector mode lives in the boost components
+$\omega_{0bc}$ of the connection, the axial mode in the rotation components
+$\omega_{bcd}$. Their opposite signs are the indefiniteness found in
+Sec.~\ref{sec:vacuumgeneric}.
+
+\paragraph{No torsion.} For $\Hw = H$ and $y = 0$ the last term of \eq{eq:P}
+vanishes, and the equation becomes $g_1(\ddot H + 4H\dot H) = 0$. Written as
+$\mathrm{d}\dot H/\mathrm{d}t = -4(\dot a/a)\dot H$, i.e.\
+$\mathrm{d}\ln\dot H = -4\,\mathrm{d}\ln a$, it integrates to
+\begin{equation}
+  \dot H = \dot H_0\left(\frac{a_0}{a}\right)^4 ,
+\end{equation}
+where $\dot H_0$ and $a_0$ are the values at some initial time. The constraint (\ref{eq:n}) becomes
+\begin{equation}
+  g_1\dot H\left(\dot H + 2H^2\right) + \Mp^2\left(H^2 - \lambda/3\right) = 0 .
+  \label{eq:ntf}
+\end{equation}
+The quadratic curvature term thus acts only through $\dot H$. Constant $H$ with
+$H^2 = \lambda/3$, i.e.\ $\dot H_0 = 0$, solves both equations, and this is de Sitter
+space. Is there a torsion-free solution with $\dot H \neq 0$? The constraint has to
+hold at all times. Its time derivative, with $\ddot H = -4H\dot H$, is
+$2H\dot H\left[\Mp^2 - 2g_1(\dot H + 2H^2)\right] = 0$, so that an expanding universe
+with $\dot H \neq 0$ needs $\dot H + 2H^2 = \Mp^2/2g_1$. Inserted into
+\eq{eq:ntf} this gives $\dot H + 2H^2 = 2\lambda/3$, and the two conditions agree only
+for the single value
+\begin{equation}
+  \lambda = \frac{3\Mp^2}{4g_1} = \frac{\lambda_0}{2} .
+  \label{eq:lamrad}
+\end{equation}
+For every other $\lambda$ the only torsion-free homogeneous solution with flat
+spatial sections is de Sitter space. At $\lambda = \lambda_0/2$ the condition
+$\dot H + 2H^2 = 2\lambda/3$, multiplied by $2a^4H$, reads
+$\mathrm{d}(a^4H^2)/\mathrm{d}t = (\lambda/3)\,\mathrm{d}a^4/\mathrm{d}t$, so that
+\begin{equation}
+  H^2 = \frac{\lambda}{3} + \frac{C}{a^4}
+\end{equation}
+with a constant $C$. This is the expansion of General Relativity with a cosmological
+constant $\lambda$ and radiation, although no matter is present. The scalar curvature,
+$R = -6(\dot H + 2H^2) = -4\lambda$, is constant, and the extra term falls off like the
+energy density of radiation, so that these solutions approach de Sitter space as the
+universe expands. They are torsion-free vacua that are not Einstein spaces, and they
+exist at the same special value of $\lambda$ as the Einstein static universe of
+Sec.~\ref{sec:vacuumgeneric}.
+
+\subsection{The vacua}
+\label{sec:vacua}
+
+A homogeneous vacuum is a solution with constant $H$, $\Hw$ and $y$. Then
+Eqs.~(\ref{eq:P}) and (\ref{eq:Q}) become
+\begin{align}
+  (\Hw - H)\left[4\Mp^2 + g_3 - 8g_1\Hw(\Hw + H)\right] + 24\,g_1\Hw y^2 &= 0 ,
+  \label{eq:Pc}\\
+  y\left[\Mp^2 + g_3 + 2g_1\left(H^2 - 3\Hw^2 + y^2\right)\right] &= 0 ,
+  \label{eq:Qc}
+\end{align}
+The first equation is \eq{eq:P} multiplied by four, the second is \eq{eq:Q}.
+Together with the constraint (\ref{eq:n}), which has become algebraic, they are
+three equations for the three constants $H$, $\Hw$ and $y$ at given $\lambda$.
+\eq{eq:a} then holds automatically by the Noether identity
+(\ref{eq:noetherflrw}), since $H \neq 0$. Three kinds of vacua follow.
+
+\paragraph{No torsion.} $\Hw = H$ and $y = 0$ satisfy Eqs.~(\ref{eq:Pc}) and
+(\ref{eq:Qc}), and the constraint (\ref{eq:n}) reduces to
+$\Mp^2(H^2 - \lambda/3) = 0$. For $\lambda > 0$ this is de Sitter space with
+$H^2 = \lambda/3$, for $\lambda = 0$ Minkowski spacetime. Both belong to the class
+(ii) of Sec.~\ref{sec:vacuumgeneric}. For $\lambda = \lambda_0$ the curvature
+equals $\bar R$, the momenta vanish, and the de Sitter space is the state (i) of
+vanishing momenta, with $H^2 = g_2 = \Mp^2/2g_1$. We call it the $q = 0$ state.
+
+\paragraph{Vector torsion.} For $y = 0$ and $\Hw \neq H$, \eq{eq:Pc} can be divided
+by $\Hw - H$ and leaves
+\begin{equation}
+  8g_1\Hw^2 + 8g_1H\Hw - \left(4\Mp^2 + g_3\right) = 0 .
+  \label{eq:Hc}
+\end{equation}
+This is a relation between the two rates. Read as a quadratic equation for $\Hw$
+at given $H$, it has two roots $\Hw^{(1)}$ and $\Hw^{(2)}$ with
+\begin{equation}
+  \Hw^{(1)} + \Hw^{(2)} = -H , \qquad
+  \Hw^{(1)}\Hw^{(2)} = -\frac{4\Mp^2 + g_3}{8g_1} .
+  \label{eq:vieta}
+\end{equation}
+For $g_1 > 0$ and $g_3 > -4\Mp^2$ the product is negative, so one root is
+positive and one negative. The Hubble rate itself is fixed by the constraint
+(\ref{eq:n}). To evaluate it on the vector branch we use \eq{eq:Hc} in the form
+$\Hw^2 = (4\Mp^2 + g_3)/8g_1 - H\Hw$ to replace every $\Hw^2$, and its square to
+replace $\Hw^4$. All terms with $\Hw$ then cancel, and the constraint becomes
+\begin{equation}
+  \frac{g_3}{4}\left(\kappa - H^2\right) = 0 , \qquad
+  \kappa = \frac{3\left(4\Mp^2 + g_3\right)^2 - 64\,\Mp^2g_1\lambda}{48\,g_1g_3} ,
+  \label{eq:kappa}
+\end{equation}
+for either root (Appendix~\ref{app:flrw}). The Hubble rate of a vacuum with vector
+torsion is therefore $H^2 = \kappa$, independently of the root, and with
+$H = +\sqrt\kappa$ \eq{eq:Hc} gives the two values of $\Hw$. The field equations
+are invariant under time reversal, $t \to -t$, which changes the signs of $H$
+and $\Hw$ and leaves $y^2$ unchanged. The solutions with $H = -\sqrt\kappa$ are
+the time reverses of the expanding ones, i.e.\ contracting vacua. Altogether the
+vector branch consists of four solutions, two expanding and two contracting.
+
+Eliminating $H$ instead of $\Hw$ leads to the same result in another form, a
+quadratic equation for $\Hw^2$ whose two roots are the squares of the two values
+of $\Hw$ (Appendix~\ref{app:flrw}). The vacuum exists if $\kappa > 0$. For
+$g_1, g_3 > 0$ this is the case for
+\begin{equation}
+  \lambda < \lambda_\kappa = \frac{3\left(4\Mp^2 + g_3\right)^2}{64\,\Mp^2g_1} ,
+\end{equation}
+in particular for $\lambda = 0$, where
+\begin{equation}
+  H^2 = \frac{\left(4\Mp^2 + g_3\right)^2}{16\,g_1g_3} .
+  \label{eq:H2flat}
+\end{equation}
+Torsion thus produces an expanding vacuum even without a cosmological term.
+
+\paragraph{Torsional dark energy.} The Hubble rate of the torsionful vacua can be
+written as an effective cosmological constant. Splitting \eq{eq:kappa} as
+$3\kappa = \frac{4\Mp^2 + g_3}{g_3}\cdot\frac{3(4\Mp^2 + g_3)}{16g_1}
+- \frac{4\Mp^2}{g_3}\lambda$ and adding and subtracting $\lambda$ gives
+\begin{equation}
+  \Lambda_{\mathrm{eff}} = 3H^2 = \lambda + \Lambda_T , \qquad
+  \Lambda_T = \frac{4\Mp^2 + g_3}{g_3}\left(\lambda_c - \lambda\right) , \qquad
+  \lambda_c = \frac{3\left(4\Mp^2 + g_3\right)}{16\,g_1} .
+  \label{eq:LambdaT}
+\end{equation}
+The term $\Lambda_T$ is the contribution of the torsion. At $\lambda = \lambda_c$
+it vanishes, and there $H^2 = \lambda_c/3 = (4\Mp^2 + g_3)/16g_1$, so that
+\eq{eq:Hc} is solved by $\Hw = H$. One of the two torsionful vacua then has no
+torsion and coincides with torsion-free de Sitter space.
+
+\paragraph{Axial torsion.} For $\Hw = H$, \eq{eq:Pc} reduces to $24g_1Hy^2 = 0$. A
+purely axial vacuum therefore has $H = 0$, and Eqs.~(\ref{eq:Qc}) and (\ref{eq:n})
+then require $y^2 = -(\Mp^2 + g_3)/2g_1$, which is real only for
+$g_1(\Mp^2 + g_3) < 0$, and the special value $\lambda = 3(\Mp^2 + g_3)^2/4\Mp^2g_1$.
+For $g_1, g_3 > 0$ and for generic $\lambda$ there is no purely axial vacuum.
+
+\paragraph{Vector and axial torsion together.} If both $y \neq 0$ and
+$\Hw \neq H$, \eq{eq:Qc} fixes $y^2 = 3\Hw^2 - H^2 - (\Mp^2 + g_3)/2g_1$. Inserted
+into \eq{eq:Pc} this leaves one relation between $H$ and $\Hw$,
+\begin{equation}
+  64g_1\Hw^3 - 16g_1H^2\Hw - \left(8\Mp^2 + 11g_3\right)\Hw
+  - \left(4\Mp^2 + g_3\right)H = 0 ,
+  \label{eq:mixed}
+\end{equation}
+a curve in the plane of the two rates, and the constraint (\ref{eq:n}) gives the
+value of $\lambda$ at each point of it. The points with $y^2 > 0$ are vacua. They
+exist. At the sample couplings (\ref{eq:sample}) they form a single branch for
+$0.406\,\Mp^2 < \lambda < 0.551\,\Mp^2$, which leaves torsion-free de Sitter space
+at $\lambda = 0.551\,\Mp^2$ and ends on the vector branch at
+$\lambda = 0.406\,\Mp^2$ (Appendix~\ref{app:flrw}). We shall see in
+Sec.~\ref{sec:stability} what the two end points mean and that every vacuum of
+this branch is unstable.
+
+\subsection{Vacua A and B}
+\label{sec:AB}
+
+We define, for the expanding solutions of the vector branch,
+\begin{itemize}
+\item \emph{vacuum B} as the expanding torsionful vacuum with $\Hw > 0$,
+\item \emph{vacuum A} as the expanding torsionful vacuum with $\Hw < 0$,
+\end{itemize}
+both with $H = \sqrt\kappa$. From \eq{eq:Hc} the two values are
+\begin{equation}
+  \Hw = -\frac{H}{2} \pm \sqrt{\frac{H^2}{4} + \frac{4\Mp^2 + g_3}{8g_1}} ,
+  \label{eq:Hwroots}
+\end{equation}
+with the upper sign for B. Table~\ref{tab:vacua} gives the values at the sample
+couplings (\ref{eq:sample}).
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lccc}
+\toprule
+ & $H$ & $\Hw$ & $H - \Hw$ \\
+\midrule
+Minkowski spacetime & $0$ & $0$ & $0$ \\
+vacuum B & $0.9129$ & $0.2224$ & $0.6905$ \\
+vacuum A & $0.9129$ & $-1.1354$ & $2.0483$ \\
+\bottomrule
+\end{tabular}
+\caption{Homogeneous vacua at the sample couplings (\ref{eq:sample}), in units of
+$\Mp$. Torsion-free de Sitter space coincides with Minkowski spacetime at
+$\lambda = 0$.}
+\label{tab:vacua}
+\end{table}
+
+\paragraph{Interpretation.} In both vacua the metric is de Sitter space with the
+Hubble rate $H$. An observer who measures distances, or a field that couples only
+to the metric, sees an ordinary de Sitter universe. The two vacua differ in the
+connection. In vacuum B parallel transport tilts the four-velocity of comoving
+observers less than their separation grows, $0 < \Hw < H$ for $\lambda$ below the
+value $\lambda_c$ of \eq{eq:LambdaT}. In vacuum A it tilts it the other way,
+$\Hw < 0$, while distances grow. The torsion of A is correspondingly larger. In both vacua the torsion is a vector
+along the cosmic time direction, $v_t = \frac32(\Hw - H)$, and it is the gradient
+of a function of time. The connection is then the Levi-Civita connection of the
+conformally rescaled vierbein $\Omega\,e^i{}_\mu$ with
+\begin{equation}
+  \Omega = \mathrm{e}^{(\Hw - H)t} .
+\end{equation}
+To see this, note that by \eq{eq:SflrwUW} a connection of the form (\ref{eq:flrw})
+with $W = 0$ is torsion-free with respect to a vierbein with lapse $n$ and scale
+factor $a$ exactly if $nU = \dot a$. For the rescaled vierbein, with lapse
+$\Omega$ and scale factor $\Omega a$, this condition reads
+$\Omega U = (\Omega a)^{\boldsymbol{\cdot}}$, i.e.\ $U = a(H + \dot\Omega/\Omega)$,
+which agrees with $U = a\Hw$ for the $\Omega$ above. In this sense $\Hw$ is the Hubble rate of the rescaled metric $\Omega^2g_{\mu\nu}$,
+not of the metric that measures distances, and the connection differs from the
+Levi-Civita connection only by this rescaling. A torsionful vacuum thus carries
+two conformally related geometries, the de Sitter metric that determines
+distances, and a second metric that determines parallel transport.
+Since the spin density of a Dirac field couples only to the axial torsion
+(Sec.~\ref{sec:action}), neither spinless matter nor Dirac fields at minimal
+coupling feel the torsion of A or B directly.
+
+\medskip
+At $\lambda = \lambda_c$ the root $\Hw = H$ found below \eq{eq:LambdaT} is the
+positive one, so it is vacuum B whose torsion vanishes there, and B coincides with
+torsion-free de Sitter space. Along the branch, the positive root of
+\eq{eq:Hwroots} decreases as $H$ grows, and $H$ grows as $\lambda$ decreases. For $g_1, g_3 > 0$ and
+$\lambda < \lambda_c$, vacuum B has $0 < \Hw < H$ and $\Lambda_T > 0$. Its torsion
+then acts as a positive vacuum energy, a torsional dark energy, which exists even
+for $\lambda = 0$ and for negative $\lambda$. For $\lambda_c < \lambda <
+\lambda_\kappa$ vacuum B has $\Hw > H$ and $\Lambda_T < 0$. We shall see in
+Sec.~\ref{sec:stability} that for $g_3 \ge \Mp^2/2$ B is stable exactly where
+$\Lambda_T > 0$, and for smaller $g_3$ in almost all of this range. The
+torsional dark energy is then a property of the stable vacuum, and its size is
+fixed by the couplings. For $g_3 \sim \Mp^2$ and $\lambda$ not much larger than
+$\lambda_c$, \eq{eq:kappa} gives $H \sim \Mp/\sqrt{g_1}$, and so does the $q = 0$
+state, $H^2 = \Mp^2/2g_1$. The size of the observed cosmological constant
+therefore constrains $g_1$, a question we take up in Sec.~\ref{sec:energy} once
+the stable states are known. The
+torsional dark energy of the earlier work \cite{vandeVenn2023,Kirsch2023} is
+carried by the axial torsion, whereas here it is carried by the vector torsion.
+
+\medskip
+Vacuum B is the counterpart in CCGG of the self-accelerating solution of
+Nikiforova, Randjbar-Daemi and Rubakov \cite{NRR2017}, a de Sitter metric sustained
+by torsion without a cosmological term, in a theory whose curvature-squared terms
+contain only the Ricci part of the curvature. The torsion of that solution has,
+besides a vector part along the time direction, an axial part, whereas B carries
+vector torsion only. In CCGG the vacua with both parts form the branch
+(\ref{eq:mixed}), which will turn out to be unstable. The way the torsionful branch
+joins torsion-free de Sitter space is the same in both theories. When a bare
+cosmological term is added, the torsionful branch of Ref.~\cite{NikiforovaDamour2018}
+meets the torsion-free de Sitter branch at a single point, where the two curves
+cross with different tangents, as vacuum B meets torsion-free de Sitter space at
+$\lambda = \lambda_c$, where its torsion vanishes. A special case of A and B is known as
+well. The de Sitter gauge theory of gravity \cite{HuangZhangGuo2008} has, in the
+variables used here, the Lagrangian (\ref{eq:L}) with $g_3 = 2\Mp^2$ and
+$\lambda = \lambda_0$, and Huang and Ma found its two de Sitter solutions with constant
+vector torsion, both with $H^2 = \lambda_0/12$ \cite{HuangMa2009}. At these couplings
+\eq{eq:kappa} gives $H^2 = \lambda_0/12$ for both A and B, with $\Hw = -3H$ and
+$\Hw = 2H$, and the torsion of the two solutions stands in the same ratio as that of
+A and B.
+
+\subsection{Spatially curved sections}
+\label{sec:curved}
+
+For spatial sections of constant curvature $K_s = K_0/a^2$ the reduction
+proceeds in the same way, with the spin connection of the curved spatial
+sections added to the ansatz (\ref{eq:flrw}). The scale factor $a$ is
+dimensionless, and the constant $K_0$ has the dimension of mass squared. It is
+the curvature of the sections when $a = 1$, positive for closed and negative for
+open sections. The spatial curvature enters the reduced Lagrangian only through
+the replacement $U^2 - W^2 \to U^2 - W^2 + K_0$ in the terms without time
+derivatives (Appendix~\ref{app:flrw}). Two remarks suffice here.
+
+Firstly, the de Sitter vacua of this section are written in spatially flat
+coordinates, in which their rates are constant. De Sitter space can also be sliced
+by closed or open sections, but then its scale factor is not an exponential and
+its rates are not constant, so the vacua do not appear as constant solutions of
+the curved reduction.
+
+Secondly, a static universe, $H = 0$, has constant $a$, $U$ and $W$. The two
+torsion equations, the constraint and the equation of $a$ are then four algebraic
+equations for three constants. A solution therefore exists only for special
+values of $\lambda$. The Einstein static universe of Sec.~\ref{sec:vacuumgeneric},
+with $K_s = 1/A^2 = \Mp^2/2g_1$ at $\lambda = \lambda_0/2$, is the torsion-free example.
+Its stability has not been analysed.

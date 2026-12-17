@@ -1,0 +1,220 @@
+%=====================================================================
+\section{Variation of the action}
+\label{app:variation}
+
+\subsection{Variations of the field strengths}
+\label{app:densities}
+
+The full covariant derivative $\DD$ annihilates the vierbein and the metric
+(Sec.~\ref{sec:fields}). Its affine connection has the antisymmetric part
+\begin{equation}
+  \gamma^\lambda{}_{\mu\nu} - \gamma^\lambda{}_{\nu\mu}
+  = e_i{}^\lambda\left(\partial_\nu e^i{}_\mu - \partial_\mu e^i{}_\nu
+  + \omega^i{}_{j\nu}e^j{}_\mu - \omega^i{}_{j\mu}e^j{}_\nu\right)
+  = 2S^\lambda{}_{\mu\nu} .
+\end{equation}
+The variations $\delta\omega^{ij}{}_\mu$ and $\delta e^k{}_\mu$ are tensors, and
+their covariant derivatives differ from the derivatives in
+Eqs.~(\ref{eq:Sdef}) and (\ref{eq:Rdef}) by the affine connection on the
+coordinate index. In the antisymmetrised combinations only its antisymmetric
+part survives. Hence
+\begin{align}
+  \delta R^{ij}{}_{\mu\nu} &= \DD_\mu\delta\omega^{ij}{}_\nu - \DD_\nu\delta\omega^{ij}{}_\mu
+  - 2S^\lambda{}_{\mu\nu}\,\delta\omega^{ij}{}_\lambda , \label{eq:dR}\\
+  \delta S^i{}_{\mu\nu} &= \tfrac12\left(\DD_\nu\delta e^i{}_\mu - \DD_\mu\delta e^i{}_\nu\right)
+  + S^\lambda{}_{\mu\nu}\,\delta e^i{}_\lambda
+  + \tfrac12\left(\delta\omega^i{}_{j\nu}e^j{}_\mu - \delta\omega^i{}_{j\mu}e^j{}_\nu\right) .
+  \label{eq:dS}
+\end{align}
+The derivatives of the variations are removed with the rule (\ref{eq:parts}),
+which follows from \eq{eq:divV}. The surface terms are dropped.
+
+\subsection{Connection equation}
+
+With Eqs.~(\ref{eq:dR}) and (\ref{eq:dS}) at fixed vierbein,
+\begin{align}
+  \frac{1}{\varepsilon}\,\delta\tilde{\mathcal{L}}_{\mathrm{Gr}} =\;
+  &-g_1 R_{ij}{}^{\mu\nu}\left(\DD_\mu\delta\omega^{ij}{}_\nu
+  - S^\lambda{}_{\mu\nu}\,\delta\omega^{ij}{}_\lambda\right)
+  - \Mp^2 e_i{}^\mu e_j{}^\nu\left(\DD_\mu\delta\omega^{ij}{}_\nu
+  - S^\lambda{}_{\mu\nu}\,\delta\omega^{ij}{}_\lambda\right) \nonumber\\
+  &+ g_3 S_{ij}{}^\nu\,\delta\omega^{ij}{}_\nu ,
+\end{align}
+with $S_{ij}{}^\nu = S_i{}^{\mu\nu}e_{j\mu}$. By \eq{eq:parts} the first term
+becomes $g_1[(\DD_\mu - 2v_\mu)R_{ij}{}^{\mu\nu}
++ S^\nu{}_{\lambda\mu}R_{ij}{}^{\lambda\mu}]\delta\omega^{ij}{}_\nu$. In the
+second term $\DD$ annihilates the vierbein, so that only $2v_\mu$ acts, and it
+becomes
+\begin{equation}
+  \Mp^2\left(-2v_\mu e_i{}^\mu e_j{}^\nu + S^\nu{}_{\mu\lambda}e_i{}^\mu e_j{}^\lambda\right)
+  \delta\omega^{ij}{}_\nu
+  \;\to\; \Mp^2\left(S^\nu{}_{ij} + e_i{}^\nu v_j - e_j{}^\nu v_i\right)
+  \delta\omega^{ij}{}_\nu ,
+\end{equation}
+after antisymmetrisation in $i$ and $j$. The coefficient of
+$\delta\omega^{ij}{}_\nu$, antisymmetrised in $i$ and $j$, is the left-hand side
+of \eq{eq:C}. The matter term (\ref{eq:sources}) adds $-\Sigma_{ij}{}^\nu$.
+
+\subsection{Vierbein equation}
+
+At fixed connection the vierbein enters through $\varepsilon$, through the
+metric that raises the indices of the curvature and of the torsion, through the
+inverse vierbein in $R$, and through the vierbein and its derivative in
+$S^i{}_{\mu\nu}$. With
+$\delta\varepsilon = \varepsilon\,e_k{}^\sigma\delta e^k{}_\sigma$,
+$\delta e_i{}^\mu = -e_i{}^\sigma e_k{}^\mu\delta e^k{}_\sigma$ and
+$\delta g^{\alpha\mu} = -\left(e_k{}^\alpha g^{\mu\sigma} + e_k{}^\mu g^{\alpha\sigma}\right)\delta e^k{}_\sigma$
+one finds term by term
+\begin{align}
+  \delta\left(-\tfrac{g_1}{4}\varepsilon R_{ij\mu\nu}R^{ij\mu\nu}\right)
+  &= \varepsilon g_1\left(R^{ij\sigma\nu}R_{ijk\nu}
+  - \tfrac14 e_k{}^\sigma R_{ij\mu\nu}R^{ij\mu\nu}\right)\delta e^k{}_\sigma , \\
+  \delta\left(-\tfrac{\Mp^2}{2}\varepsilon\left(R + 2\lambda_0\right)\right)
+  &= \varepsilon\Mp^2\left(R^\sigma{}_k - \tfrac12 e_k{}^\sigma\left(R + 2\lambda_0\right)\right)\delta e^k{}_\sigma , \\
+  \delta\left(\tfrac{g_3}{2}\varepsilon S_{l\mu\nu}S^{l\mu\nu}\right)\Big|_{\text{metric}}
+  &= -2\varepsilon g_3\left(S_l{}^{\sigma\nu}S^l{}_{k\nu}
+  - \tfrac14 e_k{}^\sigma S_{l\mu\nu}S^{l\mu\nu}\right)\delta e^k{}_\sigma .
+\end{align}
+The explicit dependence of the torsion on the vierbein, \eq{eq:dS} at fixed
+connection, gives
+\begin{equation}
+  \varepsilon g_3S_k{}^{\mu\nu}\left(\DD_\nu\delta e^k{}_\mu
+  + S^\lambda{}_{\mu\nu}\,\delta e^k{}_\lambda\right)
+  \simeq \varepsilon g_3\left[-\left(\DD_\nu - 2v_\nu\right)S_k{}^{\rho\nu}
+  + S^\rho{}_{\mu\nu}S_k{}^{\mu\nu}\right]\delta e^k{}_\rho ,
+\end{equation}
+where \eq{eq:parts} was used. The sum of all terms is the left-hand side of
+\eq{eq:V}. The matter term (\ref{eq:sources}) adds $-T_{k}{}^\rho$.
+
+\subsection{Momentum form}
+\label{app:momentumform}
+
+We insert $R = q/g_1 + \bar R$ and $S = k/g_3$. The quadratic curvature term of
+\eq{eq:V} gives three contributions. The term quadratic in $q$ is the first term
+of \eq{eq:Vq}. The term quadratic in $\bar R$ vanishes, since
+$\bar R^{ij\rho\nu}\bar R_{ijk\nu} = 6g_2^2\,e_k{}^\rho$ and
+$\bar R_{ij\mu\nu}\bar R^{ij\mu\nu} = 24g_2^2$. The cross terms are
+\begin{equation}
+  q^{ij\rho\nu}\bar R_{ijk\nu} + \bar R^{ij\rho\nu}q_{ijk\nu}
+  - \tfrac12 e_k{}^\rho q_{ij\mu\nu}\bar R^{ij\mu\nu}
+  = -2g_2\left(Q_k{}^\rho + Q^\rho{}_k\right) + g_2\,e_k{}^\rho\,Q ,
+\end{equation}
+with $Q_k{}^\rho = q_{kj}{}^{\rho\nu}e^j{}_\nu$,
+$Q^\rho{}_k = e_i{}^\rho q^{ij}{}_{\mu\nu}e_k{}^\mu e_j{}^\nu$ and
+$Q = q^{ij}{}_{ij}$. The two contractions differ in general, since the
+curvature of a connection with torsion has no pair symmetry. The Einstein term
+gives, with $\bar R^\rho{}_k = -3g_2e_k{}^\rho$, $\bar R = -12g_2$ and
+$\Mp^2/g_1 = 2g_2$,
+\begin{equation}
+  \Mp^2\left(R^\rho{}_k - \tfrac12 e_k{}^\rho R - \lambda_0e_k{}^\rho\right)
+  = 2g_2\left(Q^\rho{}_k - \tfrac12 e_k{}^\rho Q\right)
+  + \Mp^2\left(3g_2 - \lambda_0\right)e_k{}^\rho .
+\end{equation}
+The last term vanishes by $\lambda_0 = 3g_2$. In the sum the terms with
+$Q^\rho{}_k$ and with $Q$ cancel, and $-2g_2Q_k{}^\rho$ remains. The torsion
+terms are rewritten with $k = g_3S$. This gives \eq{eq:Vq}.
+
+In the connection equation (\ref{eq:C}) the divergence of $R = q/g_1 + \bar R$ splits
+accordingly. Since $\DD$ annihilates the vierbein,
+\begin{align}
+  g_1\left[\left(\DD_\mu - 2v_\mu\right)\bar R_{ij}{}^{\mu\nu}
+  + S^\nu{}_{\lambda\mu}\bar R_{ij}{}^{\lambda\mu}\right]
+  &= -g_1g_2\left[-2v_\mu\left(e_i{}^\mu e_j{}^\nu - e_i{}^\nu e_j{}^\mu\right)
+  + 2S^\nu{}_{ij}\right] \nonumber\\
+  &= -\Mp^2\left(S^\nu{}_{ij} + e_i{}^\nu v_j - e_j{}^\nu v_i\right) .
+\end{align}
+This cancels the Einstein term and gives \eq{eq:Cq}.
+
+\subsection{Noether identities}
+\label{app:noether}
+
+We write the variation of the gravitational action as
+$\delta\tilde{\mathcal{L}}_{\mathrm{Gr}} = \varepsilon\left(E_k{}^\rho\delta e^k{}_\rho
++ P_{ij}{}^\nu\delta\omega^{ij}{}_\nu\right) + \partial_\mu(\dots)$.
+
+\paragraph{Local Lorentz invariance.} An infinitesimal transformation with the
+parameter $\epsilon^i{}_j(x)$, $\epsilon_{ij} = -\epsilon_{ji}$, acts as
+$\delta e^i{}_\mu = \epsilon^i{}_je^j{}_\mu$ and
+$\delta\omega^i{}_{j\mu} = -\DD_\mu\epsilon^i{}_j$. Invariance of the action and
+the rule (\ref{eq:parts}) give
+$\epsilon^{kj}\left[E_{kj} + (\DD_\nu - 2v_\nu)P_{kj}{}^\nu\right] = 0$ for
+arbitrary $\epsilon^{kj}$. The antisymmetric part of the bracket vanishes, which
+is \eq{eq:NL}.
+
+\paragraph{Diffeomorphisms.} Under an infinitesimal change of coordinates along a
+vector field $\xi^\mu$ the fields change by their Lie derivatives,
+$\mathcal{L}_\xi e^i{}_\mu = \xi^\nu\partial_\nu e^i{}_\mu + e^i{}_\nu\partial_\mu\xi^\nu$
+and $\mathcal{L}_\xi\omega^i{}_{j\mu} = \xi^\nu\partial_\nu\omega^i{}_{j\mu}
++ \omega^i{}_{j\nu}\partial_\mu\xi^\nu$. These expressions contain the connection
+only through partial derivatives and are not covariant under local Lorentz
+transformations. We therefore add the Lorentz transformation with the parameter
+$\epsilon^i{}_j = \xi^\nu\omega^i{}_{j\nu}$, which is also a symmetry of the action.
+For the vierbein, with $\xi^i = e^i{}_\nu\xi^\nu$,
+\begin{align}
+  \delta e^i{}_\mu &= \xi^\nu\partial_\nu e^i{}_\mu + e^i{}_\nu\partial_\mu\xi^\nu
+  + \xi^\nu\omega^i{}_{j\nu}e^j{}_\mu \nonumber\\
+  &= \underbrace{\partial_\mu\left(e^i{}_\nu\xi^\nu\right) + \omega^i{}_{j\mu}e^j{}_\nu\xi^\nu}_{\DD_\mu\xi^i}
+  + \xi^\nu\underbrace{\left(\partial_\nu e^i{}_\mu - \partial_\mu e^i{}_\nu
+  + \omega^i{}_{j\nu}e^j{}_\mu - \omega^i{}_{j\mu}e^j{}_\nu\right)}_{2S^i{}_{\mu\nu}} ,
+\end{align}
+where we added and subtracted $\xi^\nu\partial_\mu e^i{}_\nu$ and
+$\xi^\nu\omega^i{}_{j\mu}e^j{}_\nu$. For the connection, with
+$\delta\omega^i{}_{j\mu} = -\DD_\mu\epsilon^i{}_j = -\partial_\mu\epsilon^i{}_j
+- \omega^i{}_{k\mu}\epsilon^k{}_j + \omega^k{}_{j\mu}\epsilon^i{}_k$ for the Lorentz part,
+the terms with $\partial_\mu\xi^\nu$ cancel and
+\begin{equation}
+  \delta\omega^i{}_{j\mu} = \xi^\nu\left(\partial_\nu\omega^i{}_{j\mu} - \partial_\mu\omega^i{}_{j\nu}
+  + \omega^i{}_{k\nu}\omega^k{}_{j\mu} - \omega^i{}_{k\mu}\omega^k{}_{j\nu}\right)
+  = \xi^\nu R^i{}_{j\nu\mu} .
+\end{equation}
+The combined transformation thus acts covariantly,
+\begin{equation}
+  \delta e^i{}_\mu = \DD_\mu\xi^i + 2\xi^\nu S^i{}_{\mu\nu} , \qquad
+  \delta\omega^{ij}{}_\mu = \xi^\nu R^{ij}{}_{\nu\mu} .
+\end{equation}
+Since the action is invariant, $\int\varepsilon\,(E_k{}^\rho\delta e^k{}_\rho
++ P_{ij}{}^\rho\delta\omega^{ij}{}_\rho)\,\mathrm{d}^4x = 0$ for every $\xi$. The term
+$\varepsilon E_k{}^\rho\DD_\rho\xi^k$ is integrated by parts with
+\eq{eq:parts}, which gives $-\varepsilon\xi^k(\DD_\rho - 2v_\rho)E_k{}^\rho$ plus a
+boundary term. What remains is
+$\int\varepsilon\,\xi^\nu[-e^k{}_\nu(\DD_\rho - 2v_\rho)E_k{}^\rho
++ 2E_k{}^\rho S^k{}_{\rho\nu} + P_{ij}{}^\rho R^{ij}{}_{\nu\rho}]\,\mathrm{d}^4x = 0$
+for arbitrary $\xi^\nu$, so the bracket vanishes identically. With $\DD e = 0$
+this is \eq{eq:ND}.
+
+\subsection{Antisymmetric part of the Ricci tensor}
+\label{app:ricci}
+
+Differentiating the definition (\ref{eq:Sdef}) of the torsion and using the
+definition (\ref{eq:Rdef}) of the curvature gives the first Bianchi identity of
+the Riemann-Cartan connection,
+\begin{equation}
+  \sum_{\mathrm{cycl}(\lambda\mu\nu)}\left(\partial_\lambda S^i{}_{\mu\nu}
+  + \omega^i{}_{j\lambda}S^j{}_{\mu\nu}\right)
+  = -\frac12\sum_{\mathrm{cycl}(\lambda\mu\nu)}R^i{}_{j\lambda\mu}e^j{}_\nu ,
+\end{equation}
+where the sums run over the cyclic permutations of $(\lambda\mu\nu)$. On the
+left-hand side we replace the partial by the full covariant derivative. The
+affine connection then appears only through its antisymmetric part, and with the
+Lorentz index converted,
+\begin{equation}
+  \sum_{\mathrm{cycl}(\lambda\mu\nu)}\left(\DD_\lambda S^\rho{}_{\mu\nu}
+  + 2S^\kappa{}_{\mu\lambda}S^\rho{}_{\kappa\nu}\right)
+  = -\frac12\sum_{\mathrm{cycl}(\lambda\mu\nu)}R^\rho{}_{\nu\lambda\mu} ,
+\end{equation}
+with $R^\rho{}_{\nu\lambda\mu} = e_i{}^\rho R^i{}_{j\lambda\mu}e^j{}_\nu$. We
+contract $\rho$ with $\lambda$. On the right-hand side
+$R^\lambda{}_{\lambda\mu\nu} = 0$, because $R_{\lambda\kappa\mu\nu}$ is
+antisymmetric in its first two indices, and the Ricci tensor
+$R_{\nu\mu} = R^\lambda{}_{\nu\lambda\mu}$, which agrees with the definition after
+\eq{eq:V}, leaves $-R_{[\nu\mu]}$. On the left-hand side the derivative terms give
+$\DD_\lambda S^\lambda{}_{\mu\nu} + \DD_\mu v_\nu - \DD_\nu v_\mu$. Of the three
+quadratic terms the first and the third cancel after renaming the summation
+indices, and the second gives $2v_\kappa S^\kappa{}_{\nu\mu}$. Hence
+\begin{equation}
+  R_{[\nu\mu]} = -\left(\DD_\lambda - 2v_\lambda\right)S^\lambda{}_{\mu\nu}
+  - \DD_\mu v_\nu + \DD_\nu v_\mu ,
+\end{equation}
+which is \eq{eq:Ricanti} with $\nu = \rho$ and $\mu = \sigma$.
+
+%---------------------------------------------------------------------

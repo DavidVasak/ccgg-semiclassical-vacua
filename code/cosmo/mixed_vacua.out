@@ -1,0 +1,67 @@
+Mixed curve: 64*g1*w^3-16*g1*h^2*w-(8*Mp^2+11*g3)*w-(4*Mp^2+g3)*h = 0
+lambda along it: 3/4*(8*(-h^2*w^2+4*w^4)*g1^2+(2*(h^2-4*w^2)*Mp^2+g3*(h^2-11*w^2))*g1+(Mp^2+g3)^2)/g1/Mp^2
+Warning, (in Exps) `i` is implicitly declared local |mixed_vacua.mpl:40|
+                      cpl := {Mp = 1, g1 = 7/3, g3 = 5/7}
+
+                               lc := 0.3788265306
+
+                               lk := 0.4464741254
+
+                              lax := 0.5510204082
+
+
+=== g1 = 7/3, g3 = 5/7:  lambda_c = 0.3788, lambda_kappa = 0.4465, lambda_ax = 0.5510
+       Hw         H         y    lambda     resid | isotropic exponents (constraint mode -3H removed)
+   0.4000    0.3322    0.0477    0.4528   2.5e-10 | [.2010+0.*I, -.4983+.5194*I, -.4983-.5194*I, -1.198+0.*I]  max Re = 0.2010
+   0.4200    0.4005    0.0377    0.5196   1.3e-09 | [-.6008+.8319*I, -.6008-.8319*I, .6561e-1+0.*I, -1.267+0.*I]  max Re = 0.0656
+                              hax := 0.4285714285
+
+   end point (i): torsion-free de Sitter, H = Hw = 0.4286, lambda = 3H^2 = 0.5510 (= lambda_ax)
+                  ep := [{h = 0.2737691540, w = 0.3839689607}]
+
+   end point (ii): vector branch, H = 0.2738, Hw = 0.3840 (vacuum B), lambda = 0.4063
+                       cpl := {Mp = 1, g1 = 7/3, g3 = 3}
+
+                               lc := 0.5625000000
+
+                               lk := 0.9843750000
+
+                               lax := 1.285714286
+
+
+=== g1 = 7/3, g3 = 3:  lambda_c = 0.5625, lambda_kappa = 0.9844, lambda_ax = 1.2857
+       Hw         H         y    lambda     resid | isotropic exponents (constraint mode -3H removed)
+   0.6000    0.4489    0.1461    1.0705   2.3e-09 | [.3320+0.*I, -.6733+.5193*I, -.6733-.5193*I, -1.679+0.*I]  max Re = 0.3320
+                              hax := 0.6546536707
+
+   end point (i): torsion-free de Sitter, H = Hw = 0.6547, lambda = 3H^2 = 1.2857 (= lambda_ax)
+                  ep := [{h = 0.1508567596, w = 0.5415719771}]
+
+   end point (ii): vector branch, H = 0.1509, Hw = 0.5416 (vacuum B), lambda = 0.9332
+                               hv := 0.9129175029
+
+                               wB := 0.2224415447
+
+
+B at lambda = 0.00: H = 0.9129, Hw = 0.2224, exponents [-2.739+0.*I, -1.381+0.*I, -1.358+0.*I, -1.369+.4790*I, -1.369-.4790*I]
+                               hv := 0.6782956833
+
+                               wB := 0.2671295527
+
+
+B at lambda = 0.20: H = 0.6783, Hw = 0.2671, exponents [-.8223+0.*I, -2.035+0.*I, -1.213+0.*I, -1.017+.4376*I, -1.017-.4376*I]
+                               hv := 0.4243642704
+
+                               wB := 0.3333197245
+
+
+B at lambda = 0.35: H = 0.4244, Hw = 0.3333, exponents [-.1821+0.*I, -1.273+0.*I, -1.091+0.*I, -.6365+.1519*I, -.6365-.1519*I]
+                               hv := 0.3651483716
+
+torsion-free dS at lambda = 0.40: H = 0.3651, exponents [-.1710+0.*I, -.9244+0.*I, -1.095+0.*I, -.2337+0.*I, -.8618+0.*I]
+                               hv := 0.4082482905
+
+torsion-free dS at lambda = 0.50: H = 0.4082, exponents [-.6124+.7278*I, -.6124-.7278*I, -1.225+0.*I, -.5832e-1+0.*I, -1.166+0.*I]
+                               hv := 0.4472135955
+
+torsion-free dS at lambda = 0.60: H = 0.4472, exponents [-.6708+1.096*I, -.6708-1.096*I, -1.342+0.*I, .4703e-1+0.*I, -1.389+0.*I]

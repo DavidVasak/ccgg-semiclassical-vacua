@@ -1,0 +1,4 @@
+ccgg3 r_h=0.08 lam=0.70: near 0.096 min at Omega/kappa_h=0.0930 sv=4.7e-07, edges 1.3e-05 4.2e-06, ratio 1e-01
+ccgg3 r_h=0.08 lam=0.70: near 0.725 min at Omega/kappa_h=0.7389 sv=2.0e-07, edges 4.4e-07 8.9e-07, ratio 5e-01
+ccgg3 r_h=0.08 lam=0.70: near 0.925 min at Omega/kappa_h=0.9307 sv=1.5e-06, edges 2.3e-06 4.0e-06, ratio 6e-01
+ccgg3 r_h=0.08 lam=0.70: near 1.930 min at Omega/kappa_h=1.9089 sv=2.7e-05, edges 1.4e-04 1.2e-04, ratio 2e-01

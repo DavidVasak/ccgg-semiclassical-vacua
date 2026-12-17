@@ -1,0 +1,82 @@
+helicity 2, [s1c, p1c, q2s], sigma = s p:
+   frozen     (s^2+1)^3
+   corrected  (s^2+1)^3
+   -> unchanged (reliable)
+helicity 2, [s1c, p1c, q2s], sigma = u p^2:
+   frozen     u^6
+   corrected  u^6
+   -> unchanged (reliable)
+helicity 2, [s1s, p1s, q2c], sigma = s p:
+   frozen     (s^2+1)^3
+   corrected  (s^2+1)^3
+   -> unchanged (reliable)
+helicity 2, [s1s, p1s, q2c], sigma = u p^2:
+   frozen     u^6
+   corrected  u^6
+   -> unchanged (reliable)
+helicity 2, [s2c, p2c, q1s], sigma = s p:
+   frozen     (s^2+1)^3
+   corrected  (s^2+1)^3
+   -> unchanged (reliable)
+helicity 2, [s2c, p2c, q1s], sigma = u p^2:
+   frozen     u^6
+   corrected  u^6
+   -> unchanged (reliable)
+helicity 2, [s2s, p2s, q1c], sigma = s p:
+   frozen     (s^2+1)^3
+   corrected  (s^2+1)^3
+   -> unchanged (reliable)
+helicity 2, [s2s, p2s, q1c], sigma = u p^2:
+   frozen     u^6
+   corrected  u^6
+   -> unchanged (reliable)
+
+helicity 1, [N1c, pa1s, pb1s, ma1c, mb1s, qa2c, qb2c], sigma = s p:
+   frozen     s^2*(s^2+2)*(s^2+1)^2
+   corrected  s^2*(s^2+2)*(s^2+1)^2
+   -> unchanged (reliable)
+
+helicity 1, [N1c, pa1s, pb1s, ma1c, mb1s, qa2c, qb2c], sigma = u p^2:
+   frozen     1/15*u^8*(98*H+15*u)
+   corrected  -1/90*u^8*(1421*H-90*u)
+   -> CHANGED (frozen roots on this scaling not reliable)
+
+helicity 0, longitudinal gauge, [Ac, psic, b3c, btc, rxs, m0s], sigma = s p:
+   frozen     1/3*s*(3*s^2+2)*(s^2+1)^2
+   corrected  1/3*s*(3*s^2+2)*(s^2+1)^2
+   -> unchanged (reliable)
+
+helicity 0, longitudinal gauge, [Ac, psic, b3c, btc, rxs, m0s], sigma = u p^2:
+   frozen     u^7
+   corrected  u^7
+   -> unchanged (reliable)
+
+helicity 0, longitudinal gauge, [bxc, r3s, rts, m1c], sigma = s p:
+   frozen     s*(s^2+1)^2
+   corrected  s*(s^2+1)^2
+   -> unchanged (reliable)
+
+helicity 0, longitudinal gauge, [bxc, r3s, rts, m1c], sigma = u p^2:
+   frozen     1/15*u^5*(98*H+15*u)
+   corrected  -1/25*u^5*(147*H-25*u)
+   -> CHANGED (frozen roots on this scaling not reliable)
+
+helicity 0, flat gauge, [Ac, Bs, b3c, btc, rxs, m0s], sigma = s p:
+   frozen     s*(s^2+1)^2
+   corrected  s*(s^2+1)^2
+   -> unchanged (reliable)
+
+helicity 0, flat gauge, [Ac, Bs, b3c, btc, rxs, m0s], sigma = u p^2:
+   frozen     1/3/H^2*u^5*(3*H^2*u^2-H*u-1)
+   corrected  1/45/H^2*u^5*(45*H^2*u^2+26*H*u-15)
+   -> CHANGED (frozen roots on this scaling not reliable)
+
+helicity 0, flat gauge, [bxc, r3s, rts, m1c], sigma = s p:
+   frozen     s*(s^2+1)^2
+   corrected  s*(s^2+1)^2
+   -> unchanged (reliable)
+
+helicity 0, flat gauge, [bxc, r3s, rts, m1c], sigma = u p^2:
+   frozen     1/15*u^5*(98*H+15*u)
+   corrected  -1/25*u^5*(147*H-25*u)
+   -> CHANGED (frozen roots on this scaling not reliable)

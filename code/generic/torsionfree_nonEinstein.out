@@ -1,0 +1,21 @@
+1. de Sitter: R_mn + 3H^2 g_mn = {0},  Codazzi residues {0}
+Warning, solving for expressions other than names or functions is not
+recommended.
+   E^r_s = diag([Mp^2*(3*H^2-lambda), Mp^2*(3*H^2-lambda), Mp^2*(3*H^2-lambda), Mp^2*(3*H^2-lambda)])  ->  solution H^2 = 1/3*lambda
+
+2. Einstein static universe, radius A:
+   Ricci (mixed) = diag([0, -2/A^2, -2/A^2, -2/A^2]), Codazzi residues {0}
+   E^t_t = -3*g1/A^4-Mp^2*(A^2*lambda-3)/A^2
+   E^chi_chi = g1/A^4+Mp^2*(1/A^2-lambda)
+   solutions: {A = RootOf(_Z^2-2*g1)/Mp, lambda = 3/4/g1*Mp^2}
+   lambda/lambda0 with lambda0 = 3 Mp^2/(2 g1): [1/2]
+
+3. dS2 x S2, radii a1 (dS2), a2 (S2):
+   Ricci (mixed) = diag([-1/a1^2, -1/a1^2, -1/a2^2, -1/a2^2]), Codazzi residues {0}
+   E^t_t = ((-Mp^2*a2^4*lambda+Mp^2*a2^2-g1)*a1^4+a2^4*g1)/a1^4/a2^4
+   E^th_th = ((-Mp^2*a2^4*lambda+g1)*a1^4+Mp^2*a1^2*a2^4-a2^4*g1)/a1^4/a2^4
+   solutions for u1 = 1/a1^2 and lambda at given u2 = 1/a2^2: [{lambda = u2, u1 = u2}, {lambda = 1/4/g1*Mp^2, u1 = 1/2*(Mp^2-2*g1*u2)/g1}]
+
+4. AdS2 x S2, radii a1 (AdS2), a2 (S2):
+   Ricci (mixed) = diag([1/a1^2, 1/a1^2, -1/a2^2, -1/a2^2]), Codazzi residues {0}
+   solutions for u1 = 1/a1^2 and lambda at given u2 = 1/a2^2: [{lambda = u2, u1 = -u2}, {lambda = 1/4/g1*Mp^2, u1 = -1/2*(Mp^2-2*g1*u2)/g1}]

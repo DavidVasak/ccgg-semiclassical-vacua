@@ -1,0 +1,26 @@
+# Python environment and caches (rebuilt by setup.sh)
+.venv/
+__pycache__/
+*.pyc
+
+# LaTeX build products in paper/ (the distributed PDFs CCGG_semiclassical_vacua_Vnn.pdf are kept)
+paper/*.aux
+paper/*.log
+paper/*.toc
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.bbl
+paper/*.blg
+paper/sv_main.pdf
+paper/*_diff.tex
+
+# personal Claude Code files
+CLAUDE.local.md
+.claude/settings.local.json
+
+# checkpoints of running scans (cplx_scan.py, smallhole_modes.py cmap); the final *.pkl holds the full result
+code/**/*.part.pkl
+code/**/*.grid.pkl
+*.tmp

@@ -1,0 +1,293 @@
+Warning, (in anonymous procedure) `k` is implicitly declared local
+|spin_projection.mpl:73|
+quadratic Lagrangian: 780 terms, Hessian 200 x 200, symmetric: true  (0 s)
+O(k) Hermitian: true
+gauge vectors null for all k: translations true, Lorentz rotations (delta A = +1 d lam) false
+gauge vectors null for all k: translations true, Lorentz rotations (delta A = -1 d lam) true
+
+=== massive sector, rest frame k = (w, 0, 0, 0), s = w^2 = k^2 ===
+
+2+: block 2 x 2, subspace invariant true, gauge null vectors 0
+   a(2+) = [[w^2*(2*c1+c2), I*(2*Mp^2-2*c1-c2)*w], [-I*(2*Mp^2-2*c1-c2)*w, -4*g1*w^2-2*Mp^2+2*c1+c2]]
+   gauge fixing: components [] set to zero (det N_S = 1)
+   det M(2+) = -2*w^2*(2*Mp^4+4*c1*g1*w^2+2*c2*g1*w^2-2*Mp^2*c1-Mp^2*c2)
+
+2-: block 1 x 1, subspace invariant true, gauge null vectors 0
+   a(2-) = [[4*g1*w^2+2*Mp^2-2*c1-c2]]
+   gauge fixing: components [] set to zero (det N_S = 1)
+   det M(2-) = 4*g1*w^2+2*Mp^2-2*c1-c2
+
+1+: block 3 x 3, subspace invariant true, gauge null vectors 1
+   a(1+) = [[w^2*(-c2+2*c1), -I*(2*Mp^2+2*c1-3*c2)*w, -I*(-c2+2*c1)*w], [I*(2*Mp^2+2*c1-3*c2)*w, -4*g1*w^2+2*Mp^2+6*c1-5*c2, 2*Mp^2+2*c1-3*c2], [I*(-c2+2*c1)*w, 2*Mp^2+2*c1-3*c2, -c2+2*c1]]
+   gauge fixing: components [1] set to zero (det N_S = I)
+   det M(1+) = -4*Mp^4-8*c1*g1*w^2+4*c2*g1*w^2-4*Mp^2*c1+10*Mp^2*c2+8*c1^2-4*c1*c2-4*c2^2
+
+1-: block 4 x 4, subspace invariant true, gauge null vectors 2
+   a(1-) = [[-1/2*w^2*(c3+c2+2*c1), 0, -1/2*I*(c3+c2+2*c1)*w, -I*(2*Mp^2+c3)*w], [0, 0, 0, 0], [1/2*I*(c3+c2+2*c1)*w, 0, -1/2*c3-1/2*c2-c1, -2*Mp^2-c3], [I*(2*Mp^2+c3)*w, 0, -2*Mp^2-c3, 4*g1*w^2-2*Mp^2-2*c1-c2-2*c3]]
+   gauge fixing: components [1, 2] set to zero (det N_S = -I)
+   det M(1-) = -2*w^2*g1*c3-3*Mp^2*c3+3*c1*c3+3/2*c2*c3-2*w^2*g1*c2+Mp^2*c2+2*c1*c2+1/2*c2^2-4*w^2*g1*c1+2*Mp^2*c1+2*c1^2-4*Mp^4
+
+0+: block 3 x 3, subspace invariant true, gauge null vectors 1
+   a(0+) = [[0, 0, 0], [0, 3/2*w^2*(3*c3+c2+2*c1), -3/2*I*(4*Mp^2+2*c1+c2+3*c3)*w], [0, 3/2*I*(4*Mp^2+2*c1+c2+3*c3)*w, 9/2*c3+3/2*c2+3*c1-6*w^2*g1+6*Mp^2]]
+   gauge fixing: components [1] set to zero (det N_S = 1)
+   det M(0+) = -9*w^2*(4*Mp^4+2*c1*g1*w^2+c2*g1*w^2+3*c3*g1*w^2+2*Mp^2*c1+Mp^2*c2+3*Mp^2*c3)
+
+0-: block 1 x 1, subspace invariant true, gauge null vectors 0
+   a(0-) = [[6*g1*w^2-6*Mp^2-12*c1+12*c2]]
+   gauge fixing: components [] set to zero (det N_S = 1)
+   det M(0-) = 6*g1*w^2-6*Mp^2-12*c1+12*c2
+
+masses (zeros of det M in s = w^2 other than s = 0) and residue of M^-1 (rank 1: sign = sign of trace):
+  2+: m^2 = -1/2*Mp^2*(2*Mp^2-2*c1-c2)/g1/(2*c1+c2)
+      residue trace = -1/4*(2*Mp^2*c1+Mp^2*c2-4*Mp^2*g1+4*c1*g1+2*c2*g1)/g1/(2*c1+c2)/Mp^2
+  2-: m^2 = -1/4*(2*Mp^2-2*c1-c2)/g1
+      residue trace = 1/4/g1
+  1+: m^2 = -1/2*(Mp^2+2*c1-2*c2)*(2*Mp^2-2*c1-c2)/g1/(-c2+2*c1)
+      residue trace = -1/2*(2*Mp^4+4*Mp^2*c1-6*Mp^2*c2+4*c1^2-8*c1*c2+5*c2^2)/(-c2+2*c1)^2/g1
+  1-: m^2 = -1/4*(2*Mp^2-2*c1-c2)*(4*Mp^2+2*c1+c2+3*c3)/g1/(c3+c2+2*c1)
+      residue trace = 1/4*(16*Mp^4+16*Mp^2*c3+4*c1^2+4*c1*c2+4*c1*c3+c2^2+2*c2*c3+5*c3^2)/(c3+c2+2*c1)^2/g1
+  0+: m^2 = -Mp^2*(4*Mp^2+2*c1+c2+3*c3)/g1/(3*c3+c2+2*c1)
+      residue trace = -1/6*(2*Mp^2*c1+Mp^2*c2+3*Mp^2*c3-4*Mp^2*g1-2*c1*g1-c2*g1-3*c3*g1)/g1/(3*c3+c2+2*c1)/Mp^2
+  0-: m^2 = (Mp^2+2*c1-2*c2)/g1
+      residue trace = 1/6/g1
+(1 s)
+
+masses and residue signs at the coupling points (Mp = 1; residue > 0 healthy, < 0 ghost):
+  CCGG g1 = 7/3, g3 = 5/7:
+     2+: m^2 = -27/70 = -0.38571, residue "tachyon"
+     2-: m^2 = -27/196 = -0.13776, residue "tachyon"
+     1+: m^2 = -162/245 = -0.66122, residue "tachyon"
+     1-: m^2 = -891/980 = -0.90918, residue "tachyon"
+     0+: m^2 = -99/35 = -2.82857, residue "tachyon"
+     0-: m^2 = 36/49 = 0.73469, residue .7142857143e-1
+  CCGG g1 = 1, g3 = 3:
+     2+: m^2 = 1/6 = 0.16667, residue -.4166666667
+     2-: m^2 = 1/4 = 0.25000, residue .2500000000
+     1+: m^2 = 2/3 = 0.66667, residue -.9444444444
+     1-: m^2 = 7/12 = 0.58333, residue .6944444444
+     0+: m^2 = -7/3 = -2.33333, residue "tachyon"
+     0-: m^2 = 4 = 4.00000, residue .1666666667
+  modified example point g1 = 1, c = (3/2, 0, -2):
+     2+: m^2 = 1/6 = 0.16667, residue -.4166666667
+     2-: m^2 = 1/4 = 0.25000, residue .2500000000
+     1+: m^2 = 2/3 = 0.66667, residue -.9444444444
+     1-: m^2 = 1/4 = 0.25000, residue .2500000000
+     0+: m^2 = 1/3 = 0.33333, residue -.2222222222
+     0-: m^2 = 4 = 4.00000, residue .1666666667
+  T3: CCGG + Ups T, g1 = 1, g3 = 3, Ups = 1/2:
+     2+: m^2 = 3/10 = 0.30000, residue -.5500000000
+     2-: m^2 = 3/4 = 0.75000, residue .2500000000
+     1+: m^2 = 3/2 = 1.50000, residue -.5000000000
+     1-: m^2 = 3/4 = 0.75000, residue .2500000000
+     0+: m^2 = 3 = 3.00000, residue -.6666666667
+     0-: m^2 = 3 = 3.00000, residue .1666666667
+  T57: CCGG + Ups T, g1 = 1, g3 = 5/7, Ups = 9/20:
+     2+: m^2 = 9/88 = 0.10227, residue -.3522727273
+     2-: m^2 = 9/70 = 0.12857, residue .2500000000
+     1+: m^2 = 513/1750 = 0.29314, residue -.6596000000
+     1-: m^2 = 351/1750 = 0.20057, residue .3284000000
+     0+: m^2 = 39/101 = 0.38614, residue -.2310231023
+     0-: m^2 = 57/70 = 0.81429, residue .1666666667
+
+residue signs for all couplings (g1 <> 0):
+  2-: residue - 1/(4 g1) = 0;   0-: residue - 1/(6 g1) = 0
+  1-: residue - [(g_t + c3)^2 + (2 c3 + 4 Mp^2)^2]/(4 g1 (g_t + c3)^2) = 0
+  1+: residue + X^T Q X/(2 g1 g_s^2), X = (Mp^2, c1, c2): 0; Q = [[2, 2, -3], [2, 4, -4], [-3, -4, 5]], eigenvalues [0., 10.110, .8902], null vector [1, 1/2, 1]
+  2+: residue + (Mp^2 + 4 g1^2 m^2/Mp^2)/(4 g1 Mp^2) = 0
+  0+: residue + (g1 m^2/Mp^4 + 1/g1)/6 = 0
+  spin 2: m^2(2+) - 2 Mp^2 m^2(2-)/g_t = 0
+  => g1 > 0: 2-, 1-, 0- healthy; 1+ a ghost unless a tachyon (Q >= 0, residue 0 only on the ray c1 = Mp^2/2, c2 = Mp^2);
+     2+ and 0+ ghosts whenever they are not tachyons. Spin 2 for every g1 <> 0 and g_t <> 2 Mp^2: g1 > 0: 2- tachyon
+     (g_t < 2 Mp^2) or 2+ a ghost with m^2 > 0 (g_t > 2 Mp^2); g1 < 0: 2- a ghost or a tachyon.
+
+=== massless sector, k = (k0, 0, 0, k3), k0 = E + p, k3 = E - p, k^2 = 4 E p ===
+helicity block sizes: [3, 10, 14, 10, 3]
+O(k) block diagonal in helicity: true
+
+  Einstein-Cartan:
+     helicity 0: gauge vectors 4, components [1, 2, 3, 5] set to zero (det N_S = (1+p)^2*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+     helicity 1: gauge vectors 3, components [1, 2, 3] set to zero (det N_S = -(1+p)*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0, 0, 0, 0, 0, 0]]
+     helicity 2: gauge vectors 0, components [] set to zero (det N_S = 1), det M ~ p^1,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 1, [0, 0, .75]]
+
+  TEGR (teleparallel equivalent, g1 = 0, Ups = 1/2):
+     helicity 0: gauge vectors 12, components [1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14] set to zero (det N_S = (1+p)^2*(p-1)^2), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0]]
+     helicity 1: gauge vectors 9, components [1, 2, 3, 5, 6, 7, 8, 9, 10] set to zero (det N_S = -(1+p)*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0]]
+     helicity 2: gauge vectors 2, components [2, 3] set to zero (det N_S = -1), det M ~ p^1,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 1, [.25]]
+
+  CCGG g1 = 7/3, g3 = 5/7:
+     helicity 0: gauge vectors 4, components [1, 2, 3, 5] set to zero (det N_S = -(1+p)^2*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): [-2.82857, -.909184, -.661224, -.385714, -.137755, .734694]
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+     helicity 1: gauge vectors 3, components [1, 2, 3] set to zero (det N_S = -(1+p)*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): [-.909184, -.661224, -.385714, -.137755]
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0, 0, 0, 0, 0, 0]]
+     helicity 2: gauge vectors 0, components [] set to zero (det N_S = 1), det M ~ p^1,
+        masses m^2 of this block (E = 1 and 3/2): [-.385714, -.137755]
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 1, [0, 0, .75]]
+
+  CCGG g1 = 1, g3 = 3:
+     helicity 0: gauge vectors 4, components [1, 2, 3, 5] set to zero (det N_S = -(1+p)^2*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): [-2.33333, .166667, .250000, .583333, .666667, 4.00000]
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+     helicity 1: gauge vectors 3, components [1, 2, 3] set to zero (det N_S = -(1+p)*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): [.166667, .250000, .583333, .666667]
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0, 0, 0, 0, 0, 0]]
+     helicity 2: gauge vectors 0, components [] set to zero (det N_S = 1), det M ~ p^1,
+        masses m^2 of this block (E = 1 and 3/2): [.166667, .250000]
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 1, [0, 0, .75]]
+
+  modified example point g1 = 1, c = (3/2, 0, -2):
+     helicity 0: gauge vectors 4, components [1, 2, 3, 5] set to zero (det N_S = -(1+p)^2*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): [.166667, .250000, .250000, .333333, .666667, 4.00000]
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+     helicity 1: gauge vectors 3, components [1, 2, 3] set to zero (det N_S = -(1+p)*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): [.166667, .250000, .250000, .666667]
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0, 0, 0, 0, 0, 0]]
+     helicity 2: gauge vectors 0, components [] set to zero (det N_S = 1), det M ~ p^1,
+        masses m^2 of this block (E = 1 and 3/2): [.166667, .250000]
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 1, [0, 0, .75]]
+
+  T3: CCGG + Ups T, g1 = 1, g3 = 3, Ups = 1/2:
+     helicity 0: gauge vectors 4, components [1, 2, 3, 5] set to zero (det N_S = -(1+p)^2*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): [.300000, .750000, .750000, 1.50000, 3.00000, 3.00000]
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+     helicity 1: gauge vectors 3, components [1, 2, 3] set to zero (det N_S = -(1+p)*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): [.300000, .750000, .750000, 1.50000]
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0, 0, 0, 0, 0, 0]]
+     helicity 2: gauge vectors 0, components [] set to zero (det N_S = 1), det M ~ p^1,
+        masses m^2 of this block (E = 1 and 3/2): [.300000, .750000]
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 1, [0, 0, .75]]
+
+  T57: CCGG + Ups T, g1 = 1, g3 = 5/7, Ups = 9/20:
+     helicity 0: gauge vectors 4, components [1, 2, 3, 5] set to zero (det N_S = -(1+p)^2*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): [.102273, .128571, .200571, .293143, .386139, .814286]
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+     helicity 1: gauge vectors 3, components [1, 2, 3] set to zero (det N_S = -(1+p)*(p-1)), det M ~ p^0,
+        masses m^2 of this block (E = 1 and 3/2): [.102273, .128571, .200571, .293143]
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [0, 0, [0, 0, 0, 0, 0, 0, 0]]
+     helicity 2: gauge vectors 0, components [] set to zero (det N_S = 1), det M ~ p^1,
+        masses m^2 of this block (E = 1 and 3/2): [.102273, .128571]
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 1, [0, 0, .75]]
+
+=== the line g_t = 2 Mp^2 (Mp = 1) ===
+
+  L1: CCGG at g3 = 2 Mp^2, g1 = 1:  g_t = 2, g_s = 2, g_a = 2, g_v = 2
+     2+: det M = -8*s^2, massive poles m^2 = [], residues []
+     2-: det M = 4*s, massive poles m^2 = [], residues []
+     1+: det M = -8*s, massive poles m^2 = [], residues []
+     1-: det M = -4*s, massive poles m^2 = [], residues []
+     0+: det M = -18*s*(s+3), massive poles m^2 = [-3], residues [.33333]
+     0-: det M = 6*s-18, massive poles m^2 = [3], residues [.16667]
+     helicity 0: gauge vectors 4, components [1, 2, 3, 5] set to zero (det N_S = -(1+p)^2*(p-1)), det M ~ p^4,
+        masses m^2 of this block (E = 1 and 3/2): [-3.00000, 3.00000]
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-2, 2, [-.124999999993333, 0, 0, 0, 0, 0, 0, 0, 0, .124999999993333], "p^-1:", 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+     helicity 1: gauge vectors 3, components [1, 2, 3] set to zero (det N_S = -(1+p)*(p-1)), det M ~ p^4,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-2, 2, [-.108253175473055, 0, 0, 0, 0, 0, .108253175473055], "p^-1:", 0, [0, 0, 0, 0, 0, 0, 0]]
+     helicity 2: gauge vectors 0, components [] set to zero (det N_S = 1), det M ~ p^3,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 3, [-.125, .125, .25]]
+
+  L2: g1 = 1, c = (3/4, 1/2, 0):  g_t = 2, g_s = 1, g_a = 1/2, g_v = 2
+     2+: det M = -8*s^2, massive poles m^2 = [], residues []
+     2-: det M = 4*s, massive poles m^2 = [], residues []
+     1+: det M = -4*s, massive poles m^2 = [], residues []
+     1-: det M = -4*s, massive poles m^2 = [], residues []
+     0+: det M = -18*s*(s+3), massive poles m^2 = [-3], residues [.33333]
+     0-: det M = 6*s-9, massive poles m^2 = [3/2], residues [.16667]
+     helicity 0: gauge vectors 4, components [1, 2, 3, 5] set to zero (det N_S = -(1+p)^2*(p-1)), det M ~ p^4,
+        masses m^2 of this block (E = 1 and 3/2): [-3.00000, 1.50000]
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-2, 2, [-.124999999993333, 0, 0, 0, 0, 0, 0, 0, 0, .124999999993333], "p^-1:", 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+     helicity 1: gauge vectors 3, components [1, 2, 3] set to zero (det N_S = -(1+p)*(p-1)), det M ~ p^4,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-2, 2, [-.0625, 0, 0, 0, 0, 0, .1875], "p^-1:", 0, [0, 0, 0, 0, 0, 0, 0]]
+     helicity 2: gauge vectors 0, components [] set to zero (det N_S = 1), det M ~ p^3,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 3, [-.125, .125, .25]]
+
+  L3: g1 = 1, c = (1, 0, -2/3), g_v = 0:  g_t = 2, g_s = 2, g_a = 2, g_v = 0
+     2+: det M = -8*s^2, massive poles m^2 = [], residues []
+     2-: det M = 4*s, massive poles m^2 = [], residues []
+     1+: det M = -8*s, massive poles m^2 = [], residues []
+     1-: det M = -8/3*s, massive poles m^2 = [], residues []
+     0+: det M = -36*s, massive poles m^2 = [], residues []
+     0-: det M = 6*s-18, massive poles m^2 = [3], residues [.16667]
+     helicity 0: gauge vectors 4, components [1, 2, 3, 5] set to zero (det N_S = (1+p)^2*(p-1)), det M ~ p^4,
+        masses m^2 of this block (E = 1 and 3/2): [3.00000]
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-2, 2, [-.124999999993333, 0, 0, 0, 0, 0, 0, 0, 0, .124999999993333], "p^-1:", 4, [-.143818752944113, -.0303497046479436, 0, 0, 0, 0, 0, 0, .0303497046479437, .143818752944113]]
+     helicity 1: gauge vectors 3, components [1, 2, 3] set to zero (det N_S = -(1+p)*(p-1)), det M ~ p^4,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-2, 2, [-.1875, 0, 0, 0, 0, 0, .0625], "p^-1:", 0, [0, 0, 0, 0, 0, 0, 0]]
+     helicity 2: gauge vectors 0, components [] set to zero (det N_S = 1), det M ~ p^3,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 3, [-.125, .125, .25]]
+
+  L4: TEGR plus R^2, g1 = 1, c = (1/2, 1, -2):  g_t = 2, g_s = 0, g_a = -1, g_v = -4
+     2+: det M = -8*s^2, massive poles m^2 = [], residues []
+     2-: det M = 4*s, massive poles m^2 = [], residues []
+     1+: det M = 0, massive poles m^2 = [s], residues ["multiple"]
+     1-: det M = 0, massive poles m^2 = [s], residues ["multiple"]
+     0+: det M = 36*s^2, massive poles m^2 = [], residues []
+     0-: det M = 6*s, massive poles m^2 = [], residues []
+     helicity 0: gauge vectors 6, components [1, 2, 3, 5, 7, 13] set to zero (det N_S = (p-1)^2*(1+p)^4), det M ~ p^4,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [3, 0, [0, 0, 0, 0, 0, 0, 0, 0]]
+     helicity 1: gauge vectors 5, components [1, 2, 3, 6, 8] set to zero (det N_S = -(1+p)^3*(p-1)), det M ~ p^2,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 2, [-.125, 0, 0, 0, .125]]
+     helicity 2: gauge vectors 0, components [] set to zero (det N_S = 1), det M ~ p^3,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 3, [-.125, .125, .25]]
+
+  L5: g1 = -1, c = (1, 0, 0):  g_t = 2, g_s = 2, g_a = 2, g_v = 2
+     2+: det M = 8*s^2, massive poles m^2 = [], residues []
+     2-: det M = -4*s, massive poles m^2 = [], residues []
+     1+: det M = 8*s, massive poles m^2 = [], residues []
+     1-: det M = 4*s, massive poles m^2 = [], residues []
+     0+: det M = 18*s*(s-3), massive poles m^2 = [3], residues [.66667]
+     0-: det M = -6*s-18, massive poles m^2 = [-3], residues [-.16667]
+     helicity 0: gauge vectors 4, components [1, 2, 3, 5] set to zero (det N_S = -(1+p)^2*(p-1)), det M ~ p^4,
+        masses m^2 of this block (E = 1 and 3/2): [-3.00000, 3.00000]
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-2, 2, [-.124999999993333, 0, 0, 0, 0, 0, 0, 0, 0, .124999999993333], "p^-1:", 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+     helicity 1: gauge vectors 3, components [1, 2, 3] set to zero (det N_S = -(1+p)*(p-1)), det M ~ p^4,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-2, 2, [-.108253175473055, 0, 0, 0, 0, 0, .108253175473055], "p^-1:", 0, [0, 0, 0, 0, 0, 0, 0]]
+     helicity 2: gauge vectors 0, components [] set to zero (det N_S = 1), det M ~ p^3,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 3, [-.125, .125, .25]]
+
+  L6: g1 = 1, c = (2, -2, 1):  g_t = 2, g_s = 6, g_a = 8, g_v = 5
+     2+: det M = -8*s^2, massive poles m^2 = [], residues []
+     2-: det M = 4*s, massive poles m^2 = [], residues []
+     1+: det M = -24*s, massive poles m^2 = [], residues []
+     1-: det M = -6*s, massive poles m^2 = [], residues []
+     0+: det M = -9*s*(5*s+9), massive poles m^2 = [-9/5], residues [.13333]
+     0-: det M = 6*s-54, massive poles m^2 = [9], residues [.16667]
+     helicity 0: gauge vectors 4, components [1, 2, 3, 5] set to zero (det N_S = -(1+p)^2*(p-1)), det M ~ p^4,
+        masses m^2 of this block (E = 1 and 3/2): [-1.80000, 9.00000]
+     helicity 0: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-2, 2, [-.124999999993333, 0, 0, 0, 0, 0, 0, 0, 0, .124999999993333], "p^-1:", 0, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+     helicity 1: gauge vectors 3, components [1, 2, 3] set to zero (det N_S = -(1+p)*(p-1)), det M ~ p^4,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 1: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-2, 2, [-.108253175473055, 0, 0, 0, 0, 0, .108253175473055], "p^-1:", 0, [0, 0, 0, 0, 0, 0, 0]]
+     helicity 2: gauge vectors 0, components [] set to zero (det N_S = 1), det M ~ p^3,
+        masses m^2 of this block (E = 1 and 3/2): []
+     helicity 2: [lowest power of p, rank, eigenvalues of that coefficient at E = 1] = [-1, 3, [-.125, .125, .25]]
+
+=== helicity 2 for all couplings (Mp = 1, E = 1, k^2 = 4p) ===
+  gauge vectors 0, det M = (16*c1*g1*p+8*c2*g1*p-2*c1-c2+2)*(-16*g1*p+2*c1+c2-2)*p
+  general couplings: lowest power of p -1, rank of its coefficient 1, characteristic polynomial 1/4*z^2*(4*z-3)
+  on the line g_t = 2 (c2 = 2 - 2 c1): lowest power of p -1, rank 3, characteristic polynomial 1/256*(4*z-1)*(8*g1*z-1)*(8*g1*z+1)/g1^2
+
+total time 4 s

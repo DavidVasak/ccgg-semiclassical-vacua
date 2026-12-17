@@ -1,0 +1,162 @@
+%=====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+In General Relativity the question \emph{what is the vacuum} has a short answer.
+Empty spacetime with a cosmological constant $\Lambda$ is de Sitter, Minkowski or
+anti-de Sitter space, depending on the sign of $\Lambda$. These spaces are
+maximally symmetric, they solve the vacuum Einstein equations, and they are
+stable. In a gauge theory of gravity with torsion the answer is less obvious. The
+connection is then an independent field with its own dynamics, and a vacuum may
+carry torsion. Such a vacuum cannot be maximally symmetric, since no
+non-vanishing torsion tensor is invariant under all Lorentz transformations.
+Moreover the theory may admit several candidate states, and one has to decide
+which of them is the ground state.
+
+This paper addresses the question for Covariant Canonical Gauge Gravity (CCGG)
+\cite{Struckmeier2017,CCGGbook,Overview}. CCGG derives the coupling of matter
+and spacetime from the requirement that the action keep its form under local
+Lorentz transformations and diffeomorphisms, in the covariant De Donder-Weyl
+Hamiltonian formulation of field theory, in which a field has a conjugate momentum
+for each of the four spacetime directions and not only for time. The vierbein and
+the spin connection are
+independent fields. With a gravitational Hamiltonian that is quadratic in the
+momenta, the theory extends the Einstein-Cartan theory by a term quadratic in the
+Riemann-Cartan curvature and by a term quadratic in the torsion. Torsion then
+propagates and can be present in vacuum \cite{Denk2024}. The cosmology of the
+theory has been studied for totally antisymmetric torsion
+\cite{Vasak2020,vandeVenn2023,Kirsch2023}, where torsion acts as a source of dark
+energy. The ground state of empty spacetime was defined in
+Refs.~\cite{AN,Overview} by vanishing momentum fields, which gives a
+torsion-free de Sitter or anti-de Sitter space.
+
+\medskip
+Torsionful de Sitter states have been found before in a related theory.
+Nikiforova, Randjbar-Daemi and Rubakov \cite{NRR2009,NRR2017} studied an extension
+of the Einstein-Cartan theory that is free of ghosts and gradient instabilities
+around flat spacetime and torsion-free Einstein spaces, and whose spectrum contains,
+besides the graviton, a massive spin-2 particle carried by the torsion. Without a cosmological term it has a self-accelerating solution, a de
+Sitter metric sustained by torsion. Its perturbations grow, mildly in the scalar
+sector when the torsion is large \cite{Nikiforova2017,Nikiforova2018}, and strongly
+in the vector sector, where Nikiforova and Damour \cite{NikiforovaDamour2018} found
+an imaginary propagation speed, a gradient instability, that no choice of the
+couplings removes. The same group studied the black holes of the theory, which they
+call torsion bigravity \cite{DamourNikiforova2019,NikiforovaDamour2020,Nikiforova2021,Nikiforova2022}.
+CCGG differs from it in its quadratic terms. Its curvature-squared term is the square
+of the full Riemann-Cartan curvature and not only of its Ricci part, it has a
+separate term quadratic in the torsion, and it has no second Einstein term for the
+metric. We compare the results where they meet, the self-accelerating vacuum in
+Sec.~\ref{sec:AB}, its stability in Sec.~\ref{sec:late}, the size of the couplings
+in Sec.~\ref{sec:observed} and the black holes in Sec.~\ref{sec:modbh}.
+
+\paragraph{What we mean by a semiclassical vacuum.} We treat the vierbein and the
+connection as classical fields. The matter fields are not part of the vacuum
+geometry, but their quantum zero-point energy is. It enters the field equations
+as a vacuum energy density $\theta_{\mathrm{vac}}$, which shifts the cosmological
+term of the theory. Precisely, the source of the vierbein equation is the
+stress-energy tensor $T_k{}^\rho = \theta_{\mathrm{vac}}e_k{}^\rho$ with a constant
+$\theta_{\mathrm{vac}}$, and the source of the connection equation, the spin current
+of matter, is zero. A semiclassical vacuum is then a solution of the classical
+field equations of geometry with this source and no other matter, which in
+addition is stable against small perturbations. The second condition is
+essential. We shall see that the field equations alone admit many solutions, and
+that the energy of spacetime does not distinguish between them.
+
+\medskip
+This is the simplest form of semiclassical gravity, and it leaves out several
+parts of a full quantum source. The renormalised expectation value of the
+stress-energy tensor of quantum fields in a curved spacetime \cite{HollandsWald2015}
+contains, besides a term proportional to the metric, local terms built from the
+curvature, among them terms of the form of the field equations of curvature-squared
+actions, which renormalise couplings such as $g_1$, the trace anomaly, and a part
+that depends on the quantum state of the fields. Fermions moreover carry a spin
+current, which is a source of torsion. On a de Sitter spacetime in a state with the
+symmetry of de Sitter space the expectation value is proportional to the metric and
+only shifts the cosmological term. On the less symmetric states of this paper, and
+for perturbations, the other parts can contribute, and we do not include them.
+
+\paragraph{Strategy.} Sec.~\ref{sec:method} states the action and derives the
+field equations for general torsion. It also shows which vacuum states the
+equations admit before any symmetry is imposed. We sort them into three classes
+that guide the search. They are the state of vanishing momenta, the torsion-free
+Einstein spaces, of which that state is one, and the torsionful states. The last class cannot be
+maximally symmetric. We therefore look for it in the two
+largest symmetry groups that leave room for torsion, spatial homogeneity and
+isotropy (Sec.~\ref{sec:cosmo}) and staticity with spherical symmetry
+(Sec.~\ref{sec:static}). The static setting contains black holes, among them
+black holes with torsion hair, and we ask which of them are stable against
+spherically symmetric perturbations (Sec.~\ref{sec:hairy}). In between,
+Sec.~\ref{sec:stability} develops the
+stability analysis. It explains how small perturbations are classified into modes
+of definite spin, how their masses arise from the Lagrangian, and which of the
+states found are stable. Sec.~\ref{sec:energy} collects the results into an
+answer to the question which state is the vacuum. Sec.~\ref{sec:modified} repeats
+the analysis for a modified torsion term that we introduce to stabilise
+flat spacetime. Sec.~\ref{sec:rz} expresses the black holes of that theory in the
+parametrisation of Rezzolla and Zhidenko \cite{RZ2014}, compares their shadows with
+the observations of the Event Horizon Telescope, and discusses black holes of
+astrophysical mass. Secs.~\ref{sec:limits} and \ref{sec:conclusions} list the
+limits of the analysis and the conclusions. The derivations that are not needed to follow the argument are
+collected in the appendices.
+
+\paragraph{Main results.} The homogeneous analysis yields two de Sitter vacua
+with vector torsion, which we call A and B. In both the metric expands at the
+Hubble rate $H$, while the connection is that of a conformally rescaled metric
+with Hubble rate $\Hw$. The torsion measures the mismatch $H - \Hw$. Flat
+spacetime is never the vacuum of CCGG, since a tachyonic mode is present for every
+choice of the couplings. For positive couplings in the range
+$\Mp^2/2 \le g_3 \le 8\Mp^2$ the stable homogeneous state is vacuum B if the
+cosmological term lies below a critical value $\lambda_c$, and torsion-free de
+Sitter space in a window above $\lambda_c$. The two exchange their stability at
+$\lambda_c$, where the torsion of B vanishes. The torsion of vacuum B adds a
+positive term to the cosmological constant, so that B realises a torsional dark
+energy as a property of the stable vacuum. The state of vanishing momenta of
+Refs.~\cite{AN,Overview} is stable in a window of the torsion coupling. On all
+these stable states the kinetic term of the perturbations has negative directions,
+ghosts, in spin 1 and in spin 2. The spin-1 ghost oscillates with negative energy,
+except near $\lambda_c$, where it decays without oscillating. No mode grows. The
+expansion damps the ghosts, and in the full nonlinear homogeneous equations the
+stable states attract all nearby solutions. Small perturbations of the vierbein and
+the connection that vary in space as plane waves stay bounded on them as well, at
+the backgrounds computed. No initial perturbation grew by more than a factor three at
+the wavenumbers computed, from $100$ to $10^4$ times the Hubble rate, once each
+component is weighted as it enters the energy of the wave. If the present universe is close to one of these
+states, the observed cosmological constant requires the curvature-squared coupling
+to be $g_1 \gtrsim 10^{120}$, so that the natural length of the theory is at least
+of the order of the Hubble radius. Black holes with torsion hair exist. Black holes
+much smaller than the Hubble radius, which includes all astrophysical ones, are
+radially unstable at every torsion coupling computed,
+$0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$, so that the observed black holes cannot be the
+Schwarzschild-de Sitter black holes of CCGG. Black holes embedded in vacuum B exist
+at a large torsion coupling, $g_3 = 10\,\Mp^2$, and a direct computation of their
+radial modes shows them unstable along the whole branch computed, so that CCGG can
+describe the observed black holes only if it has stable black holes of another kind. Adding the teleparallel torsion scalar to CCGG removes the tachyons of flat
+spacetime for every positive torsion coupling, in a window of its coefficient. With
+the square of the curvature tensor as the only curvature-squared term, however, no quadratic
+torsion term removes both the ghosts and the tachyons of flat spacetime. We prove this
+for every torsion term. The torsion contains no derivative of the connection, so that the
+curvature-squared term alone gives the connection its kinetic terms, and in spin 2 these
+have opposite signs for its boost and its rotation part. In the modified theory hairy
+black holes are asymptotically flat, and their deviations from Schwarzschild are
+of the size that the Event Horizon Telescope can probe. The scaling symmetry of
+the theory then turns the stability of the observed black holes, if they are
+Schwarzschild black holes, into the bound $g_1 \lesssim 10^{75}$ for that theory at
+its example couplings.
+
+\paragraph{Notation.} We use natural units and the metric signature $(+---)$. Lorentz
+indices are $i, j, k, \dots \in \{0, \dots, 3\}$, coordinate indices
+$\mu, \nu, \dots \in \{0, \dots, 3\}$, and spatial indices
+$a, b, c, \dots \in \{1, 2, 3\}$. We use the same spatial letters for frame and
+coordinate indices only where the spatial part of the vierbein is diagonal, so
+that the two kinds of index can be identified (Sec.~\ref{sec:cosmo}). The Riemann
+tensor has the sign convention of Ref.~\cite{MTW}. With our signature a de Sitter
+space with Hubble rate $H$ then has $R_{\mu\nu} = -3H^2g_{\mu\nu}$. The
+stress-energy tensor of matter is denoted by $T$, the metric energy-momentum tensor of
+spacetime, also called its strain-energy tensor, by $\Theta$. The reduced Planck mass is
+$\Mp = (8\pi G)^{-1/2}$. Numerical values are quoted in units of $\Mp$, for
+example a radius $r = 0.3\,\Mp^{-1}$, and where a statement holds only at
+particular values of the couplings, these values are given. By a scaling symmetry
+of the classical theory (Sec.~\ref{sec:where}) only ratios such as $r/L$ with
+$L = \sqrt{g_1}/\Mp$ have a physical meaning, and black holes are called small or
+large relative to $L$.
+

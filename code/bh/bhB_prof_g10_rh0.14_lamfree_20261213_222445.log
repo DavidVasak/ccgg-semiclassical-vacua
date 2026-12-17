@@ -1,0 +1,17 @@
+profile: g1 = 2.33333, g3 = 10, lam = 0, r_h = 0.1400, B: H = 0.724569, beta0 = -0.148104, chi(near zone) = -0.204262
+  GN 0: step 1, |R|_2 = 3.488e-01, max 2.534e-01, sigma_min 1.00e-04
+  GN 1: step 0.25, |R|_2 = 3.018e-01, max 2.235e-01, sigma_min 1.10e-04
+  GN 2: step 0.25, |R|_2 = 2.636e-01, max 1.962e-01, sigma_min 1.11e-04
+  GN 3: step 0.5, |R|_2 = 2.617e-01, max 1.810e-01, sigma_min 1.12e-04
+  GN 4: step 0.5, |R|_2 = 2.046e-01, max 1.295e-01, sigma_min 1.12e-04
+  GN 5: step 1, |R|_2 = 2.043e-01, max 1.277e-01, sigma_min 1.13e-04
+  GN 6: step 1, |R|_2 = 4.576e-02, max 2.779e-02, sigma_min 1.13e-04
+  GN 7: step 1, |R|_2 = 6.015e-03, max 3.831e-03, sigma_min 1.17e-04
+  GN 8: step 1, |R|_2 = 7.496e-06, max 5.535e-06, sigma_min 1.17e-04
+  GN 9: step 1, |R|_2 = 8.519e-10, max 8.406e-10, sigma_min 1.17e-04
+  GN 10: step 1, |R|_2 = 3.452e-10, max 3.319e-10, sigma_min 1.17e-04
+  GN 11: step 1, |R|_2 = 1.916e-10, max 1.909e-10, sigma_min 1.17e-04
+  GN 12: step 1, |R|_2 = 1.118e-10, max 1.109e-10, sigma_min 1.17e-04
+  GN 13: step 1, |R|_2 = 4.987e-11, max 4.827e-11, sigma_min 1.17e-04
+   lambda = 1.09571995
+chi = -0.20000: min |R|_2 = 4.9870e-11, max 4.827e-11, r_c = 1.552223, sigma(r_h) = 1.000000  (163 s)

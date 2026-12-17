@@ -1,0 +1,56 @@
+branch in chi from bhB_prof_g57_rh0.3_v10.pkl (g3 = 0.71429, chi = -0.03667, lambda = 0.36581691), r_h = 0.3000, to chi = -20
+  GN 0: step 1, |R|_2 = 2.476e+00, max 2.354e+00, sigma_min 1.24e-07
+  GN 1: step 1, |R|_2 = 2.107e-01, max 2.003e-01, sigma_min 1.63e-07
+  GN 2: step 0.05, |R|_2 = 2.106e-01, max 2.012e-01, sigma_min 1.06e-08
+  GN 3: step 0.05, |R|_2 = 2.070e-01, max 1.983e-01, sigma_min 1.19e-08
+  GN 4: step 0.1, |R|_2 = 2.058e-01, max 1.988e-01, sigma_min 1.30e-08
+  GN 5: step 0.1, |R|_2 = 1.941e-01, max 1.881e-01, sigma_min 1.53e-08
+  GN 6: step 0.25, |R|_2 = 1.758e-01, max 1.721e-01, sigma_min 1.72e-08
+  GN 7: step 1, |R|_2 = 8.516e-02, max 8.515e-02, sigma_min 2.19e-08
+  GN 8: step 1, |R|_2 = 1.276e-02, max 1.276e-02, sigma_min 3.70e-08
+  GN 9: step 1, |R|_2 = 1.218e-05, max 1.218e-05, sigma_min 3.66e-08
+  step to -0.0666723 failed (|R|_2 = 1.218e-05), step -> 0.015
+  GN 0: step 0.5, |R|_2 = 1.345e+00, max 1.048e+00, sigma_min 5.73e-08
+  GN 1: step 0.5, |R|_2 = 1.056e+00, max 9.641e-01, sigma_min 7.94e-08
+  GN 2: step 1, |R|_2 = 1.511e-01, max 1.508e-01, sigma_min 6.57e-08
+  GN 3: step 0.02, |R|_2 = 1.498e-01, max 1.496e-01, sigma_min 2.46e-08
+  GN 4: step 0.02, |R|_2 = 1.485e-01, max 1.483e-01, sigma_min 2.47e-08
+  GN 5: step 0.02, |R|_2 = 1.472e-01, max 1.470e-01, sigma_min 2.47e-08
+  GN 6: step 0.02, |R|_2 = 1.459e-01, max 1.456e-01, sigma_min 2.48e-08
+  GN 7: step 0.02, |R|_2 = 1.445e-01, max 1.442e-01, sigma_min 2.48e-08
+  GN 8: step 0.02, |R|_2 = 1.430e-01, max 1.428e-01, sigma_min 2.50e-08
+  GN 9: step 0.02, |R|_2 = 1.416e-01, max 1.414e-01, sigma_min 2.50e-08
+  step to -0.0516723 failed (|R|_2 = 1.416e-01), step -> 0.0075
+  GN 0: step 0.5, |R|_2 = 5.238e-01, max 3.883e-01, sigma_min 3.27e-08
+  GN 1: step 1, |R|_2 = 2.440e-01, max 2.439e-01, sigma_min 3.46e-08
+  GN 2: step 0.25, |R|_2 = 2.299e-01, max 2.298e-01, sigma_min 2.34e-08
+  GN 3: step 0.25, |R|_2 = 2.056e-01, max 2.055e-01, sigma_min 2.33e-08
+  GN 4: step 0.5, |R|_2 = 1.965e-01, max 1.965e-01, sigma_min 2.34e-08
+  GN 5: step 1, |R|_2 = 1.267e-01, max 1.267e-01, sigma_min 2.39e-08
+  GN 6: step 1, |R|_2 = 3.398e-03, max 3.398e-03, sigma_min 2.37e-08
+  GN 7: step 1, |R|_2 = 6.733e-06, max 6.733e-06, sigma_min 2.41e-08
+  GN 8: step 1, |R|_2 = 1.241e-09, max 1.211e-09, sigma_min 2.41e-08
+  GN 9: step 0.5, |R|_2 = 1.151e-09, max 1.148e-09, sigma_min 2.41e-08
+chi = -0.044172: g3 = 0.71429, chi = -0.04417, lambda = 0.36563722 (lambda_c = 0.378827), |R|_2 = 1.151e-09, r_c = 2.702314, a2_out(r_c) = +0.000124 (B: -0.021421), chi/beta0 = 1.01, chi r_h = -0.0133  (413 s)
+  GN 0: step 1, |R|_2 = 4.467e-08, max 2.460e-08, sigma_min 2.86e-08
+  GN 1: step 1, |R|_2 = 2.165e-08, max 2.164e-08, sigma_min 2.85e-08
+  GN 2: step 1, |R|_2 = 9.677e-10, max 9.658e-10, sigma_min 2.84e-08
+  GN 3: step 1, |R|_2 = 1.262e-10, max 6.802e-11, sigma_min 2.85e-08
+chi = -0.051672: g3 = 0.71429, chi = -0.05167, lambda = 0.36545775 (lambda_c = 0.378827), |R|_2 = 1.262e-10, r_c = 2.702970, a2_out(r_c) = +0.000145 (B: -0.021684), chi/beta0 = 1.16, chi r_h = -0.0155  (455 s)
+  GN 0: step 1, |R|_2 = 1.588e-07, max 9.115e-08, sigma_min 3.50e-08
+  GN 1: step 1, |R|_2 = 8.924e-08, max 8.922e-08, sigma_min 3.46e-08
+  GN 2: step 1, |R|_2 = 1.439e-09, max 1.434e-09, sigma_min 3.46e-08
+  GN 3: step 1, |R|_2 = 6.910e-10, max 6.902e-10, sigma_min 3.46e-08
+  GN 4: step 0.02, |R|_2 = 4.050e-10, max 4.018e-10, sigma_min 3.46e-08
+  GN 5: step 0, |R|_2 = 4.050e-10, max 4.018e-10, sigma_min 3.46e-08
+chi = -0.062922: g3 = 0.71429, chi = -0.06292, lambda = 0.36518894 (lambda_c = 0.378827), |R|_2 = 4.050e-10, r_c = 2.703953, a2_out(r_c) = +0.000177 (B: -0.022075), chi/beta0 = 1.39, chi r_h = -0.0189  (523 s)
+  GN 0: step 1, |R|_2 = 1.879e-07, max 1.248e-07, sigma_min 4.14e-08
+  GN 1: step 1, |R|_2 = 2.050e-10, max 1.570e-10, sigma_min 4.09e-08
+  GN 2: step 0, |R|_2 = 2.050e-10, max 1.570e-10, sigma_min 4.10e-08
+chi = -0.074172: g3 = 0.71429, chi = -0.07417, lambda = 0.36492061 (lambda_c = 0.378827), |R|_2 = 2.050e-10, r_c = 2.704936, a2_out(r_c) = +0.000209 (B: -0.022465), chi/beta0 = 1.61, chi r_h = -0.0223  (557 s)
+  GN 0: step 1, |R|_2 = 6.589e-07, max 4.393e-07, sigma_min 5.15e-08
+  GN 1: step 1, |R|_2 = 1.483e-09, max 1.459e-09, sigma_min 5.06e-08
+  GN 2: step 1, |R|_2 = 3.262e-10, max 3.086e-10, sigma_min 5.06e-08
+  GN 3: step 0, |R|_2 = 3.262e-10, max 3.086e-10, sigma_min 5.06e-08
+chi = -0.091047: g3 = 0.71429, chi = -0.09105, lambda = 0.36451902 (lambda_c = 0.378827), |R|_2 = 3.262e-10, r_c = 2.706407, a2_out(r_c) = +0.000257 (B: -0.023045), chi/beta0 = 1.92, chi r_h = -0.0273  (601 s)
+  GN 0: step 1, |R|_2 = 3.341e-06, max 2.228e-06, sigma_min 6.75e-08

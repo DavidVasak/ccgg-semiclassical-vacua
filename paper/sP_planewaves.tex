@@ -1,0 +1,218 @@
+%---------------------------------------------------------------------
+\section{Plane waves on de Sitter space and on vacuum B}
+\label{app:planewaves}
+
+This appendix describes how the perturbations of Sec.~\ref{sec:late} that vary in
+space were computed. The essential points are the choice of gauge, the treatment
+of the constraints, and the fact that the physical wavenumber of a wave changes
+with time. Each of them has a pitfall that produced spurious instabilities in
+first attempts, and these are described as well.
+The Maple scripts are \texttt{code/cosmo/planewave\_hel0.mpl},
+\texttt{planewave\_hel1.mpl}, \texttt{planewave\_hel2.mpl} (quadratic Lagrangian and
+frozen-wavenumber determinant) and \texttt{planewave\_exact.mpl} (exact reduction),
+the numerical integration is done by \texttt{planewave\_modes.py}.
+
+\subsection{Helicity sectors}
+
+The background is the vierbein $\bar e = \mathrm{diag}(1, a, a, a)$ with
+$a = \mathrm{e}^{Ht}$ and the connection $\bar\omega_{0bc} = H_\omega\,\delta_{bc}$
+(frame components), with $H_\omega = H$ on torsion-free de Sitter space and
+$H_\omega$ from Eq.~(\ref{eq:Hc}) on vacuum B. The perturbations are
+\begin{equation}
+  e^i{}_\mu = (\delta^i_j + h^i{}_j)\,\bar e^j{}_\mu , \qquad
+  \omega_{ijk} = \bar\omega_{ijk} + w_{ijk} ,
+\end{equation}
+with frame components $h^i{}_j$ and $w_{ijk}$, each of the form
+$u(t)\cos kz + v(t)\sin kz$ for a wave travelling along $z$ with comoving
+wavenumber $k$. The Lagrangian (\ref{eq:L}) is expanded to second order in the
+perturbations and averaged over one wavelength. Rotations about the $z$ axis do
+not change the background, so the components can be sorted by their helicity,
+the angular momentum about $z$. Components of different helicity do not couple at
+second order. The reflections $y \to -y$ and $z \to -z$ are symmetries as well and
+split each helicity sector further into blocks. The blocks are read off from the
+pattern of the coupling matrix, not assumed.
+
+\begin{itemize}
+\item Helicity $\pm2$ contains the shear of the frame across $z$ and the
+  corresponding boost and rotation parts of the connection, three variables per block
+  and no constraint. Its kinetic matrix is that of spin 2 in \eq{eq:kindS}, with
+  one negative direction, the boost part.
+\item Helicity $\pm1$ contains the shift $h^a{}_0$ ($a = 1, 2$), the boost parts
+  $w_{0a3}$ and $w_{03a}$, two rotation parts, and the time components $w_{0a0}$ and
+  $w_{a30}$, seven variables per block. The spin-1 ghost of Sec.~\ref{sec:ghosts}
+  lives here, together with the helicity-1 part of the spin-2 ghost direction.
+\item The parity-even block of helicity 0 contains the lapse $h^0{}_0$, one scalar
+  part of the spatial frame, the boost parts $w_{033}$ and $w_{011} + w_{022}$, one
+  rotation part, and the time component $w_{030}$, six variables.
+\item The parity-odd block of helicity 0 contains $w_{012} - w_{021}$, two rotation
+  parts and the time component $w_{120}$, four variables. It contains the axial
+  torsion and only components of the connection.
+\end{itemize}
+
+\subsection{Gauge fixing in the action}
+
+Local Lorentz transformations and coordinate transformations act on the
+perturbations, and part of the variables must be fixed. The Lorentz freedom is
+used to make the frame perturbation symmetric, $h_{[ij]} = 0$. A coordinate
+transformation with $\xi^0 = T(t)\,\mathrm{e}^{\mathrm{i}kz}$ and
+$\xi^3 = Z(t)\,\mathrm{e}^{\mathrm{i}kz}$ changes the helicity-0 frame components by
+\begin{equation}
+  \delta h^0{}_0 = \dot T , \quad
+  \delta h^1{}_1 = \delta h^2{}_2 = H T , \quad
+  \delta h^3{}_3 = H T + \mathrm{i}k Z , \quad
+  \delta h_{(03)} = \tfrac12\bigl(\mathrm{i}k T/a - a \dot Z\bigr) .
+  \label{eq:gaugeshift}
+\end{equation}
+A gauge condition may be imposed in the action before the field equations are
+derived only if it fixes the gauge functions without solving a differential
+equation. Otherwise the field equation of a removed variable is lost and the
+remaining equations admit solutions that are not solutions of the full theory
+\cite{Motohashi2016}. The first attempt used $h_{33} = 0$ and $h_{(03)} = 0$.
+The first condition gives $Z = \mathrm{i}HT/k$, and then the second becomes the
+differential equation $\dot T = (k/a)^2 T/H$, whose solutions remain as a residual
+gauge freedom. The resulting equations had a root
+$\sigma = (p^2 - 3H^2)/H$ even in the Einstein--Cartan limit $g_1, g_3 \to 0$, in
+which general relativity has no propagating scalar mode at all. It is the residual
+gauge mode, and in the full theory it appeared as a spurious instability growing
+like $p^4$. Two gauges that fix $T$ and $Z$ algebraically are used instead.
+\begin{itemize}
+\item Longitudinal gauge, $h^1{}_1 = h^2{}_2 = h^3{}_3$ and $h_{(03)} = 0$. By
+  Eq.~(\ref{eq:gaugeshift}) the first condition fixes $Z$ and the second then fixes $T$.
+\item Flat gauge, $h^1{}_1 = h^2{}_2 = h^3{}_3 = 0$, with the shift $h_{(03)}$ kept.
+  The first condition fixes $T$ (for $H \neq 0$), $h^3{}_3 = 0$ then fixes $Z$.
+\end{itemize}
+Both reduce to a determinant without propagating mode in the Einstein--Cartan
+limit, as they must. In helicity $\pm1$ the condition $h_{(a3)} = 0$ fixes $\xi^a$
+algebraically, and helicity $\pm2$ contains no gauge freedom.
+
+\subsection{Why the wavenumber may not be frozen}
+
+The physical wavenumber $p = k/a$ decreases as $\mathrm{e}^{-Ht}$, and we use
+$x = p/H$. A wave is far inside the Hubble radius for $x \gg 1$ and far outside
+for $x \ll 1$. The coefficients of the field equations depend on time only through
+$x$. A tempting shortcut is to hold $p$ fixed, insert $\mathrm{e}^{\sigma t}$, and
+solve $\det M(\sigma, p) = 0$ as for homogeneous modes. This shortcut fails in two
+ways. Firstly, it misses the slow change of the amplitude of a wave. For a massless
+scalar field, $\ddot\phi + 3H\dot\phi + p^2\phi = 0$ gives
+$\sigma = -\frac32 H \pm \mathrm{i}p$ with frozen $p$, whereas the exact amplitude
+decays as $1/a$, at the rate $H$. Damping rates of order $H$, and therefore the
+sign of slow growth or decay, are not determined. Secondly, in every sector with
+constraints the frozen determinant has the wrong structure at $p \gg H$. Besides
+waves on the light cone it has a slow root ($\sigma$ of order $H$) and a fast root
+($\sigma \propto p^2$), and in helicity $\pm1$ and in the parity-even block of
+helicity 0 it has one root too many, a pair with phase velocity $\sqrt2$ or
+$(2/3)^{1/2}$ and a singular point at $p = H$. The coefficients that produce these
+roots are proportional to $H$, of the same order as the terms that freezing
+neglects. The exact equations have none of them. In every sector all waves travel
+on the light cone at $p \gg H$ (see below). Only helicity $\pm2$, which has no
+constraints, is described correctly by the frozen determinant at large $p$.
+
+\subsection{Exact reduction of the constraints}
+
+With $z = (Y, \dot Y)$, where $Y$ collects the variables of a block, the field
+equations take the first-order form $E(x)\,\dot z = F(x)\,z$. The matrix $E$ is
+singular because some variables, such as the lapse and the time components of the
+connection, enter without second time derivatives. The rows of $E$ that are linear
+combinations of the others give constraints $C z = 0$, relations among the variables
+at one instant. They are differentiated with respect to time, which brings in
+$\mathrm{d}x/\mathrm{d}t = -Hx$, and replace the dependent rows. The procedure is
+repeated until $E$ is invertible (the shuffle algorithm). The result is an explicit
+system $\dot z = A(x)\,z$ with $A = E^{-1}F$, together with the constraints
+collected on the way, which the evolution preserves. The number of free initial
+data is $2n$ minus the number of independent constraints. It is 6 for helicity
+$\pm2$, 8 for helicity $\pm1$, 6 for the parity-even and 6 for the parity-odd block
+of helicity 0, in both gauges. The frozen determinant has degree 9 instead of 8 in
+helicity $\pm1$ and 7 instead of 6 in the parity-even block, which is the spurious
+root mentioned above.
+
+The reduction is done exactly in Maple with rational values of the background,
+$H = 3/8$ and $2/5\,\Mp$ on torsion-free de Sitter space ($\lambda = 0.42$ and
+$0.48\,\Mp^2$) and three points on vacuum B with $g_1 = 7/3$,
+$(H_\omega, H) = (1/3, 499/1176)$, $(1/4, 149/196)$ and $(2/9, 6451/7056)$ in units
+of $\Mp$ ($\lambda \approx 0.35$, $0.13$ and $0$), at $g_3 = 5/7$. The matrix $A(x)$
+is exported as exact rational functions of $x$.
+
+\subsection{Integration and what is measured}
+
+Each wave starts at $x_0 = 100$ or $1000$ as an eigenvector of $A(x_0)$ restricted to
+the constraint surface, and the exact system is integrated in $s = Ht$ to
+$x = 0.01$ (implicit Runge--Kutta method of Radau type). After each of 120 segments
+the state is projected back onto $C z = 0$. This is necessary because the full
+matrix $A$ also has growing directions that violate the constraints. For each wave
+the amplitude of the frame part $|h|$ and of the connection part $|w|$ is recorded,
+both divided by the initial total amplitude $(|h_0|^2 + |w_0|^2)^{1/2}$ in units
+$\Mp = 1$. Dividing each part by its own initial value would be misleading, because
+frame components fixed by constraints, such as the lapse, start very small and grow
+like a Newtonian potential sourced by the waves, $\propto 1/p^2$, while the wave as a
+whole decays.
+
+\paragraph{The evolution map and its weights.} A single wave started at $x_0$ is
+not a bound on the evolution, since a general perturbation is a superposition of
+waves. We therefore integrate a complete basis of the constraint surface at $x_0$,
+$d$ vectors for a block with $d$ free data, and form the matrix $Z(x)$ of the evolved
+vectors. The largest growth of any initial perturbation is the largest singular
+value $G(x)$ of $Z(x)$, once the basis is orthonormal at $x_0$ in the chosen measure
+and the evolved vectors are measured in the same way at $x$. We use
+\begin{equation}
+  \lVert z\rVert_x^2 = \sum_i d_i(x)^2\left(\lvert Y_i\rvert^2
+  + \frac{\lvert\dot Y_i\rvert^2}{p^2 + H^2}\right) ,
+  \label{eq:pwnorm}
+\end{equation}
+with $d_i = x$ for the components with a gradient along the wave vector and $d_i = 1$
+for the others. This is the measure of the computations (script
+\texttt{code/cosmo/planewave\_svd.py}, norm \texttt{phys}). Constant factors for the frame
+and the connection components, such as their kinetic coefficients $g_3$ and $g_1$
+(\ref{eq:kindS}), would change $G$ at most by the factor $(g_1/g_3)^{1/2} \approx 1.8$ at
+the sample couplings, and not its dependence on $x_0$. The
+components with $d_i = x$ are the frame components and the connection components
+$w_{ija}$ with a transverse last index, $a = 1, 2$. Those with $d_i = 1$ are
+$w_{ij3}$ and $w_{ij0}$. In helicity $\pm1$ these are the boost part $w_{0a3}$, the
+rotation part $\Pi_{a3}$ and the multipliers $w_{0a0}$, $w_{a30}$, in the
+parity-odd block of helicity 0 the rotation part $\Pi_{33}$ and the multiplier
+$w_{120}$, in the parity-even block $w_{033}$ and $w_{030}$. The weights follow from
+the field strengths. The curvature contains $\partial_z w_{ija}$ for a transverse
+index $a$, but $w_{ij3}$ and $w_{ij0}$ enter only through $\partial_t$ and without
+derivatives, and the torsion contains $\partial_z h$. In the language of
+partial differential equations, the components carry different orders, the
+Douglis-Nirenberg weights of the system.
+
+\medskip
+With the measure (\ref{eq:pwnorm}) $G$ stays below 3 on all five backgrounds and
+does not grow with $x_0$ (Table~\ref{tab:planewavesvd}). With equal weights,
+$d_i = 1$ for all components, the same integrations give $G \approx 0.95\,x_0$ in
+the parity-odd block of helicity 0 and $G \approx 0.19\,x_0$ in helicity $\pm1$ on
+de Sitter space with $H = 3/8$, e.g.\ $G = 2850$ for $x_0 = 3000$, also with the
+multipliers left out of the measure. The reason is seen in the matrix of the system
+at high frequency. In scaled variables $(D\,Y, D\,\dot Y/p)$ with $D = \mathrm{diag}(d_i)$,
+the matrix $A$ restricted to the constraint surface and divided by $p$ has
+eigenvalues near $\pm\mathrm{i}$. With equal weights two of its eigenvectors in
+helicity $\pm1$ and $0$ become parallel as $x \to \infty$. The condition number of
+the matrix of eigenvectors grows like $3\,x^{1/2}$, from 95 at $x = 10^2$ to 3020 at
+$x = 10^5$. This is the signature of two coalescing eigenvectors, a Jordan block,
+split by terms of relative order $1/x$, which produce the apparent frequency
+splitting of order $(Hp)^{1/2}$. The two eigenvectors differ mainly in the
+transverse components, which the equal weights make smaller by $x^{-1/2}$. With the
+weights $d_i$ the condition number stays between 4 and 130 for all $x$ up to $10^6$
+on all backgrounds, the eigenvalues are separated by amounts of order $H/p$, and
+their real parts are negative, between $-0.6H$ and $-2.5H$. In these variables the
+high-frequency system is diagonalisable with a bounded condition number at every $x$
+computed, the numerical signature of strong hyperbolicity, so that a bound uniform in
+the wavenumber is what one expects. A proof of either is open. The single-wave
+transient of $0.13\,x_0^{1/2}$ and the growth $G \propto x_0$ with equal weights are
+thus properties of the measure. The frozen growth rate $\propto(Hp)^{1/2}$ mentioned
+below has the same origin.
+
+The longitudinal gauge degenerates as $x \to 0$, because it needs $k \neq 0$. It is
+used for $x \geq 0.3$. The flat gauge contains a fast spurious direction at large
+$x$ and is used for $x \leq 3$. In the overlap the connection parts decay in both
+gauges. The total amplitude decays in the flat gauge, and in the longitudinal gauge
+it rises slightly through the lapse, as described above.
+
+Two further pitfalls were met. Firstly, solving $E\,\dot z = F z$ in floating-point
+arithmetic at $x \gtrsim 10^3$ is ill-conditioned and produced a spurious growth rate
+$\propto (Hp)^{1/2}$. This is why $A$ is computed exactly. Secondly, eigenvalues of
+the system restricted to the constraint surface at fixed $x$ are not meaningful when
+constraints are present. The constraint surface moves with $x$, and the eigenvalues
+then depend on how the surface is parametrised. Two parametrisations gave
+$\mathrm{Re}\,\sigma = +1.7H$ and $+160H$ for the same block at $x = 100$. Only the
+integrated evolution of the waves is used as a result.

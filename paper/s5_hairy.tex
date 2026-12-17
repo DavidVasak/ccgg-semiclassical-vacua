@@ -1,0 +1,771 @@
+
+\subsection{Black holes with torsion hair}
+\label{sec:hairy}
+
+Sec.~\ref{sec:hair} left open whether a black hole can carry static torsion
+outside its horizon. This subsection answers the question in four steps. We
+explain what a hair is and how black holes that are regular at both horizons are
+computed. We then present a branch of black holes with torsion hair and what it
+does to test particles. Finally we ask whether these black holes, and the
+torsion-free Schwarzschild-de Sitter black holes, are stable, and how the answer
+depends on the torsion coupling $g_3$. The last question turns out to be the most
+important one, because it connects the theory with observed black holes.
+
+\paragraph{What a hair is.} In General Relativity a stationary black hole of
+Einstein-Maxwell theory is completely described by its mass, angular momentum and
+electric charge. All three can be read off far away, by surface integrals of the
+Gauss type, and nothing else about the collapsed matter survives outside the
+horizon. This is summarised by the phrase that black holes have no hair
+\cite{RuffiniWheeler1971}. A black hole is said to have \emph{hair} when a field
+outside its horizon is not fixed by these charges, or when the geometry outside
+differs from the Kerr-Newman form. Two kinds are distinguished
+\cite{CPW1992,HerdeiroRadu2015}. \emph{Primary} hair is an independent parameter
+with a conserved charge of its own, so that black holes of equal mass can carry
+different amounts of it. \emph{Secondary} hair is a field that is present but
+fixed by the other parameters, like the dilaton of charged black holes in string
+theory \cite{GHS1991}. Hair is \emph{long} when the field decays with a power of
+the distance, as for massless fields, and \emph{short} when it decays
+exponentially, as for massive ones. In theories with quadratic curvature terms,
+black holes that differ from Schwarzschild branch off it at a critical horizon
+radius, where a static massive spin-2 perturbation becomes regular at the horizon
+\cite{LPPS2015}. The black holes of this subsection arise in the same way.
+
+In CCGG the field outside the horizon is the torsion. It is not matter but part
+of the gravitational field. A static torsion around a black hole means that the
+spin connection, which carries frames from point to point, differs from the
+Levi-Civita connection of the metric. The difference is the contortion. Carry a
+frame outward along a radial line, once with the Levi-Civita connection, as in
+General Relativity, and once with the connection of CCGG. Around a hairy black hole
+the second frame arrives boosted relative to the first, in the $t$-$r$ plane, by a
+rapidity $\eta(r)$ that grows from zero at the horizon. In the frame
+(\ref{eq:EFframe}) introduced below, $\eta$ is the integral of the boost component
+$a_2$ of the connection. For the strongest hair computed below,
+$\eta$ reaches about $0.01$ within $0.25\,\Mp^{-1}$ of the horizon, a relative
+velocity of one per cent of the speed of light, and stays near $0.007$ further
+out. The hair found here is secondary, because at given $\lambda$ and horizon
+radius the solution is isolated. It is short, because the torsion modes are
+massive. And it carries no conserved charge that a surface integral far away
+could measure. It shows itself in two ways only, through the energy it stores,
+which deforms the metric, and directly to probes that couple to the vector and
+tensor parts of the torsion.
+
+\medskip
+\paragraph{Horizon-regular formulation.} The static frame (\ref{eq:ansatz}) fails
+at a horizon. There $g_{tt} = F^2$ vanishes, $F = 0$, because a static observer
+would have to move at the speed of light to stay at the horizon. Quantities
+measured in the frame of static observers then diverge, as the components
+(\ref{eq:ABstatic}) of the regular torsion of vacuum B show at $r = 1/H$, although
+nothing physical is singular there. A frame that stays regular must belong to
+observers who fall through the horizon. We therefore use Eddington-Finkelstein
+coordinates $(v, r)$, where $v$ is constant along ingoing light rays, and the frame
+\begin{equation}
+  e^0 = \tfrac12(1 + h)\,\mathrm{d}v - \sigma\,\mathrm{d}r , \qquad
+  e^1 = \tfrac12(h - 1)\,\mathrm{d}v - \sigma\,\mathrm{d}r ,
+  \label{eq:EFframe}
+\end{equation}
+with the metric $h\,\mathrm{d}v^2 - 2\sigma\,\mathrm{d}v\,\mathrm{d}r - r^2\mathrm{d}\Omega^2$.
+For $\sigma > 0$ the frame is regular at a future black-hole horizon, for
+$\sigma < 0$ at a future cosmological horizon. The parity-even connection has
+four functions $a_1 = \omega_{01v}$, $a_2 = \omega_{01r}$, $P = \omega_{02\theta}$
+and $Q = \omega_{12\theta}$. The reduced equations were derived with a general
+two-dimensional vierbein, so that all constraints are kept
+(Sec.~\ref{sec:reduction}). The Schwarzschild metric solves them exactly, and so
+does vacuum B in the outgoing form, with a connection that is finite at its
+cosmological horizon, e.g.\ $a_1 = -H\Hw r$ and $a_2 = (\Hw - H)/(1 + Hr)$.
+
+\medskip
+\paragraph{Parameter count.} How many black holes should we expect? The count
+proceeds in four steps.
+\begin{enumerate}
+\item \emph{Generic radius.} The parity-even equations involve the six functions
+  $h$, $\sigma$, $a_1$, $a_2$, $P$ and $Q$. Written as a first-order system they
+  have the ten unknowns $h$, $h'$, $\sigma$, $a_1$, $a_1'$, $a_2$, $P$, $P'$, $Q$,
+  $Q'$, but two of the equations are constraints of the kind of
+  Sec.~\ref{sec:ansatz} and restrict these data. At a generic radius a solution is
+  therefore fixed by $10 - 2 = 8$ numbers.
+\item \emph{Black-hole horizon.} At a horizon, $h = 0$, the equations are
+  singular. A solution that is regular there has its data fixed by fewer numbers.
+  Solving the linearised equations in exact arithmetic we find five, the horizon
+  radius and four further coefficients of the regular series.
+\item \emph{Cosmological horizon.} The same count at the cosmological horizon of
+  vacuum B, or of de Sitter space, again gives five.
+\item \emph{Both horizons.} A solution regular at both horizons must agree at an
+  intermediate radius, i.e.\ its eight data computed from either side must
+  coincide (Fig.~\ref{fig:shooting}). This gives eight conditions for $5 + 5 = 10$ unknowns, and leaves
+  $10 - 8 = 2$ free parameters. One of them is the rescaling of the time $v$, which
+  changes nothing physical.
+\end{enumerate}
+At given $\lambda$ the black holes therefore form a one-parameter family,
+labelled by the horizon radius, and are otherwise isolated. The same count makes
+the matching conditions a square system of equations for the free coefficients,
+which can be solved by Newton's method. With vector torsion alone the count gives
+no mass parameter (Sec.~\ref{sec:hair}), so that black holes with torsion carry
+tensor torsion.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=2mm]}]
+\draw[->] (-0.3,0) -- (12.6,0) node[right] {$r$};
+\fill[gray!20] (-0.3,-0.25) rectangle (1.2,0.25);
+\draw[very thick] (1.2,-0.35) -- (1.2,0.35) node[above] {$r_h$};
+\draw[very thick] (10.8,-0.35) -- (10.8,0.35) node[above] {$r_c$};
+\draw[dashed] (6.0,-0.9) -- (6.0,0.9) node[above] {$r_m$};
+\draw[cTF,line width=2.2pt] (1.2,0) -- (1.85,0);
+\draw[cB,line width=2.2pt] (10.15,0) -- (10.8,0);
+\draw[->,cTF,thick] (1.85,0.12) -- (5.85,0.12);
+\draw[->,cB,thick] (10.15,0.12) -- (6.15,0.12);
+\node[cTF,align=center] at (1.5,-0.75) {series at $r_h$\\ ingoing frame};
+\node[cB,align=center] at (10.5,-0.75) {series at $r_c$\\ outgoing frame};
+\node[cTF] at (3.85,0.45) {integrate outward};
+\node[cB] at (8.15,0.45) {integrate inward};
+\node[align=center] at (6.0,-1.35) {convert frame and compare, 10 conditions};
+\node[align=center,text width=11cm] at (6.0,-2.25) {Newton's method adjusts the free series coefficients at
+both horizons, the position $r_c$ and $\lambda$ until the two halves agree.};
+\draw[->,gray] (10.8,-0.05) -- (12.4,-0.05);
+\node[gray,align=center] at (11.7,0.55) {beyond $r_c$:\\ cosmology};
+\end{tikzpicture}
+\caption{Construction of a static black hole between the black-hole horizon $r_h$
+and the cosmological horizon $r_c$. Each half starts from a power series that is
+regular at its horizon (thick segments), is integrated to the matching radius
+$r_m$, and the two halves are compared there.}
+\label{fig:shooting}
+\end{figure}
+
+\paragraph{How the solutions are computed.} Each solution is built from two halves
+(Fig.~\ref{fig:shooting}). Near the black-hole horizon $r_h$ and near the
+cosmological horizon $r_c$, where the expansion of de Sitter space hides
+everything beyond from a static observer, it is written as a power series that is
+regular there. From each series the equations are integrated radially to an
+intermediate radius $r_m$, where the two halves have to agree. The free
+coefficients of the two series are adjusted by Newton's method until they do.
+The normalisation of time is fixed by $\sigma(r_h) = 1$. The method reproduces
+Schwarzschild-de Sitter to $10^{-12}$, and its results do not change when the
+matching radius or the order of the series is changed. Near the branch the
+matching conditions depend only weakly on $\lambda$, so that a small residual
+still allows a noticeable error in $\lambda$. At $\chi = -0.015\,\Mp$ a residual of
+$10^{-7}$ allows an error of $2\times10^{-3}$ in $\lambda$, and we therefore solve to
+residuals of $2\times10^{-9}$ along the branch. Appendix~\ref{app:numerics} gives
+the equations of every step.
+
+\paragraph{The branch and the hair parameter.} For the horizon radius
+$r_h = 0.3\,\Mp^{-1}$ at the sample couplings, i.e.\ $r_h = 0.2\,L$ with the unit of
+length (\ref{eq:Lunit}), $L = 1.53\,\Mp^{-1}$ at $g_1 = 7/3$, a static torsion perturbation that is
+regular at both horizons exists at $\lambda_b = 0.3667\,\Mp^2$. There a branch of
+black holes with torsion hair leaves Schwarzschild-de Sitter, as a branch of
+non-trivial solutions leaves the trivial one where a static perturbation becomes
+possible. To label the branch we need a measure of the hair. Its largest part is
+the boost component of the contortion, $\Delta a_2$, the difference between
+$a_2 = \omega_{01r}$ and its Levi-Civita value, which vanishes in the frame
+(\ref{eq:EFframe}). We define the hair parameter as its value at the horizon,
+\begin{equation}
+  \chi := \Delta a_2(r_h) = a_2(r_h) ,
+  \label{eq:chi}
+\end{equation}
+in units of $\Mp$. It is the rate, per unit radius, at which the connection of
+CCGG boosts a frame that is carried radially at the horizon, relative to parallel
+transport with the Levi-Civita connection. It does not change under boosts in the
+$t$-$r$ plane or under a rescaling of $v$, and it vanishes for
+Schwarzschild-de Sitter. We followed the branch by continuation in $\chi$. In the
+whole range computed, $-0.037\,\Mp \le \chi \le 0.188\,\Mp$, it is a straight line,
+\begin{equation}
+  \lambda = \lambda_b + 0.0244\,\chi/\Mp ,
+  \label{eq:branchline}
+\end{equation}
+to within $10^{-5}\,\Mp^2$ (Fig.~\ref{fig:branch}a). It is nearly vertical. A change
+of $\lambda$ by $10^{-3}\,\Mp^2$ changes $\chi$ by $0.04\,\Mp$, so that the hair
+grows quickly as $\lambda$ moves away from $\lambda_b$. Both signs of $\chi$ occur,
+and both halves lie below $\lambda_c$ for the computed values. For $\chi > 0$ the
+line approaches $\lambda_c$, which it would reach at $\chi \approx 0.5\,\Mp$ if it
+stayed straight.
+
+\medskip
+The hair is a torsion field concentrated at the black-hole horizon
+(Fig.~\ref{fig:hairy}). For the strongest hair computed, $\chi = 0.188\,\Mp$, the
+boost contortion decays with an $e$-folding length of $0.06\,\Mp^{-1}$ and is
+$5\times10^{-4}\,\Mp$ near the cosmological horizon. The hair barely affects the
+metric. At $\chi = 0.188\,\Mp$ the function $h/\sigma^2$ deviates from
+Schwarzschild-de Sitter by at most $1.7\times10^{-3}$, the cosmological horizon
+moves by $4\times10^{-4}$ of its radius, and the ratio of the surface gravities of
+the two horizons changes by $2\times10^{-3}$. The surface gravity $\kappa_h$ of a
+horizon is the acceleration that keeps an observer at rest just outside it, measured
+with the clock of a distant observer. For Schwarzschild it is $\kappa_h = 1/2r_h$ in
+units with $c = 1$, i.e.\ the inverse of the time that light needs to cross the black
+hole, up to a factor. We write $\kappa_h$ for the black-hole horizon and $\kappa_c$
+for the cosmological one. Their ratio does not depend on the normalisation of time.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_branch.pdf}
+\caption{Black holes with torsion hair at the sample couplings. (a) Hair
+parameter $\chi$ against $\lambda$ for $r_h = 0.3\,\Mp^{-1}$. The branch leaves
+Schwarzschild-de Sitter (grey, $\chi = 0$) at $\lambda_b = 0.3667\,\Mp^2$ and is the
+straight line (\ref{eq:branchline}). Colours mark the sign of the torsion that
+grows beyond the cosmological horizon. (b) Bifurcation point $\lambda_b$ against
+the horizon radius, obtained at $\chi = -0.015\,\Mp$ and corrected by $-0.0244\,\chi$. It crosses
+$\lambda_c$ at $r_h^* \approx 0.245\,\Mp^{-1}$. The dotted line marks the spin-1
+threshold $\lambda_{1a}$ of de Sitter space (Sec.~\ref{sec:dSstab}). (c) Effective
+vector torsion $\beta_{\mathrm{eff}} = 2\,\Delta P/(Hr^2)$ beyond the cosmological
+horizon for $\chi = 0.025\,\Mp$ and $\chi = -0.037\,\Mp$. It grows like the unstable vector
+torsion of de Sitter space (dotted). For vacuum B, $\beta_{\mathrm{eff}} = \Hw - H$.}
+\label{fig:branch}
+\end{figure}
+
+\paragraph{Dependence on the horizon radius.} We followed the branch at the small
+fixed hair $\chi \approx -0.015\,\Mp$ in the horizon radius
+(Fig.~\ref{fig:branch}b). The bifurcation point decreases monotonically with the
+horizon radius, from $\lambda_b = 0.387\,\Mp^2$ at $r_h = 0.22\,\Mp^{-1}$ to
+$0.351\,\Mp^2$ at $r_h = 0.46\,\Mp^{-1}$. It crosses $\lambda_c$ at
+$r_h^* \approx 0.245\,\Mp^{-1} = 0.16\,L$. For larger black holes the hair appears where
+torsion-free de Sitter space is unstable against vector torsion. For smaller ones
+it appears inside the stability window of de Sitter space. There
+Schwarzschild-de Sitter and a black hole with torsion hair of the same horizon
+radius coexist, so that the black holes of CCGG are not unique.
+
+\paragraph{Beyond the cosmological horizon.} The data at the cosmological
+horizon determine the solution beyond it, where $r$ is a time and the solution is
+a homogeneous, anisotropic cosmology. We integrated it to $r = 150\,r_c$. The weak
+torsion at $r_c$ grows there as $r^{\sigma_{\mathrm{v}}/H}$, with the exponent
+$\sigma_{\mathrm{v}}/H = 0.22$ of the unstable vector torsion of de Sitter space at
+this $\lambda$ (Fig.~\ref{fig:branch}c). The sign of the growing torsion is fixed
+by the sign of $\chi$. For $\chi > 0$ it is the sign of the torsion of vacuum B.
+The universe around such a black hole therefore leaves de Sitter space and is
+driven towards vacuum B (Fig.~\ref{fig:hairyscheme}), while for $\chi < 0$ it is
+driven the other way. This makes the half-branch $\chi > 0$ the closest candidate
+found so far for a black hole in a universe that ends in vacuum B. Its static
+region, however, has the Hubble rate $\sqrt{\lambda/3}$ of de Sitter space, not
+that of B.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_hairy.pdf}
+\caption{Black holes with torsion hair at the sample couplings,
+$r_h = 0.3\,\Mp^{-1}$, for $\chi = 0.188\,\Mp$ ($\lambda = 0.3713\,\Mp^2$) and $\chi = -0.037\,\Mp$
+($\lambda = 0.3658\,\Mp^2$). (a) Mass function $m(r)$, defined by
+$h/\sigma^2 = 1 - 2m/r - \lambda r^2/3$, relative to the mass $M$ of
+Schwarzschild-de Sitter with the same $\lambda$ and horizon radius. At the horizon
+$m = M$. The curves start at the first radius of the integration, slightly outside
+the horizon. (b) The contortion, i.e.\ the difference between the connection and
+the Levi-Civita connection of the metric, in the frame (\ref{eq:EFframe}) for
+$\chi = 0.188\,\Mp$. Dotted lines mark the horizons.}
+\label{fig:hairy}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\def\L{12.4}\def\RC{9.4}
+\node[anchor=west] at (-0.2,2.55) {\textbf{Schwarzschild-de Sitter}};
+\fill[gray!25] (0,1.6) rectangle (1.3,2.2);
+\fill[white] (1.3,1.6) rectangle (\L,2.2);
+\draw (0,1.6) rectangle (\L,2.2);
+\draw[very thick] (1.3,1.55) -- (1.3,2.25); \draw[very thick] (\RC,1.55) -- (\RC,2.25);
+\node at (0.65,1.9) {interior};
+\node at (5.35,1.9) {torsion-free static region};
+\node at (10.9,1.9) {de Sitter};
+\node[anchor=north] at (1.3,1.55) {$r_h$}; \node[anchor=north] at (\RC,1.55) {$r_c$};
+\node[anchor=west] at (-0.2,0.85) {\textbf{black hole with torsion hair, $\chi > 0$}};
+\shade[left color=cB!75,right color=cB!3] (1.3,-0.1) rectangle (3.2,0.5);
+\fill[cB!3] (3.2,-0.1) rectangle (\RC,0.5);
+\shade[left color=cB!3,right color=cB!60] (\RC,-0.1) rectangle (\L,0.5);
+\fill[gray!25] (0,-0.1) rectangle (1.3,0.5);
+\draw (0,-0.1) rectangle (\L,0.5);
+\draw[very thick] (1.3,-0.15) -- (1.3,0.55); \draw[very thick] (\RC,-0.15) -- (\RC,0.55);
+\node at (0.65,0.2) {?};
+\node at (2.25,0.2) {hair};
+\node at (6.3,0.2) {metric Schwarzschild-de Sitter to $10^{-3}$};
+\node at (10.9,0.2) {$\to$ vacuum B};
+\node[anchor=north] at (1.3,-0.15) {$r_h$}; \node[anchor=north] at (\RC,-0.15) {$r_c$};
+\end{tikzpicture}
+\caption{Schwarzschild-de Sitter (top) and a black hole with torsion hair on the
+half-branch $\chi > 0$ (bottom), drawn along the radius. Between the horizons
+$r_h$ and $r_c$ the radius is spacelike, beyond $r_c$ it is a time. The hair is
+concentrated at the black-hole horizon and leaves the metric nearly unchanged.
+Beyond the cosmological horizon the weak torsion grows, and the universe is driven
+from de Sitter space towards vacuum B. In the interior, marked by a question mark,
+the torsion diverges at about a fifth of the horizon radius for $\chi = 0.188\,\Mp$.}
+\label{fig:hairyscheme}
+\end{figure}
+
+\paragraph{What the hair does to test particles.} A test particle probes a black
+hole without disturbing it. What it feels depends on how it couples to the
+gravitational fields (Fig.~\ref{fig:probes}).
+\begin{itemize}
+\item \emph{Spinless particles and light.} For spinless matter the torsion forces
+  cancel identically, \eq{eq:spinless}, and a small spinless body moves on a
+  geodesic of the metric. Light does not couple to torsion either, since the
+  Maxwell field strength $F = \mathrm{d}A$ needs no connection and a torsion term
+  would break gauge invariance. Light rays are null geodesics of the metric.
+  These probes feel the hair only through the change of the metric.
+\item \emph{Particles with spin.} At minimal coupling the spin density of a Dirac
+  field is totally antisymmetric, and the Dirac equation depends on the torsion
+  only through its axial part (Sec.~\ref{sec:action}). The hair has no axial part,
+  because it lies in the parity-even sector. Electrons and quarks therefore see the
+  hair only through the metric as well. Their spin precesses as in General
+  Relativity on the deformed metric.
+\item \emph{Probes that see the torsion directly.} The vector and tensor torsion
+  of the hair act directly only on fields that couple to these parts, i.e.\ on the
+  massive torsion modes of the theory itself and on matter with non-minimal
+  couplings. A torsion wave, whose mass is of order $1/L$, would scatter off the
+  hair, most strongly near the horizon, where the contortion reaches
+  $0.2\,\Mp = 0.3/L$.
+\end{itemize}
+To all matter at minimal coupling the hair is therefore dark. It acts only through
+the metric, and we now quantify this. The mass function $m(r)$, defined by
+$h/\sigma^2 = 1 - 2m(r)/r - \lambda r^2/3$, is the mass inside the radius $r$,
+including the energy stored in the hair. For Schwarzschild-de Sitter it is the
+constant $M$. At the horizon $m = M$ for both, because they have the same horizon
+radius. Outside, the hair changes $m$ (Fig.~\ref{fig:hairy}a). For $\chi = 0.188\,\Mp$,
+$m$ first rises by $0.26$ per cent within $0.2\,\Mp^{-1}$ of the horizon and then
+falls to $0.67$ per cent below $M$ near the cosmological horizon. The hair thus
+stores positive energy close to the horizon and negative energy further out. A
+distant particle is attracted as if by a black hole that is $0.7$ per cent lighter
+than its horizon radius implies. For $\chi = -0.037\,\Mp$ the signs are reversed and the
+effect is five times smaller. All effects are linear in $\chi$.
+
+The observables of geodesic motion follow from $g_{tt} = h$. Table~\ref{tab:probes}
+compares them with Schwarzschild-de Sitter. The photon sphere, where light can
+circle the black hole, lies at the extremum of $h/r^2$. The static radius, where
+the attraction of the black hole balances the cosmological repulsion and a particle
+can rest, is the maximum $r_{\mathrm{st}}$ of $h$. A static observer there sees the shadow of the
+black hole under the angle $\alpha$ with
+$\sin\alpha = (r_{\mathrm{ph}}/r_{\mathrm{st}})\sqrt{h(r_{\mathrm{st}})/h(r_{\mathrm{ph}})}$, and light
+emitted at the photon sphere arrives with the frequency reduced by the factor
+$\sqrt{h(r_{\mathrm{ph}})/h(r_{\mathrm{st}})}$. These quantities do not depend on the
+normalisation of time. Stable circular orbits do not exist for these black holes,
+because they are not small compared with the cosmological horizon. In Schwarzschild-de Sitter they exist only for
+$\lambda M^2 < 7.1\times10^{-4}$ \cite{StuchlikHledik1999}, whereas here
+$\lambda M^2 = 8.2\times10^{-3}$. All changes are of order $10^{-3}$ for the
+amplitudes computed. They grow with the hair, i.e.\ as $\lambda$ moves away from
+$\lambda_b$.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lccc}
+\toprule
+quantity & Schwarzschild-de Sitter & \multicolumn{2}{c}{relative change by the hair}\\
+ & ($\chi = 0.188\,\Mp$) & $\chi = 0.188\,\Mp$ & $\chi = -0.037\,\Mp$ \\
+\midrule
+mass function near $r_c$, $m/M$ & $1$ & $-6.7\times10^{-3}$ & $+1.4\times10^{-3}$ \\
+photon sphere $r_{\mathrm{ph}}$ & $0.4450\,\Mp^{-1}$ & $-2.2\times10^{-3}$ & $+4.3\times10^{-4}$ \\
+static radius $r_{\mathrm{st}}$ & $1.062\,\Mp^{-1}$ & $+2.7\times10^{-3}$ & $-5.3\times10^{-4}$ \\
+shadow seen from $r_{\mathrm{st}}$, $\sin\alpha$ & $0.5746$ & $-2.6\times10^{-3}$ & $+5.2\times10^{-4}$ \\
+redshift factor, $r_{\mathrm{ph}} \to r_{\mathrm{st}}$ & $1.372$ & $+2.3\times10^{-3}$ & $-4.4\times10^{-4}$ \\
+ratio of surface gravities $\kappa_h/\kappa_c$ & $5.178$ & $+1.9\times10^{-3}$ & $-3.7\times10^{-4}$ \\
+cosmological horizon $r_c$ & $2.681\,\Mp^{-1}$ & $+4.4\times10^{-4}$ & $-8.9\times10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\caption{What test particles measure around a black hole with torsion hair,
+$r_h = 0.3\,\Mp^{-1}$, compared with Schwarzschild-de Sitter of the same horizon
+radius and $\lambda$. The second column gives the Schwarzschild-de Sitter values
+at the $\lambda$ of $\chi = 0.188\,\Mp$. The changes are linear in the hair parameter $\chi$.}
+\label{tab:probes}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,minimum height=0.9cm},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+\node[box,fill=gray!8,text width=3.0cm] (met) at (0,0) {\textbf{metric}\\ changed by $10^{-3}$};
+\node[box,fill=cB!8,draw=cB,text width=4.4cm] (vt) at (4.8,0) {\textbf{\mbox{vector and tensor torsion}}\\ the hair, $\lesssim 0.2\,\Mp$};
+\node[box,fill=white,text width=3.0cm,dashed] (ax) at (9.6,0) {\textbf{axial torsion}\\ absent in the hair};
+\node[box,text width=3.0cm] (p1) at (0,-2.3) {light,\\ spinless particles};
+\node[box,text width=3.0cm] (p2) at (4.8,-2.3) {electrons, quarks\\ (Dirac, minimal)};
+\node[box,text width=3.0cm] (p3) at (9.6,-2.3) {torsion waves,\\ non-minimal matter};
+\draw[arr] (p1.north) -- (met.south);
+\draw[arr] (p2.north) -- (met.south east);
+\draw[arr,dashed,gray] (p2.north) -- node[pos=0.8,right,font=\scriptsize]{zero here} (ax.south west);
+\draw[arr] (p3.north) -- (met.south east);
+\draw[arr,cB] (p3.north) -- (vt.south east);
+\draw[-{Stealth[length=2mm]},thick,cB] (vt.west) -- node[above,font=\scriptsize]{energy} (met.east);
+\end{tikzpicture}
+\caption{How test particles feel a black hole with torsion hair. Arrows point
+from a probe to the fields it couples to. The hair consists of vector and tensor
+torsion. It acts on light, on spinless particles and on minimally coupled Dirac
+particles only through the energy it stores, which changes the metric. Only torsion
+waves and matter with non-minimal couplings feel the hair directly.}
+\label{fig:probes}
+\end{figure}
+
+\paragraph{How radial stability is tested.} A black hole is a physical object
+only if small perturbations do not grow. We study perturbations that keep the
+spherical symmetry and depend on the advanced time as $\mathrm{e}^{\Omega v}$,
+with every field of the frame (\ref{eq:EFframe}) changed by a radial profile times
+this factor. Inserted into the field equations and linearised, this gives
+ordinary differential equations in $r$, derived in the same way as the static
+ones (Appendix~\ref{app:numerics}). A mode with $\mathrm{Re}\,\Omega > 0$ grows,
+a mode with $\mathrm{Re}\,\Omega < 0$ decays. Two physical conditions select the
+modes. At the black-hole horizon the perturbation must be regular, since nothing
+singular can emerge from the horizon. At the cosmological horizon it must be
+outgoing, i.e.\ nothing may come in from beyond. As for the static solutions,
+these conditions can be met simultaneously only for special values of $\Omega$,
+which we find by matching the regular solutions from $r_h$ and the outgoing ones
+from $r_c$ at $r_m$. A mode is a value of $\Omega$ at which the matching matrix has
+a vanishing determinant. Numerically we use the smallest singular value of the
+normalised matching matrix. It measures how far the matrix is from having a vector
+that it maps to zero, i.e.\ from a combination of the regular and the outgoing
+solutions that agree at $r_m$. It vanishes at a mode and is of order
+$10^{-6}$ to $10^{-4}$ elsewhere. A mode shows up as a narrow dip, typically by
+three to eight orders of magnitude, and we accept a dip only if it is deeper
+than three orders of magnitude below the median of a scan in $\Omega$. Since the
+dips are narrow, every candidate minimum of a coarse scan is refined on a fine
+grid. The rates are given in units of the surface gravity $\kappa_h$ of the
+black hole, $\Omega/\kappa_h$. Since $1/\kappa_h$ is of the order of the time light
+needs to cross the black hole, a rate of order one means that the perturbation has a
+linear e-folding time, the time in which the linearised perturbation grows by a factor
+$\mathrm{e}$, of about one light-crossing time, whatever the size of the black hole. How long such growth lasts depends on the initial size of
+the perturbation, since the linear equations hold only while it is small.
+
+\paragraph{Results at the sample couplings.} We computed the modes of
+Schwarzschild-de Sitter for thirteen black holes (Fig.~\ref{fig:ccggstab}). Six
+lie at $\lambda = 0.40\,\Mp^2$, inside the window in which de Sitter space is
+stable, with horizon radii from $0.15$ to $1.4\,\Mp^{-1}$ ($0.1$ to $0.9\,L$), close
+to the Nariai limit $r_h = 1/\sqrt{\lambda}$ at which the two horizons merge. Seven lie at
+$r_h = 0.3\,\Mp^{-1}$ or $0.8\,\Mp^{-1}$, with $\lambda$ between $0.355$ and
+$0.50\,\Mp^2$. Every one of them has between one and four growing modes. Two of
+them occur at nearly every radius and every $\lambda$. Their rates are fixed by the
+surface gravity of the black hole, $\Omega \approx 0.92\,\kappa_h$ and
+$\Omega \approx 1.9\,\kappa_h$, and at $r_h = 0.3\,\Mp^{-1}$ they change by at most
+four per cent between $\lambda = 0.355$ and $0.50\,\Mp^2$. Larger black holes have
+further modes, with rates between $0.4$ and $1.05\,\kappa_h$, and at
+$r_h = 0.15\,\Mp^{-1}$, close to the bifurcation $\lambda_b(r_h)$, there is a slow
+mode with $\Omega = 0.036\,\Mp$. The growth times $1/\Omega$ range from
+$0.3\,\Mp^{-1}$ at $r_h = 0.3\,\Mp^{-1}$ to $23\,\Mp^{-1}$ near the Nariai limit. At
+fixed $\lambda$ the black holes of CCGG form a one-parameter family that ends at
+the Nariai mass, $13.2\,\Mp$ for $\lambda = 0.40\,\Mp^2$, and at the sample
+couplings no member of it is stable, neither inside nor outside the stable
+window of de Sitter space.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_ccggstab.pdf}
+\caption{Radial stability of Schwarzschild-de Sitter in CCGG at the sample
+couplings. (a) The black holes examined, in the plane of horizon radius and
+$\lambda$, with the number of growing modes. Shaded is the window
+$\lambda_c < \lambda < \lambda_{\mathrm{ax}}$ in which de Sitter space is stable,
+grey the Nariai limit, purple the bifurcation line of the hairy branch. (b) Growth
+rates in units of the surface gravity of the black hole for
+$\lambda = 0.40\,\Mp^2$. Dotted lines mark $0.92$ and $1.93$. (c) The two fast
+modes at $r_h = 0.3\,\Mp^{-1}$ against $\lambda$. The dashed line is the
+bifurcation point $\lambda_b$.}
+\label{fig:ccggstab}
+\end{figure}
+
+\paragraph{Small black holes and the torsion coupling.} By the scaling symmetry
+(\ref{eq:scaling}) the natural unit of length is $L = \sqrt{g_1}/\Mp$, and a small
+black hole is one with $r_h \ll L$ (Sec.~\ref{sec:where}). Black holes
+much smaller than $L$ are the relevant ones for astrophysics, as we shall see in
+Sec.~\ref{sec:energy}, and two kinds of growing modes have to be distinguished
+for them. A mode whose rate is tied to the masses of the torsion modes,
+$\Omega \sim 1/L$, becomes slow compared with the surface gravity
+$\kappa_h \sim 1/r_h$ and loses its importance for $r_h \ll L$. A mode whose rate is
+fixed by the surface gravity, $\Omega = c\,\kappa_h$ with a number $c$, has a linear
+e-folding time of a few light-crossing times of the black hole however small it is. The question is
+therefore whether modes of the second kind exist in the limit $r_h \ll L$, and since
+the scaling symmetry leaves $g_3/\Mp^2$ as the only coupling that can change the
+answer, how it depends on $g_3$.
+
+\medskip
+We first followed the modes at the sample couplings to $r_h = 0.08$ and
+$0.04\,\Mp^{-1}$, about $1/20$ and $1/40$ of $L$, and scanned the torsion coupling at
+$r_h = 0.08\,\Mp^{-1}$ for real growth rates. The two fast rates approach
+$\Omega/\kappa_h \to 0.926$ and $1.930$, and real growing modes were found for every
+$g_3$ up to $3.9\,\Mp^2$, but none for $g_3 = 4$ and $6\,\Mp^2$. Such scans can only
+approach the limit, they do not reach it, and they miss growing modes with complex
+rates. We therefore took the limit $r_h \ll L$ in the equations themselves
+(Appendix~\ref{app:numerics}). By the scaling symmetry it is the same as keeping
+$r_h$ fixed and letting $g_1 \to \infty$, with $\lambda \to 0$, so that the
+background becomes Schwarzschild.
+
+\medskip
+One might expect the curvature-squared term to dominate in this limit and to
+remove $g_3$ from the problem. It does not, for the following reason. The term
+$-\frac{g_1}{4}R_{ijkl}R^{ijkl}$ has the form of a Yang-Mills action of the
+connection, in which the vierbein enters only through the metric. It does not
+change when the connection alone is boosted, nor when the vierbein is multiplied by
+a function. Around Schwarzschild there is, in addition, a third direction of
+perturbations along which it does not change to second order. A large $g_1$
+freezes all other perturbations, but along these three directions the dynamics is
+set by the Einstein and torsion terms, and therefore by $g_3$. In the limit the
+radial equations become a regular system of seven first-order equations in which
+$g_3/\Mp^2$ is the only parameter, \eq{eq:smallholelimit}. Its modes are the rates
+$\Omega/\kappa_h$ of black holes infinitely smaller than $L$.
+
+\medskip
+Fig.~\ref{fig:g3scan} shows all growing modes of the limit for
+$0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$. Where black holes of finite size were computed,
+they agree with it. At $g_3 = \frac57\Mp^2$ the limit gives $\Omega/\kappa_h = 0.9262$
+and $1.9303$. At $g_3 = 3\Mp^2$ the slow mode has $0.0899$, against $0.0961$,
+$0.0925$ and $0.0906$ at $r_h = 0.08$, $0.04$ and $0.02\,\Mp^{-1}$. A complex pair at
+$g_3 = 10\,\Mp^2$ has $\Omega/\kappa_h = 0.735 \pm 0.503\,\mathrm{i}$ in the limit and
+$0.736 \pm 0.496\,\mathrm{i}$ at $r_h = 0.08\,\Mp^{-1}$, computed with the full equations
+and a cosmological horizon. The spectrum has four features.
+\begin{enumerate}
+\item \emph{A growing mode for every coupling.} Below $g_3 = 2.93\,\Mp^2$ the upper
+  fast mode grows, with $\Omega/\kappa_h$ falling from $3.3$ at $g_3 = 0.2\,\Mp^2$ to
+  $0.77$. At $g_3 \approx 2.93\,\Mp^2$ it meets a second real mode, and the two
+  continue as a complex pair $\Omega = (x \pm \mathrm{i}y)\,\kappa_h$, a perturbation that
+  grows like $\mathrm{e}^{x\kappa_h v}$ and oscillates with the frequency $y\kappa_h$.
+  For all larger couplings its growth rate stays between $0.72$ and $0.74\,\kappa_h$,
+  and the pair approaches $\Omega/\kappa_h = 0.719 \pm 0.572\,\mathrm{i}$ as
+  $g_3 \to \infty$. At $g_3 = 10^3\,\Mp^2$ it lies within $10^{-3}$ of this value.
+\item \emph{Exact static modes.} The lower fast mode reaches $\Omega = 0$ at
+  $g_3 = 2\Mp^2$. There the field equations have an exact static perturbation that
+  boosts the connection and leaves the vierbein unchanged,
+  \begin{equation}
+    \delta a_1 = 0 , \quad \delta a_2 = -\beta' , \quad \delta P = -\beta Q , \quad
+    \delta Q = -\beta P , \qquad \beta = \frac{r_h^2}{r^2} .
+    \label{eq:g3twomode}
+  \end{equation}
+  It solves the linearised equations of every Schwarzschild-de Sitter black hole,
+  for every $g_1$, $r_h$ and $\lambda$, since each of them is proportional to
+  $g_3 - 2\Mp^2$ for this perturbation. For smaller $g_3$ the mode grows, for larger
+  $g_3$ it decays. In the limit $r_h \ll L$ this is the first member of a sequence.
+  A boost of the connection alone, \eq{eq:g3twomode} with an arbitrary function
+  $\beta(r)$, solves the static limit equations if, with $t = r_h/r$ and
+  $\beta = t^2u(t)$,
+  \begin{equation}
+    t(1 - t)\,u'' + (4 - 5t)\,u' - \left(2 - \frac{4\Mp^2}{g_3}\right)u = 0
+    \label{eq:betahyp}
+  \end{equation}
+  (Appendix~\ref{app:numerics}). This is Gauss's hypergeometric equation, the standard
+  second-order equation with three regular singular points, here $t = 0$
+  (infinity), $t = 1$ (the horizon) and $t = \infty$ (the centre). Its solution that
+  decays at large $r$ is the hypergeometric function
+  $u = {}_2F_1(2 - \nu, 2 + \nu; 4; t)$ with $\nu = (2 + 4\Mp^2/g_3)^{1/2}$. At the
+  horizon it contains $\ln(1 - t)$ with the coefficient
+  $-6/\Gamma(2 - \nu)\Gamma(2 + \nu)$ \cite{DLMF}, so that it is regular there exactly
+  when $2 - \nu = -n$ with $n = 0, 1, 2, \dots$, i.e.\ at
+  \begin{equation}
+    g_3 = \frac{4\Mp^2}{(n + 2)^2 - 2} = 2 , \ \frac47 , \ \frac27 , \ \frac{4}{23} ,
+    \ \frac{2}{17} , \ \dots\ \Mp^2 .
+    \label{eq:g3tower}
+  \end{equation}
+  The series then terminates, and $\beta$ is $r_h^2/r^2$ times a Jacobi polynomial in
+  $r_h/r$,
+  \begin{equation}
+    \beta_n = \frac{r_h^2}{r^2}\;{}_2F_1\!\left(-n, n + 4; 4; \frac{r_h}{r}\right)
+    = \frac{n!}{(4)_n}\,\frac{r_h^2}{r^2}\,P_n^{(3,0)}\!\left(1 - \frac{2r_h}{r}\right) ,
+    \label{eq:betatower}
+  \end{equation}
+  e.g.\ $\beta_1 = r_h^2(4r - 5r_h)/4r^3$ and
+  $\beta_2 = r_h^2(10r^2 - 30rr_h + 21r_h^2)/10r^4$. For $n \ge 1$ the mode carries in
+  addition a perturbation of order $1/g_1$, which the curvature-squared term turns
+  into a force of order one, so that these modes are exact only in the limit. At
+  $n = 0$, $1$ and $2$ we followed the mode that passes through $\Omega = 0$ there. It
+  grows for smaller $g_3$
+  (Appendix~\ref{app:numerics}).
+\item \emph{The slow mode.} The slow real mode reaches $\Omega = 0$ at
+  \begin{equation}
+    g_3^* = 3.83165\,\Mp^2
+    \label{eq:g3star}
+  \end{equation}
+  in the limit, and near $3.9\,\Mp^2$ at $r_h = 0.04\,\Mp^{-1}$. At $g_3^*$ the static
+  limit equations have a solution that is regular at the horizon and has the decay
+  at large $r$ that an outgoing wave has as $\Omega \to 0$. The value therefore
+  follows from a static boundary-value problem and does not rest on an extrapolation
+  of the rates (Appendix~\ref{app:numerics}). It is not a threshold of stability,
+  since the complex pair grows on both sides of it.
+\item \emph{Further modes.} For $0.47\,\Mp^2 \lesssim g_3 \le 2.49\,\Mp^2$ a second
+  complex pair grows with rates up to $0.29\,\kappa_h$. At small torsion coupling
+  further real modes grow. Each of them passes through $\Omega = 0$ at a static zero
+  mode and grows for every smaller $g_3$ computed. This happens at
+  $g_3 = 0.7501$, $\frac47$, $0.3584$, $\frac27$ and $0.2138\,\Mp^2$, so that below
+  $0.2138\,\Mp^2$ five real modes grow besides the two fast ones, and by the sequence
+  (\ref{eq:g3tower}) their number is expected to increase further as $g_3 \to 0$. The
+  static problem locates every coupling at which a real rate crosses zero. Between
+  $0.15\,\Mp^2$ and $10^3\,\Mp^2$ these are the seven named here and $g_3 = \frac{4}{23}\Mp^2$
+  of the sequence (\ref{eq:g3tower}). We found no others. Complex
+  maps of the residual at $g_3 = 0.3$, $1$, $2.2$, $4$ and $6\,\Mp^2$ found no other
+  modes with $0 < \mathrm{Re}\,\Omega \le 3\kappa_h$ and
+  $\lvert\mathrm{Im}\,\Omega\rvert \le 1.5\kappa_h$.
+\end{enumerate}
+Small Schwarzschild-de Sitter black holes of CCGG are therefore radially unstable
+at every torsion coupling computed, $0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$, with a
+growth rate of at least $0.7\,\kappa_h$. This result is numerical. In this interval
+the rates have converged at the upper end and grow towards the lower end, and the
+result rests on two independent constructions, the limit system and the full
+equations at finite size, which give the same modes. Below $0.2\,\Mp^2$, where the
+number of growing modes increases, and for $g_3 < 0$ we have not computed the modes.
+
+\medskip
+The zero crossings also tell us which hairy black holes can branch off when they
+are small. A branch of static solutions leaves Schwarzschild-de Sitter only where a
+static perturbation is regular at both horizons, i.e.\ where a rate passes through
+$\Omega = 0$, as at $\lambda_b(r_h)$ above. For $r_h \ll L$ the limit system has such
+perturbations only at the isolated couplings listed in items 2 to 4, whatever the
+value of $g_1\lambda$, and not at the sample coupling $g_3 = \frac57\Mp^2$. Hair that is
+confined to the neighbourhood of the black hole can therefore branch off only at these
+couplings when the black hole is small. At the sample coupling the bifurcation
+$\lambda_b(r_h)$ indeed rises through $\lambda_c$ at $r_h \approx 0.16\,L$
+(Fig.~\ref{fig:branch}b) and moves into the window of stable de Sitter space.
+
+\medskip
+The limit system, however, describes only the neighbourhood of the black hole, and
+it demands that a perturbation decays far from it. A static perturbation can also
+grow far from the black hole, if de Sitter space has a static mode of its own. This
+is the case at $\lambda = \lambda_c$, where vacuum B leaves de Sitter space
+(Sec.~\ref{sec:AB}). Near $\lambda_c$ a second kind of branch can therefore leave
+Schwarzschild-de Sitter, whose hair grows into the torsion of B far from the black
+hole. We found it at $g_3 = 10\,\Mp^2$. For $r_h = 0.1$ and $0.05\,\Mp^{-1}$, i.e.\
+$r_h = 0.065\,L$ and $0.033\,L$, it leaves Schwarzschild-de Sitter at
+$\lambda_b = \lambda_c - 6.1\times10^{-4}\,\Mp^2$ and
+$\lambda_c - 1.3\times10^{-4}\,\Mp^2$, so that $\lambda_b \to \lambda_c$ as the black hole
+shrinks. Below $\lambda_c$ these black holes lie inside vacuum B.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_g3scan.pdf}
+\caption{Growing radial modes of black holes much smaller than
+$L = \sqrt{g_1}/\Mp$, against the torsion coupling, from the limit system
+(\ref{eq:smallholelimit}). (a) Growth rates $\mathrm{Re}\,\Omega/\kappa_h$. Solid lines
+are real rates, dashed lines complex pairs. Red, the upper fast mode, which becomes
+a complex pair at $g_3 \approx 2.93\,\Mp^2$ that grows for every larger coupling.
+Orange, the lower fast mode, which passes through the exact static mode
+(\ref{eq:g3twomode}) at $g_3 = 2\Mp^2$. Blue, the middle and the slow mode, which form
+a second complex pair below $g_3 \approx 2.49\,\Mp^2$. Purple, real modes that grow
+only at small $g_3$, each below the coupling at which it crosses zero. Diamonds mark
+these crossings, obtained from the static limit equations, filled at the exact modes
+(\ref{eq:g3tower}) and open at the other zeros, among them $g_3^*$ of the slow mode.
+Circles, black holes of finite size, $r_h = 0.08\,\Mp^{-1}$ at
+$g_1 = 7/3$ and $\lambda$ in the middle of the stable de Sitter window. (b) Imaginary
+parts of the complex pairs. Dotted lines mark the collisions of real modes.}
+\label{fig:g3scan}
+\end{figure}
+
+\paragraph{The hairy black holes.} The metric of the hairy black holes differs from
+Schwarzschild-de Sitter by at most $2\times10^{-3}$, while the two fast modes lie far
+from zero, at $\Omega = 1.48$ and $3.10\,\Mp$ for $r_h = 0.3\,\Mp^{-1}$. A small change
+of the background moves such modes a little but cannot remove them, since a growing
+mode can become stable only by passing through $\Omega = 0$, and a pair of real modes
+that collides continues as a complex pair that still grows. We have also computed the
+modes on the hairy background itself (App.~\ref{app:numerics}). At
+$\chi = -0.037\,\Mp$ they lie at $\Omega = 1.485$ and $3.115\,\Mp$. The hairy black
+holes computed at the sample couplings, with horizon radii from $0.14$ to $0.30\,L$,
+are therefore unstable as well, with at least two growing modes.
+
+\paragraph{Virtual black holes.} A black hole with a growing mode of rate
+$\Omega \sim \kappa_h$ is perturbed away from its initial state with a linear
+e-folding time of about one light-crossing time. For a black hole of ten solar masses, with
+$1/\kappa_h = 2r_h/c = 0.2\,$ms, this would be a fraction of a millisecond. In a semiclassical picture such a black
+hole is not a state but a saddle point of the dynamics, a configuration through
+which the system can pass but in which it cannot stay. We call it a virtual
+object. At the sample couplings every black hole of CCGG is virtual in this sense,
+and for small black holes this holds at every $g_3$ computed.
+
+\paragraph{The black hole inside vacuum B.} For $\lambda < \lambda_c$ the stable state
+is vacuum B, and a black hole has to be embedded in it, i.e.\ the region near its
+cosmological horizon must carry the torsion of B. A first search, started from
+Schwarzschild-de Sitter with the Hubble rate and the torsion of B, did not converge.
+The vector torsion of B, $v = \frac32(\Hw - H)\,\mathrm{d}t_{\mathrm{cosmic}}$, is
+regular at the cosmological horizon but not at a black-hole horizon, so that the black
+hole must deform it strongly, and a single integration from one horizon to the other
+amplifies the errors of such a guess by $10^3$ to $10^4$. With multiple shooting
+(App.~\ref{app:numerics}) the black holes inside B are found. At $g_3 = 10\,\Mp^2$ they
+form the half $\chi < 0$ of the branch that leaves Schwarzschild-de Sitter just below
+$\lambda_c$, described above (Fig.~\ref{fig:bhB}a). Along it $\lambda$ falls as the
+hair grows, but not without limit. For $r_h = 0.05\,\Mp^{-1}$ it reaches a minimum,
+$\lambda = 0.2751\,\Mp^2$ at $\chi r_h = -1.83$, and rises again as the hair grows
+further (followed to $\chi r_h = -4.0$, where $\lambda = 0.542\,\Mp^2$). Black holes
+of this size inside B thus exist only for $\lambda \ge 0.2751\,\Mp^2$, and above this
+value there are two of them, one with weaker and one with stronger hair. For
+$r_h = 0.1\,\Mp^{-1}$ the minimum lies higher, at $\lambda = 0.3766\,\Mp^2$ and
+$\chi r_h = -1.74$ (branch followed to $\chi r_h = -3.4$), so the smaller black hole
+reaches the lower cosmological constant. The torsion
+at the cosmological horizon exceeds that of vacuum B at the same $\lambda$ by $16$ to
+$72\,\%$ for the larger and by $9$ to $36\,\%$ for the smaller black hole, and $1/r_c$
+exceeds the Hubble rate of B by at most $0.2\,r_h$. The smaller the black hole, the
+more closely its surroundings are vacuum B. The half $\chi > 0$ lies above $\lambda_c$,
+where de Sitter space is the stable state. Three properties stand out.
+\begin{enumerate}
+\item \emph{Strong hair.} The hair is not small. Near $\lambda_c$ it grows as the black
+  hole shrinks, $\chi \approx (\lambda - \lambda_c)/(1.1\,r_h)$, so that the product
+  $\chi r_h$, which measures the rapidity by which the connection is boosted near the
+  horizon, stays finite for small black holes. It reaches $\chi r_h = -4.0$ on the
+  computed branch. Near the horizon the hair is the same function of $r/r_h$ for both
+  black holes when $\chi r_h$ is the same (Fig.~\ref{fig:bhB}c). It changes sign near
+  $4.5\,r_h$ and joins the torsion of B at about $10\,r_h$.
+\item \emph{The metric.} The function $h/\sigma^2$ stays within $5\times10^{-2}$ of
+  Schwarzschild-de Sitter with the same two horizons. The lapse $\sigma$, however, grows
+  by $4\,\%$ between $r_h$ and $2\,r_h$ at $\chi r_h = -0.4$, again in the same way for
+  both black holes. The hair carries energy near the horizon.
+\item \emph{Instability.} Every black hole computed on this branch has a growing radial
+  mode. It is the complex mode of the small Schwarzschild black hole at this coupling,
+  $\Omega/\kappa_h = 0.7347 + 0.5029\,i$ (Fig.~\ref{fig:g3scan}), deformed by the hair.
+  It grows faster as the hair grows, from $\Omega/\kappa_h = 0.735 + 0.505\,i$ at
+  $\chi r_h = -0.02$ to $0.902 + 0.860\,i$ at $\chi r_h = -2.79$ (Fig.~\ref{fig:bhB}b).
+  For still stronger hair the growth rate levels off. Its real part stays between
+  $0.901$ and $0.905\,\kappa_h$ up to $\chi r_h = -3.97$ ($0.901 + 0.904\,i$ there),
+  while the frequency still rises. The mode passes the minimum of $\lambda$ smoothly
+  ($0.877 + 0.794\,i$ there), so both black holes of equal $\lambda$ are unstable, the
+  one with stronger hair more so (at $\lambda = 0.40\,\Mp^2$ and $r_h = 0.05\,\Mp^{-1}$,
+  $\mathrm{Re}\,\Omega/\kappa_h = 0.904$ against $0.83$).
+  At equal $\chi r_h$ the two black holes give the same rate to within $3\times10^{-3}$.
+  The instability is therefore a property of the region near the horizon and holds for
+  black holes much smaller than $L$.
+\end{enumerate}
+The black hole inside vacuum B is thus virtual as well. Near its horizon it is a
+Schwarzschild black hole whose connection is boosted, and it inherits the instability
+of the small Schwarzschild black hole. At the sample coupling $g_3 = \frac57\Mp^2$ the
+hairy branch of Fig.~\ref{fig:branch} is not of this kind. Followed to smaller black
+holes with the scaling symmetry, down to $r_h = 0.17\,L$, its torsion at the
+cosmological horizon stays near $+2\times10^{-4}\,\Mp$, while that of B lies between
+$-0.021$ and $-0.009\,\Mp$. Whether a black hole inside B exists at the sample coupling
+is therefore open. If it exists and its neighbourhood is again a Schwarzschild black
+hole with a boosted connection, it inherits the two fast real modes
+$\Omega/\kappa_h \approx 0.93$ and $1.93$, which lie far from zero. This is an
+expectation, not a computation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig_bhB.pdf}
+\caption{Black holes inside vacuum B at $g_3 = 10\,\Mp^2$ and $g_1 = 7/3$, for
+$r_h = 0.1\,\Mp^{-1}$ (red, solid) and $0.05\,\Mp^{-1}$ (blue, dashed).
+(a) Cosmological constant against the hair rapidity $\chi r_h$ along the branch. It
+leaves Schwarzschild-de Sitter ($\chi = 0$) just below $\lambda_c$ (dotted) and passes a
+minimum of $\lambda$. (b) The growing
+radial mode, real part (upper curves) and imaginary part (lower curves) of
+$\Omega/\kappa_h$. Circles, the small Schwarzschild black hole at this coupling. The two
+radii give the same curve. (c) Near the horizon at $\chi r_h = -0.4$, against $r/r_h$.
+The boost component of the connection $a_2 r_h$ (lower curves) and the lapse
+$\sigma - 1$ (upper curves) are the same for both radii.}
+\label{fig:bhB}
+\end{figure}
+
+\paragraph{Physics of the new black holes.} The first four properties below are
+established for the computed branch. The others are expectations or depend on
+the coupling.
+\begin{enumerate}
+\item \emph{Secondary, short hair.} The torsion is fixed by $\lambda$ and the
+  horizon radius and decays within a fraction of the horizon radius ($e$-folding
+  length $0.2\,r_h$ at $\chi = 0.188\,\Mp$). Because
+  the branch is nearly vertical, its strength is very sensitive to $\lambda$.
+\item \emph{Dark to ordinary matter.} Light, spinless matter and minimally coupled
+  fermions feel the hair only through the metric, which it changes by $10^{-3}$.
+\item \emph{Energy of the hair.} The hair stores energy of both signs, positive
+  near the horizon and negative further out for $\chi > 0$, and the reverse for
+  $\chi < 0$. The net effect on the mass seen far away is $-0.7$ per cent at
+  $\chi = 0.188\,\Mp$.
+\item \emph{Non-uniqueness.} For $r_h < r_h^*$ hairy black holes exist in the
+  window in which de Sitter space is stable, next to Schwarzschild-de Sitter with
+  the same horizon radius.
+\item \emph{Thermodynamics.} The Hawking temperature $\kappa_h/2\pi$ is set by the
+  surface gravity $\kappa_h = h'(r_h)/2\sigma(r_h)$. Because of the quadratic
+  curvature term the entropy is not a quarter of the horizon area. It contains a
+  term proportional to $g_1$ times the curvature at the horizon, which we derive
+  for the modified theory in Sec.~\ref{sec:modbh}, where the hair is larger. For
+  the hairy black holes of CCGG this term changes by less than $2\times10^{-3}$
+  along the branch, like the metric.
+\item \emph{Singularity.} The formulation (\ref{eq:EFframe}) is regular at the
+  horizon, so that the equations can be integrated inward. For $\chi = 0.188\,\Mp$
+  the torsion diverges at the finite radius $r \approx 0.21\,r_h$. For
+  $\chi = -0.037\,\Mp$ the inward integration became too stiff to decide. A regular
+  core, which tensor torsion would allow (Sec.~\ref{sec:regular}), was not found.
+\item \emph{Instability.} Schwarzschild-de Sitter is unstable against radial
+  perturbations at the sample couplings for every computed horizon radius and
+  $\lambda$, with rates of order the surface gravity, and so are the hairy black
+  holes, by continuity and by the direct computation at $\chi = -0.037\,\Mp$. Small
+  black holes are unstable at every $g_3$ computed, $0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$,
+  with rates proportional to the surface gravity and growth rates of at least
+  $0.7\,\kappa_h$.
+\end{enumerate}

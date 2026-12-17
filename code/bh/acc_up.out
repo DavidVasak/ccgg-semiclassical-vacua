@@ -1,0 +1,5 @@
+clean: A=+0.0420 lambda=0.366257 |F|=1.2e-08  85s
+clean: A=+0.0480 lambda=0.366111 |F|=5.1e-09  67s
+clean: A=+0.0550 lambda=0.365943 |F|=1.9e-08  177s
+clean: A=+0.0630 lambda=0.365926 |F|=2.7e-09  158s
+clean: A=+0.0720 lambda=0.365813 |F|=4.2e-09  115s

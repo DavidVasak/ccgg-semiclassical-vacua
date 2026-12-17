@@ -1,0 +1,21 @@
+Warning, (in anonymous procedure within FieldStrengths) `j` is implicitly
+declared local |ccgg_core.mpl:27|
+Warning, (in anonymous procedure within FieldStrengths) `k` is implicitly
+declared local |ccgg_core.mpl:29|
+Warning, (in Invariants) `i` is implicitly declared local |ccgg_core.mpl:43|
+Warning, (in Invariants) `j` is implicitly declared local |ccgg_core.mpl:43|
+Warning, (in Invariants) `m` is implicitly declared local |ccgg_core.mpl:43|
+Warning, (in Invariants) `nu` is implicitly declared local |ccgg_core.mpl:43|
+Warning, (in Invariants) `al` is implicitly declared local |ccgg_core.mpl:43|
+Warning, (in Invariants) `be` is implicitly declared local |ccgg_core.mpl:43|
+Warning, (in anonymous procedure) `k` is implicitly declared local
+|test_quad.mpl:33|
+Warning, (in anonymous procedure) `k` is implicitly declared local
+|test_quad.mpl:34|
+QuadLagrangian: 0.0 s, 32 MB allocated
+background term L0 = exp(3*H*t)*(3/4*g3*(-Wb+H)^2+Mp^2*(3*H*Wb+3*Wb^2-lambda)-3*g1*Wb^2*(H^2+Wb^2))
+LagrangianDensity + series: 22.2 s, 175 MB allocated
+L0 agrees: true
+L1 agrees: true
+L2 agrees (before the z average): true
+z averages agree: true

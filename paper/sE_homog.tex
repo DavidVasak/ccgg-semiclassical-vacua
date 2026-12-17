@@ -1,0 +1,435 @@
+%---------------------------------------------------------------------
+\section{Homogeneous vacua and perturbations}
+\label{app:flrw}
+
+This appendix derives the equations of Secs.~\ref{sec:cosmo} and
+\ref{sec:stability} for homogeneous and isotropic configurations step by step.
+Every step was also carried out by computer algebra for arbitrary couplings
+(Maple scripts \texttt{code/cosmo/flrw\_vacua.mpl},
+\texttt{mixed\_vacua.mpl} and \texttt{iso\_perturbations.mpl},
+Appendix~\ref{app:checks}).
+
+\subsection{Field strengths and reduced Lagrangian}
+
+\paragraph{Ansatz.} The vierbein and the gauge field $\omega^i{}_{j\mu}$ are
+\begin{equation}
+  e^0{}_t = n(t) , \quad e^b{}_c = a(t)\,\delta^b_c , \qquad
+  \omega^0{}_{bc} = \omega^b{}_{0c} = U(t)\,\delta_{bc} , \quad
+  \omega^b{}_{cd} = -W(t)\,\epsilon_{bcd} ,
+\end{equation}
+with all other components zero. The first two indices are Lorentz indices, the
+last is the coordinate index. Lowering the first index with
+$\omega_{ij\mu} = \eta_{ik}\omega^k{}_{j\mu}$, $\eta_{00} = 1$, $\eta_{bb} = -1$, gives
+$\omega_{0bc} = U\delta_{bc} = -\omega_{b0c}$ and $\omega_{bcd} = W\epsilon_{bcd}$,
+antisymmetric in the Lorentz indices as it must be. The definitions
+(\ref{eq:Sdef}) and (\ref{eq:Rdef}) use $\omega^i{}_{j\mu}$ directly.
+
+\paragraph{Torsion.} In
+$S^i{}_{\mu\nu} = \frac12(\partial_\nu e^i{}_\mu - \partial_\mu e^i{}_\nu
++ \omega^i{}_{j\nu}e^j{}_\mu - \omega^i{}_{j\mu}e^j{}_\nu)$ only time derivatives
+of $a$ and the components listed above contribute. For $i = b$, $\mu = t$,
+$\nu = c$ one finds $\frac12(-\dot a\,\delta_{bc} + \omega^b{}_{0c}n)$. For $i = b$,
+$\mu = c$, $\nu = d$ one finds $\frac12a(\omega^b{}_{cd} - \omega^b{}_{dc}) = -aW\epsilon_{bcd}$.
+All components with $i = 0$ vanish, since $\omega^0{}_{b\mu}e^b{}_\nu = aU\delta_{b\mu}\delta_{b\nu}$
+is symmetric in $\mu$ and $\nu$. Hence
+\begin{equation}
+  S^b{}_{tc} = \tfrac12\left(nU - \dot a\right)\delta_{bc} , \qquad
+  S^b{}_{cd} = -aW\epsilon_{bcd} .
+\end{equation}
+
+\paragraph{Curvature.} In $R^i{}_{j\mu\nu} = \partial_\mu\omega^i{}_{j\nu} -
+\partial_\nu\omega^i{}_{j\mu} + \omega^i{}_{k\mu}\omega^k{}_{j\nu} -
+\omega^i{}_{k\nu}\omega^k{}_{j\mu}$ the derivative terms contribute only for
+$\mu = t$, and the products only for two spatial coordinate indices. This gives
+\begin{equation}
+  R^0{}_{btc} = \dot U\delta_{bc} , \quad
+  R^0{}_{bcd} = 2UW\epsilon_{bcd} , \quad
+  R^b{}_{ctd} = -\dot W\epsilon_{bcd} , \quad
+  R^b{}_{cde} = \left(U^2 - W^2\right)\left(\delta_{bd}\delta_{ce} - \delta_{be}\delta_{cd}\right) ,
+\end{equation}
+and the components related to these by the antisymmetries. For example
+$R^0{}_{bcd} = \omega^0{}_{ec}\omega^e{}_{bd} - \omega^0{}_{ed}\omega^e{}_{bc}
+= -UW(\epsilon_{cbd} - \epsilon_{dbc}) = 2UW\epsilon_{bcd}$.
+
+\paragraph{Invariants.} The indices are contracted with $\eta_{ij}$ and with the
+inverse metric $g^{tt} = 1/n^2$, $g^{bc} = -\delta^{bc}/a^2$. Each pair of spatial
+coordinate indices thus gives a factor $1/a^2$, and each time index a factor
+$1/n^2$. Counting the components, with $\sum_{bcd}\epsilon_{bcd}^2 = 6$,
+\begin{align}
+  R_{ij\mu\nu}R^{ij\mu\nu} &= \frac{12\left(U^4 - 6U^2W^2 + W^4\right)}{a^4}
+  + \frac{12\left(\dot U^2 - \dot W^2\right)}{n^2a^2} , \nonumber\\
+  R &= -\frac{6\left(U^2 - W^2\right)}{a^2} - \frac{6\dot U}{na} , \qquad
+  S_{\lambda\mu\nu}S^{\lambda\mu\nu} = \frac{3}{2a^2}\left(U - \frac{\dot a}{n}\right)^2
+  - \frac{6W^2}{a^2} .
+\end{align}
+The opposite signs of $\dot U^2$ and $\dot W^2$ in the first invariant come from
+$\eta_{00}\eta^{bb} = -1$ for the boost components and $\eta_{bb}\eta^{cc} = +1$ for
+the rotation components, as in the kinetic terms of Sec.~\ref{sec:vacuumgeneric}.
+The volume element is $\varepsilon = na^3$. Inserted into \eq{eq:L}, with
+$\lambda_0$ replaced by $\lambda$, these give $\varepsilon\mathcal{L} = na^3\mathcal{L}$
+with the Lagrangian (\ref{eq:LUW}). With $U = a\Hw$, $W = ay$ and
+$\dot U = a(\dot H_\omega + nH\Hw)$, $\dot W = a(\dot y + nHy)$ it becomes
+\eq{eq:Lred}.
+
+\paragraph{Curved sections.} For spatial sections of constant curvature
+$K_s = K_0/a^2$ the metric is $\mathrm{d}t^2 - a^2(\mathrm{d}\chi^2 + S^2\mathrm{d}\Omega^2)$ with
+$S = \sin(\sqrt{K_0}\chi)/\sqrt{K_0}$, and the vierbein is $e^0 = n\,\mathrm{d}t$,
+$e^1 = a\,\mathrm{d}\chi$, $e^2 = aS\,\mathrm{d}\theta$, $e^3 = aS\sin\theta\,\mathrm{d}\phi$.
+The connection is the Levi-Civita spin connection of the sections,
+$\omega_{12} = S'\mathrm{d}\theta$, $\omega_{13} = S'\sin\theta\,\mathrm{d}\phi$,
+$\omega_{23} = \cos\theta\,\mathrm{d}\phi$, plus the homogeneous parts of
+\eq{eq:flrw} in frame form, $\omega_{0b} = (U/a)\,e^b$ and
+$\omega_{bc} = (W/a)\,\epsilon_{bcd}e^d$. The curvature of the sections adds to the
+purely spatial curvature components, which become
+$R^b{}_{cde} = (U^2 - W^2 + K_0)(\delta_{bd}\delta_{ce} - \delta_{be}\delta_{cd})$, while
+all other components are unchanged. Writing
+$U^4 - 6U^2W^2 + W^4 = (U^2 - W^2)^2 - 4U^2W^2$ in \eq{eq:LUW}, the reduced
+Lagrangian with curved sections is \eq{eq:LUW} with $U^2 - W^2$ replaced by
+$U^2 - W^2 + K_0$ in the terms without time derivatives,
+\begin{equation}
+  \mathcal{L}_{K} = \mathcal{L} + \frac{3\Mp^2K_0}{a^2}
+  - \frac{3g_1}{a^4}\left[2K_0\left(U^2 - W^2\right) + K_0^2\right] .
+\end{equation}
+The density divided by $S^2\sin\theta$ is free of $\chi$ and $\theta$, the
+result is a polynomial in $K_0$, so that it holds for open sections by
+continuation, and for $U = \dot a/n$, $W = 0$ the connection is torsion-free
+(\texttt{code/curved/flrw\_curved.mpl}).
+
+\subsection{Field equations and Noether identity}
+
+\paragraph{Euler-Lagrange equations.} The reduced Lagrangian
+$L(n, a, U, W) = na^3\mathcal{L}$ contains $\dot a$, $\dot U$ and $\dot W$ but no
+second derivatives. For each $q \in \{n, a, U, W\}$ the equation of motion is
+$E^{\mathrm{raw}}_q = \partial L/\partial q - \mathrm{d}(\partial L/\partial\dot q)/\mathrm{d}t = 0$.
+At $n = 1$ the four expressions are $3a^3E_n$, $3a^2E_a$, $6a^2E_U$ and $-6a^2E_W$,
+where $E_n$, $E_a$, $E_U$, $E_W$ are the left-hand sides of
+Eqs.~(\ref{eq:n})--(\ref{eq:Q}). The constraint $E_n$ contains no $\dot n$, since
+$n$ appears in $L$ only algebraically, and no second derivative. $E_a$
+contains $\ddot a$ through $\mathrm{d}(\partial L/\partial\dot a)/\mathrm{d}t$, and
+$\partial L/\partial\dot a$ comes only from the torsion term, which gives the
+factor $g_3$ in front of $\dot H$ in \eq{eq:a}.
+
+\paragraph{Other variables.} With $U = a\Hw$ and $W = ay$ the Lagrangian becomes a
+function of $(n, a, \Hw, y)$. By the chain rule,
+\begin{align}
+  \frac{\partial}{\partial\Hw}\Big|_a &= a\,\frac{\partial}{\partial U} , \qquad
+  \frac{\partial}{\partial y}\Big|_a = a\,\frac{\partial}{\partial W} , \nonumber\\
+  \frac{\partial}{\partial a}\Big|_{\Hw,y} &= \frac{\partial}{\partial a}\Big|_{U,W}
+  + \Hw\,\frac{\partial}{\partial U} + y\,\frac{\partial}{\partial W} ,
+\end{align}
+and the same for the velocities. The Euler-Lagrange
+expressions are therefore $E_{\Hw} = aE_U$, $E_y = aE_W$ and
+$E_a|_{\Hw,y} = E_a|_{U,W} + \Hw E_U + yE_W$, an equivalent set.
+
+\paragraph{Noether identity.} A change of the time variable,
+$t \to t + \xi(t)$ with infinitesimal $\xi$, changes the scalars $a$, $U$, $W$ by
+$\xi\dot a$, $\xi\dot U$, $\xi\dot W$ and the lapse, which is the density
+$\mathrm{d}\tau/\mathrm{d}t$, by $(\xi n)^{\boldsymbol\cdot}$. The reduced action does not
+change, for any function $\xi$. Its change is
+$\int[E^{\mathrm{raw}}_n(\xi n)^{\boldsymbol\cdot} + \xi(E^{\mathrm{raw}}_a\dot a
++ E^{\mathrm{raw}}_U\dot U + E^{\mathrm{raw}}_W\dot W)]\,\mathrm{d}t$, and after an
+integration by parts in the first term
+\begin{equation}
+  -n\,\dot E^{\mathrm{raw}}_n + \dot a\,E^{\mathrm{raw}}_a + \dot U\,E^{\mathrm{raw}}_U
+  + \dot W\,E^{\mathrm{raw}}_W = 0
+\end{equation}
+for arbitrary functions $n$, $a$, $U$, $W$. At $n = 1$, with the normalisations
+above and $\dot U/a = \dot H_\omega + H\Hw$, $\dot W/a = \dot y + Hy$, this is the
+identity (\ref{eq:noetherflrw}).
+
+\subsection{Vacua}
+
+\paragraph{Constant rates.} For constant $H$, $\Hw$, $y$ all time derivatives
+vanish and $\dot H = 0$. \eq{eq:P} times four is \eq{eq:Pc}, since
+$4g_1(2H^2\Hw - 2\Hw^3) + (4\Mp^2 + g_3)(\Hw - H) =
+(\Hw - H)[4\Mp^2 + g_3 - 8g_1\Hw(\Hw + H)]$, and \eq{eq:Q} is \eq{eq:Qc}.
+
+\paragraph{Vector torsion.} With $y = 0$ the constraint (\ref{eq:n}) reads
+\begin{equation}
+  g_1\left(H^2\Hw^2 - \Hw^4\right) + \Mp^2\left(\Hw^2 - \frac{\lambda}{3}\right)
+  - \frac{g_3}{4}\left(H^2 - \Hw^2\right) = 0 .
+\end{equation}
+With the abbreviation $\varpi^2 = (4\Mp^2 + g_3)/8g_1$, a squared rate,
+\eq{eq:Hc} reads $\Hw^2 = \varpi^2 - H\Hw$. Hence
+\begin{equation}
+  \Hw^4 = \left(\varpi^2 - H\Hw\right)^2 = \varpi^4 + \varpi^2H^2 - \left(2\varpi^2H + H^3\right)\Hw , \qquad
+  H^2\Hw^2 - \Hw^4 = 2\varpi^2H\Hw - \varpi^4 .
+\end{equation}
+Inserting $\Hw^2$ and this difference, the constraint becomes
+\begin{equation}
+  H\Hw\left(2g_1\varpi^2 - \Mp^2 - \tfrac14g_3\right)
+  + \varpi^2\left(\Mp^2 + \tfrac14g_3 - g_1\varpi^2\right) - \frac{\Mp^2\lambda}{3} - \frac{g_3}{4}H^2 = 0 .
+\end{equation}
+The bracket of the first term vanishes, since $2g_1\varpi^2 = \Mp^2 + \frac14g_3$. In
+the second term $\Mp^2 + \frac14g_3 - g_1\varpi^2 = (4\Mp^2 + g_3)/8$, so that the
+second term is $(4\Mp^2 + g_3)^2/64g_1$. The constraint is therefore free of
+$\Hw$ and reads
+\begin{equation}
+  \frac{\left(4\Mp^2 + g_3\right)^2}{64\,g_1} - \frac{\Mp^2\lambda}{3} - \frac{g_3}{4}H^2
+  = \frac{g_3}{4}\left(\kappa - H^2\right) = 0 ,
+\end{equation}
+with $\kappa$ of \eq{eq:kappa}. Eliminating $H$ instead, by
+$H = (4\Mp^2 + g_3 - 8g_1\Hw^2)/8g_1\Hw$ from \eq{eq:Hc}, and multiplying by
+$192g_1^2g_3\Hw^2$ gives a quadratic equation for $\Hw^2$,
+\begin{equation}
+  192\,g_1^2g_3\,\Hw^4
+  - 4g_1\left(48\Mp^4 + 72\Mp^2g_3 + 15g_3^2 - 64\Mp^2g_1\lambda\right)\Hw^2
+  + 3g_3\left(4\Mp^2 + g_3\right)^2 = 0 .
+  \label{eq:c2}
+\end{equation}
+Its two roots are the squares of the values of $\Hw$ in vacua A and B. The
+equation of $a$ is satisfied at every vacuum with $H \neq 0$, by the Noether
+identity, and we checked it directly. The form (\ref{eq:LambdaT}) of $3\kappa$
+follows from $3\kappa - \lambda = (4\Mp^2 + g_3)[3(4\Mp^2 + g_3) - 16g_1\lambda]/16g_1g_3$.
+
+\paragraph{Vector and axial torsion together.} For $y \neq 0$, \eq{eq:Qc} gives
+$y^2 = 3\Hw^2 - H^2 - (\Mp^2 + g_3)/2g_1$. Inserted into \eq{eq:Pc} this yields
+\eq{eq:mixed}, and inserted into the constraint it yields $\lambda$ along the
+curve,
+\begin{equation}
+  \lambda = \frac{3}{4g_1\Mp^2}\left[8g_1^2\left(4\Hw^4 - H^2\Hw^2\right)
+  + g_1\left(2\Mp^2(H^2 - 4\Hw^2) + g_3(H^2 - 11\Hw^2)\right)
+  + \left(\Mp^2 + g_3\right)^2\right] .
+\end{equation}
+A point of the curve is a vacuum if $y^2 > 0$. The branch ends where $y^2 \to 0$.
+At one end $\Hw = H$, and then \eq{eq:Qc} without the factor $y$ gives
+$\Mp^2 + g_3 - 4g_1H^2 = 0$, i.e.\ torsion-free de Sitter space at
+$\lambda = 3H^2 = \lambda_{\mathrm{ax}}$ of Table~\ref{tab:constants}. At the
+other end $\Hw \neq H$, and the point lies on the vector branch where
+$\Mp^2 + g_3 + 2g_1(H^2 - 3\Hw^2) = 0$. Both end points are therefore the places
+where the axial mass of the vacuum, \eq{eq:maxB} below, vanishes. The branch is
+born there, as the axial torsion becomes free to grow. At the sample couplings it
+connects torsion-free de Sitter space at $\lambda = 0.551\,\Mp^2$ with vacuum B at
+$\lambda = 0.406\,\Mp^2$. We verified each computed point by inserting it into all
+four field equations, with residuals below $10^{-8}$, and found the branch also at
+$g_3 = 3\Mp^2$, between $\lambda = 0.933$ and $1.286\,\Mp^2$. Its isotropic
+exponents, computed as below, include one positive exponent at every point
+examined, between $0.07$ and $0.33\,\Mp$.
+
+\subsection{Isotropic perturbations}
+
+\paragraph{Linearisation.} We set $H = H_0 + \delta H\,\mathrm{e}^{\sigma t}$,
+$\Hw = W_0 + \delta\Hw\,\mathrm{e}^{\sigma t}$, $y = \delta y\,\mathrm{e}^{\sigma t}$
+around a vacuum $(H_0, W_0, 0)$ and keep the terms linear in the amplitudes.
+The four equations become
+\begin{align}
+  E_n:&\quad \tfrac12H_0\left(4g_1W_0^2 - g_3\right)\delta H
+  + \tfrac12W_0\left(4g_1H_0\sigma + 4g_1H_0^2 - 8g_1W_0^2 + 4\Mp^2 + g_3\right)\delta\Hw = 0 ,
+  \nonumber\\
+  E_U:&\quad \left(g_1W_0\sigma + 4g_1H_0W_0 - \Mp^2 - \tfrac14g_3\right)\delta H
+  \nonumber\\
+  &\quad + \left[g_1\left(\sigma^2 + 3H_0\sigma + 2H_0^2 - 6W_0^2\right) + \Mp^2 + \tfrac14g_3\right]\delta\Hw = 0 ,
+  \nonumber\\
+  E_W:&\quad \left[g_1\left(\sigma^2 + 3H_0\sigma + 2H_0^2 - 6W_0^2\right) + \Mp^2 + g_3\right]\delta y = 0 ,
+\end{align}
+and $E_a$, which follows from the others by the Noether identity. The axial
+amplitude decouples, since \eq{eq:Q} is odd in $y$ and the other equations are
+even.
+
+\paragraph{Axial mode.} The last equation has the form $\sigma^2 + 3H_0\sigma + m^2 = 0$
+of \eq{eq:dSexp} with the axial mass
+\begin{equation}
+  m_{\mathrm{ax}}^2 = \frac{\Mp^2 + g_3}{g_1} + 2H_0^2 - 6W_0^2 .
+  \label{eq:maxB}
+\end{equation}
+On torsion-free de Sitter space, $W_0 = H_0$, this is
+$(\Mp^2 + g_3)/g_1 - 4H^2$, which vanishes at $\lambda = 3H^2 = \lambda_{\mathrm{ax}}$.
+On vacuum B, $W_0$ is the positive root of \eq{eq:Hc}, which decreases as $H_0$
+grows. The derivative of $g_1m_{\mathrm{ax}}^2$ with respect to $H_0$ along B is
+positive, as one checks by differentiating \eq{eq:maxB} with \eq{eq:Hwroots}. Its
+smallest value on the stable range $\lambda \le \lambda_c$ of B is therefore taken
+at $\lambda_c$, where $W_0 = H_0$ and $16g_1H_0^2 = 4\Mp^2 + g_3$, and there
+$g_1m_{\mathrm{ax}}^2 = \Mp^2 + g_3 - 4g_1H_0^2 = \frac34g_3$. For $g_1, g_3 > 0$
+the axial mode of B is thus stable for every $\lambda \le \lambda_c$. It becomes
+unstable only above $\lambda_c$, at the end point of the mixed branch.
+
+\paragraph{Vector mode and metric.} The pair $(\delta H, \delta\Hw)$ has a
+non-trivial solution if the determinant of the $2\times2$ system of $E_n$ and
+$E_U$ vanishes. On torsion-free de Sitter space, $W_0 = H_0 = H$ and
+$\lambda = 3H^2$, the determinant is
+\begin{equation}
+  -\frac{H}{2}\left[g_1g_3\left(\sigma^2 + 3H\sigma\right)
+  + \Mp^2\left(16g_1H^2 - 4\Mp^2 - g_3\right)\right] ,
+\end{equation}
+which has the form (\ref{eq:dSexp}) with $m_{\mathrm{v}}^2$ of \eq{eq:dSmasses}.
+The pair $E_a$, $E_U$ gives the same factor times $(\sigma + 3H)$. The extra
+root $\sigma = -3H$ belongs to a violation of the constraint, which decays as
+$\dot E_n = -3HE_n$ by the Noether identity, and is not a mode. On a torsionful
+vacuum we eliminate $\lambda$ by $H_0^2 = \kappa$ and $g_1$ by \eq{eq:Hc}. The
+determinant then factorises,
+\begin{equation}
+  -\frac{H_0\,g_3\left(4\Mp^2 + g_3\right)}{16\,W_0\left(H_0 + W_0\right)}
+  \left(\sigma + H_0 + 2W_0\right)\left(\sigma + 2H_0 - 2W_0\right) ,
+\end{equation}
+with the two roots $\sigma_1 = 2(W_0 - H_0)$ and $\sigma_2 = -(H_0 + 2W_0)$ of
+\eq{eq:sigmavec}.
+
+\paragraph{Minkowski spacetime.} At $H_0 = W_0 = 0$ and $\lambda = 0$ the
+constraint has no linear terms. The linearised \eq{eq:a} gives
+$(4\Mp^2 + g_3)\,\sigma\delta\Hw = g_3\,\sigma\delta H$. Inserted into the
+linearised \eq{eq:P} this leaves $(g_1g_3\sigma^2 - 4\Mp^4 - \Mp^2g_3)\delta\Hw = 0$,
+i.e.\ $\sigma^2 = -m_{0^+}^2$ with $m_{0^+}^2 = -\Mp^2(4\Mp^2 + g_3)/g_1g_3$, and
+the axial equation gives $m_{0^-}^2 = (\Mp^2 + g_3)/g_1$, the first two masses of
+\eq{eq:spectrum}.
+
+\paragraph{Exponents and oscillation frequency.} The two roots of
+$\sigma^2 + 3H\sigma + m^2 = 0$ are $\sigma_\pm = -\frac32H \pm
+\sqrt{\frac94H^2 - m^2}$. For $m^2 > \frac94H^2$ they are
+$\sigma_\pm = -\frac32H \pm \mathrm{i}\mu$ with the real frequency
+\begin{equation}
+  \mu = \sqrt{m^2 - \tfrac94H^2} ,
+\end{equation}
+so that the mode oscillates with frequency $\mu$ while it decays at the rate
+$\frac32H$. For $0 < m^2 < \frac94H^2$ both roots are real and negative, and the
+mode decays without oscillating. For $m^2 < 0$ one root is positive.
+
+\subsection{Complete homogeneous spectrum}
+
+\paragraph{Quadratic action.} The background is $e^0 = \mathrm{d}t$,
+$e^b = a\,\mathrm{d}x^b$ with $a = \mathrm{e}^{Ht}$, and
+$\omega_{0bk} = \Hw\,\delta_{bk}$ in frame components. The perturbed fields are
+\begin{equation}
+  e^i{}_\mu = \left(\delta^i_k + h^i{}_k\right)\bar e^k{}_\mu , \qquad
+  \omega_{ij\mu} = \left(\bar\omega_{ijk} + w_{ijk}\right)\bar e^k{}_\mu ,
+\end{equation}
+with 16 functions $h^i{}_k(t)$ and 24 functions $w_{ijk}(t)$, $i < j$. Because
+the perturbations are written in the frame of the background, the scale factor
+sits in $\bar e^k{}_\mu$ and not in $h$ and $w$. On de Sitter space all frame
+components of the background are constant, so that the coefficients of the
+expansion are constant. We expand the Lagrangian density (\ref{eq:L}) to second
+order. With $X = (h, w)$ it has the form
+$a^3(\frac12\dot X^{\mathsf T}A\dot X + \dot X^{\mathsf T}BX + \frac12X^{\mathsf T}CX)$
+plus a linear term, with constant matrices $A$, $B$, $C$, where $a^3$ is the
+volume element. The linear term vanishes on the background equations, which
+provides a check of the background.
+
+\paragraph{Equations for the exponents.} The Euler-Lagrange equations are
+$\mathrm{d}[a^3(A\dot X + BX)]/\mathrm{d}t = a^3(B^{\mathsf T}\dot X + CX)$. With
+$\dot a/a = H$ and after division by $a^3$,
+\begin{equation}
+  A\ddot X + \left(B - B^{\mathsf T} + 3HA\right)\dot X + \left(3HB - C\right)X = 0 ,
+\end{equation}
+and for $X \propto \mathrm{e}^{\sigma t}$
+\begin{equation}
+  M(\sigma)X = \left[\sigma^2A + \sigma\left(B - B^{\mathsf T} + 3HA\right) + 3HB - C\right]X = 0 .
+\end{equation}
+The term $3HA\sigma$ is the friction of \eq{eq:dSexp}. We fix the gauge by
+keeping only the symmetric spatial part of $h$ and all components of $w$. This
+removes the local Lorentz transformations and the lapse and shift. The matrix
+splits into blocks that do not couple. In each block we compute the maximal
+non-vanishing minors as polynomials in $\sigma$ and take their common roots as
+the exponents. The six zero exponents that remain are the constant linear
+transformations $x^b \to M^b{}_cx^c$ of the spatial coordinates, with symmetric
+$M$. The multiplicities of the roots give the spins. On Minkowski spacetime the
+method reproduces the six masses (\ref{eq:spectrum}), and on vacuum B the
+isotropic exponents derived above. The method was applied to all states of
+Sec.~\ref{sec:dSstab} and of Sec.~\ref{sec:modified}, with $\alpha_3$ included.
+
+\paragraph{Spin-1 and spin-2 blocks in closed form.} Different spins, and different
+components of one multiplet, do not couple at quadratic order on an isotropic
+background. Each block can therefore be computed for one component of each
+multiplet (\texttt{code/cosmo/ds\_aniso\_masses.mpl}). For spin 2 we take the $xy$
+components $s = h_{12} = h_{21}$, $p = w_{0(12)}$ and $q = \Pi_{(12)}$, for spin 1
+the components along $z$, $u = w_{0[12]}$, $v = \Pi_{[12]}$ and the multipliers
+$w_{030}$ and $w_{120}$, which enter algebraically and are eliminated. The
+quadratic Lagrangian of these few functions is computed from the definitions of
+Sec.~\ref{sec:method}, its linear term vanishes on the background, and the
+determinant of its Euler-Lagrange equations for $\mathrm{e}^{\sigma t}$ factorises.
+On torsion-free de Sitter space, $\lambda = 3H^2$,
+\begin{align}
+  \text{spin 2:}&\quad 2\sigma(\sigma + 3H)\left[g_1\left(4\sigma^2 + 12H\sigma + 8H^2\right) + g_3 - 2\Mp^2\right]
+  \nonumber\\ &\qquad\times
+  \left[2g_1g_3\left(\sigma^2 + 3H\sigma\right) + 8g_1\Mp^2H^2 + \Mp^2g_3 - 2\Mp^4\right] ,
+  \nonumber\\
+  \text{spin 1:}&\quad \left[4g_1g_3\left(\sigma^2 + 3H\sigma\right) + 8g_1\left(4\Mp^2 - g_3\right)H^2
+  + g_3^2 + 2\Mp^2g_3 - 8\Mp^4\right]
+  \nonumber\\ &\qquad\times
+  \left[2g_1g_3\left(\sigma^2 + 3H\sigma\right) + 8g_1\Mp^2H^2 - \Mp^2g_3 + g_3^2 - 2\Mp^4\right] .
+\end{align}
+Each bracket has the form $\sigma^2 + 3H\sigma + m^2$ times a constant, which gives
+the masses (\ref{eq:dSlines}). The factor $\sigma(\sigma + 3H)$ is the graviton.
+On a torsionful vacuum, with the rates $H$ and $\Hw$, we eliminate $\lambda$ by
+$H^2 = \kappa$ and $g_1$ by \eq{eq:Hc}. The determinants then factorise again into
+the graviton factor and factors of the form $\sigma^2 + 3H\sigma + m^2$, with the
+masses (\ref{eq:ABaniso}). The spin-1 block contains the factor
+$(\sigma + H)(\sigma + 2H)$, the multiplet with $m^2 = 2H^2$.
+
+\paragraph{Graviton.} On torsion-free de Sitter space the spin-2 block, written for
+one component of each spin-2 variable, $s = h_{12} = h_{21}$, $p = w_{0(12)}$ and
+$q = \Pi_{(12)}$, has the determinant
+$2\sigma(\sigma + 3H)\,[\dots][\dots]$, where the two brackets give the massive
+multiplets $2a$ and $2b$ (\texttt{code/cosmo/ds\_aniso\_masses.mpl}). The null vectors
+at the two massless exponents are $(s, p, q) \propto (1, H, 0)$ for $\sigma = 0$ and
+$\propto (1, -2H, 0)$ for $\sigma = -3H$. The linear torsion of the perturbation is
+proportional to $p - Hs - \dot s$ and to $q$, and it vanishes for both null vectors,
+since $\dot s = \sigma s$. The graviton is therefore a pure shear of the metric with
+the Levi-Civita change of the connection, $w_{0(ab)} = \dot h_{ab} + Hh_{ab}$, and no
+torsion (\texttt{code/cosmo/graviton\_content.mpl}).
+
+\paragraph{Energy of a mode.} With $X = a^{-3/2}Y$ and $\dot a/a = H$,
+$\dot X = a^{-3/2}(\dot Y - \frac32HY)$, and the quadratic Lagrangian becomes
+\begin{equation}
+  L_2 = \tfrac12\dot Y^{\mathsf T}A\dot Y - \tfrac32H\,\dot Y^{\mathsf T}AY + \tfrac98H^2Y^{\mathsf T}AY
+  + \dot Y^{\mathsf T}BY - \tfrac32H\,Y^{\mathsf T}BY + \tfrac12Y^{\mathsf T}CY .
+\end{equation}
+For symmetric $A$, $\dot Y^{\mathsf T}AY = \frac12\,\mathrm{d}(Y^{\mathsf T}AY)/\mathrm{d}t$
+is a total derivative and can be dropped. Splitting $B = B_s + B_a$ into its
+symmetric and antisymmetric parts, $\dot Y^{\mathsf T}B_sY$ is a total derivative
+as well, and $Y^{\mathsf T}BY = Y^{\mathsf T}B_sY$. What remains is \eq{eq:LY},
+with $K = C + \frac94H^2A - 3HB_s$. Its Euler-Lagrange equation is
+$A\ddot Y + 2B_a\dot Y - KY = 0$, since $B_a^{\mathsf T} = -B_a$. The energy
+$E = \dot Y^{\mathsf T}\partial L_2/\partial\dot Y - L_2 = \frac12\dot Y^{\mathsf T}A\dot Y
+- \frac12Y^{\mathsf T}KY$ is conserved, because $L_2$ does not depend on time
+explicitly. For an oscillating mode,
+$Y = \frac12(Y_0\mathrm{e}^{\mathrm{i}\mu t} + Y_0^*\mathrm{e}^{-\mathrm{i}\mu t})$,
+the equation of motion gives $KY_0 = 2\mathrm{i}\mu B_aY_0 - \mu^2AY_0$. In the
+average over one period the terms with $\mathrm{e}^{\pm2\mathrm{i}\mu t}$ vanish,
+$\langle\dot Y^{\mathsf T}A\dot Y\rangle = \frac12\mu^2Y_0^\dagger AY_0$ and
+$\langle Y^{\mathsf T}KY\rangle = \frac12Y_0^\dagger KY_0$. Hence
+\begin{equation}
+  E = \tfrac14\mu^2Y_0^\dagger AY_0 - \tfrac14Y_0^\dagger KY_0
+  = \tfrac12\mu\left(\mu\,Y_0^\dagger AY_0 - \mathrm{i}\,Y_0^\dagger B_aY_0\right) ,
+\end{equation}
+which is \eq{eq:Ekrein}. Both terms in the bracket are real, since $A$ is real
+and symmetric and $B_a$ real and antisymmetric. Since $E$ is conserved, the
+average equals its value at any time.
+
+\paragraph{Reduced kinetic matrix.} The entries (\ref{eq:kindS}) and
+(\ref{eq:kinB}) were obtained as follows. For spin 2 and spin 1 we perturbed one
+component of each multiplet, as for the masses (\ref{eq:dSlines}) and
+(\ref{eq:ABaniso}). Spin 2 has the metric perturbation $h_{12} = h_{21}$ and the
+symmetric parts of the boost and rotation components of the connection,
+$w_{0(12)}$ and $W_{(12)}$. Spin 1 has the antisymmetric parts $w_{0[12]}$ and
+$W_{[12]}$ and two time components of the connection, $w_{030}$ and $w_{120}$,
+which have no time derivative and are the multipliers. The Lagrangian density of
+the full theory, expanded to second order and divided by $a^3$, has constant
+coefficients. Its Hessian in the velocities gives $A$, its mixed Hessian in
+multipliers and velocities $E$, and its Hessian in the multipliers $D$. On de Sitter
+space $D = \mathrm{diag}(4g_1H^2 - \frac12g_3,\; g_3 - 4g_1H^2)$ for spin 1, so that
+the entries of $A_r = A - E^{\mathrm T}D^{-1}E$ have poles where a multiplier
+block vanishes, and these are the places where their signs change. Spin 2 has no
+multiplier, and $A$ is the matrix of \eq{eq:kindS} directly. For spin 0 we
+perturbed the reduced action $\int na^3\mathcal{L}\,\mathrm{d}t$ of \eq{eq:Lred} by
+$n = 1 + \nu$, $\Hw = W + w$ and $y = z$, at fixed $a$. A shift of time
+$t \to t + \xi(t)$ changes $\delta a/a$ by $H\xi$, so that $\delta a = 0$ fixes this
+freedom, and the equation of $a$ follows from the others by the Noether identity
+(\ref{eq:noetherflrw}). The lapse perturbation $\nu$ is then the multiplier, with
+$D = -\frac32H^2(4g_1H^2 - g_3)$ on de Sitter space. On the vacua A and B we
+eliminated $\lambda$ by $H^2 = \kappa$ and $g_1$ by \eq{eq:Pc} with $y = 0$. At the
+points of Table~\ref{tab:ghosts} the numbers of negative entries agree with the
+energy signs where the multiplets oscillate. The calculation is
+\texttt{code/cosmo/ghost\_kinetic.mpl}.
+
+\paragraph{Mode content.} The content of the modes in Fig.~\ref{fig:content} was
+obtained from the null vectors of $M(\sigma)$ at the exponents
+$\sigma = \sqrt{-m^2}$ of Minkowski spacetime. From each null vector we computed
+the trace and the traceless part of the spatial metric perturbation and the
+linear torsion, which we decomposed into the parts (\ref{eq:decomp}). The axial
+part is the totally antisymmetric part, the vector part is built from the trace,
+and the tensor part is the remainder.
+
+\paragraph{Nonlinear evolution.} Fig.~\ref{fig:evolution} was obtained by
+integrating Eqs.~(\ref{eq:a}) and (\ref{eq:P}) with $y = 0$ for $H$, $\Hw$ and
+$\dot H_\omega$, with initial $\dot H_\omega$ from the constraint (\ref{eq:n}),
+by an eighth-order Runge-Kutta method with relative tolerance $10^{-10}$. The
+constraint was monitored along the solution.

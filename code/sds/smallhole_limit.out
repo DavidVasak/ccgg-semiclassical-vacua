@@ -1,0 +1,37 @@
+Warning, (in anonymous procedure) `q` is implicitly declared local
+|smallhole_limit.mpl:47|
+Warning, (in anonymous procedure) `j` is implicitly declared local
+|smallhole_limit.mpl:49|
+Warning, (in anonymous procedure) `n` is implicitly declared local
+|smallhole_limit.mpl:51|
+Warning, (in anonymous procedure) `m` is implicitly declared local
+|smallhole_limit.mpl:51|
+Warning, (in anonymous procedure) `n` is implicitly declared local
+|smallhole_limit.mpl:52|
+Warning, (in anonymous procedure) `m` is implicitly declared local
+|smallhole_limit.mpl:52|
+Lagrangian density / sin(theta) free of theta: true  (0 s)
+Euler-Lagrange equations done (0 s)
+CHECK  background torsion-free: true;  g1-part and rest of all nine equations vanish on it: true
+A1  g1-part of the trace TR / of the antisymmetric part AS of the vierbein equation, off shell: 0 / 0
+A2  third direction: da1 = al, dQ = -dP = 1/2*diff(al(r),r)*r^2,
+    dh = r*(2*M-r)/M*al(r)-1/2*r^2*(-2*diff(al(r),r)*Om*r^2+2*M*diff(diff(al(r),r),r)*r-diff(diff(al(r),r),r)*r^2+6*M*diff(al(r),r)-2*diff(al(r),r)*r)/M
+A3  E00  g1-part vanishes on: boost of connection true, Weyl true, third direction (lam = 0) true
+A3  E01  g1-part vanishes on: boost of connection true, Weyl true, third direction (lam = 0) true
+A3  E10  g1-part vanishes on: boost of connection true, Weyl true, third direction (lam = 0) true
+A3  E11  g1-part vanishes on: boost of connection true, Weyl true, third direction (lam = 0) true
+A3  rho  g1-part vanishes on: boost of connection true, Weyl true, third direction (lam = 0) true
+A3  a1   g1-part vanishes on: boost of connection true, Weyl true, third direction (lam = 0) true
+A3  a2   g1-part vanishes on: boost of connection true, Weyl true, third direction (lam = 0) true
+A3  P    g1-part vanishes on: boost of connection true, Weyl true, third direction (lam = 0) true
+A3  Q    g1-part vanishes on: boost of connection true, Weyl true, third direction (lam = 0) true
+A4  local solutions of the g1-part at degree 8, 10, 12: [30, 36, 42] -> 3 free functions  (1 s)
+B1  full system, leading derivatives [diff(diff(dQ(r),r),r), diff(dh(r),r), diff(ds(r),r), diff(da1(r),r), diff(da2(r),r), diff(dP(r),r)], pivots [g1 <> 0, g3 <> 0, Om <> 0]
+B1  matrix form exact: true
+B2  M1 = v w^T: true, rank 1, w^T v = 0
+B2  (w^T)' + w^T M0 = c w^T: true,  c = 2*(4*Om*g3*r^3-2*Om*g3*r^2-2*g3*r^2+3*g3*r-2*r+2)/r/g3/(r-1)/(2*Om*r^2-4*r+1)
+B3  limit system built: exact true, free of g1 true, contains g3 true  (1 s)
+C1  horizon r = 1: simple pole true, exponents [Vector(7, [0,0,0,0,-2*Om,-2*Om-1,-2*Om-1])]
+C2  apparent point r_s = 4.1785 (Om = 9/20): exponents [Vector(7, [1.,0.,0.,0.,0.,0.,0.])]
+C3  infinity (eta = r^6 Z7): bounded true, rates [Vector(7, [0,0,0,0,-2*Om,-2*Om,-2*Om])]
+written smallhole_limit_matrices.txt  (3 s)

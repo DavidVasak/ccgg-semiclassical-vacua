@@ -1,0 +1,58 @@
+Warning, (in anonymous procedure within FieldStrengths) `j` is implicitly
+declared local |../_maple/ccgg_core.mpl:27|
+Warning, (in anonymous procedure within FieldStrengths) `k` is implicitly
+declared local |../_maple/ccgg_core.mpl:29|
+Warning, (in Invariants) `i` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `j` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `m` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `nu` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `al` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `be` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Spin 2:
+   linear term (must vanish on the background): 0
+   det M(sigma) = 2*sigma*(3*H+sigma)*(8*H^2*Mp^2*g1+6*H*g1*g3*sigma-2*Mp^4+2*g1*g3*sigma^2+Mp^2*g3)*(8*H^2*g1+12*H*g1*sigma+4*g1*sigma^2-2*Mp^2+g3)
+Spin 1:
+   linear term (must vanish on the background): 0
+   det M(sigma) = (8*H^2*Mp^2*g1+6*H*g1*g3*sigma-2*Mp^4+2*g1*g3*sigma^2-Mp^2*g3+g3^2)*(32*H^2*Mp^2*g1-8*H^2*g1*g3+12*H*g1*g3*sigma-8*Mp^4+4*g1*g3*sigma^2+2*Mp^2*g3+g3^2)
+
+Spin 2 factors [m^2 or factor, multiplicity]: [[H+1/3*sigma, 1], [sigma, 1], [1/4*(8*H^2*g1-2*Mp^2+g3)/g1, 1], [1/2*Mp^2*(8*H^2*g1-2*Mp^2+g3)/g1/g3, 1]]
+Spin 1 factors [m^2 or factor, multiplicity]: [[1/4*(g3^2+2*(-4*H^2*g1+Mp^2)*g3+32*H^2*Mp^2*g1-8*Mp^4)/g1/g3, 1], [1/2*(-2*Mp^4+(8*H^2*g1-g3)*Mp^2+g3^2)/g1/g3, 1]]
+
+At the sample couplings:
+  spin 2: [H+1/3*sigma, sigma, 2*H^2-27/196, 28/5*H^2-27/70]
+  spin 1: [-891/980+46/5*H^2, -162/245+28/5*H^2]
+
+Torsionful vacuum, background rates H, W:
+   linear term (must vanish on the background): 0
+spin 2 on A/B: det M = 1/4*(3*H+sigma)*(8*H^2*Mp^2+2*H*Mp^2*W+12*H*Mp^2*sigma+2*Mp^2*W^2+4*Mp^2*sigma^2+2*H^2*g3-H*W*g3+3*H*g3*sigma-W^2*g3+g3*sigma^2)*g3*sigma*(8*H^2*Mp^2-4*H*Mp^2*W+12*H*Mp^2*sigma-4*Mp^2*W^2+4*Mp^2*sigma^2+2*H^2*g3+2*H*W*g3+3*H*g3*sigma+2*W^2*g3+g3*sigma^2)/W^2/(W+H)^2
+   masses: [[((8*H^2-4*H*W-4*W^2)*Mp^2+2*g3*(H^2+H*W+W^2))/(4*Mp^2+g3), 1], [H+1/3*sigma, 1], [sigma, 1], [((8*H^2+2*H*W+2*W^2)*Mp^2+2*g3*(-W+H)*(H+1/2*W))/(4*Mp^2+g3), 1]]
+   linear term (must vanish on the background): 0
+spin 1 on A/B: det M = 1/8*(8*H^2*Mp^2+6*H*Mp^2*W+12*H*Mp^2*sigma-18*Mp^2*W^2+4*Mp^2*sigma^2+2*H^2*g3+6*H*W*g3+3*H*g3*sigma+g3*sigma^2)*g3^2*(H+sigma)*(2*H+sigma)*(4*Mp^2+g3)/W^2/(W+H)^2
+   masses: [[((8*H^2+6*H*W-18*W^2)*Mp^2+2*H*g3*(H+3*W))/(4*Mp^2+g3), 1], [H+1/2*sigma, 1], [H+sigma, 1]]
+
+Thresholds on torsion-free de Sitter space (lambda = 3H^2, Mp = 1 below):
+  m^2 at lambda_2 (2a, 2b): 0, 0
+  m^2_1a at lambda_1a: 0,  m^2_1b at lambda_1b: 0
+  lambda_1a - lambda_c = 3/16*g3*(Mp^2-2*g3)/g1/Mp^2   (positive for 0 < g3 < Mp^2/2)
+  lambda_1b - lambda_c = -3/16*(4*Mp^2+g3)*g3/g1/(4*Mp^2-g3)
+  lambda_2  - lambda_c = -9/16*g3/g1
+
+On B the spin-1 mass is H^2 f(r)/(4Mp^2+g3) with r = Hw/H in (0,1] and f(r) = (-18*r^2+6*r+8)*Mp^2+2*g3*(1+3*r)
+  f(0) = 8*Mp^2+2*g3, f(1) = -4*Mp^2+8*g3  -> f > 0 on [0,1] (concave) iff g3 >= Mp^2/2
+  zero of f: r* = 1/6*max(1/Mp^2*(Mp^2+g3-(17*Mp^4+6*Mp^2*g3+g3^2)^(1/2)),1/Mp^2*(Mp^2+g3+(17*Mp^4+6*Mp^2*g3+g3^2)^(1/2)))
+  g3 = 0.05: lambda_1B = 0.75716, lambda_c = 0.75938, lambda_1a = 0.76781, lambda_ax = 0.78750  (units Mp^2/g1)
+  g3 = 0.10: lambda_1B = 0.76484, lambda_c = 0.76875, lambda_1a = 0.78375, lambda_ax = 0.82500  (units Mp^2/g1)
+  g3 = 0.20: lambda_1B = 0.78170, lambda_c = 0.78750, lambda_1a = 0.81000, lambda_ax = 0.90000  (units Mp^2/g1)
+  g3 = 0.30: lambda_1B = 0.80051, lambda_c = 0.80625, lambda_1a = 0.82875, lambda_ax = 0.97500  (units Mp^2/g1)
+  g3 = 0.40: lambda_1B = 0.82121, lambda_c = 0.82500, lambda_1a = 0.84000, lambda_ax = 1.05000  (units Mp^2/g1)
+  g3 = 0.45: lambda_1B = 0.83226, lambda_c = 0.83438, lambda_1a = 0.84281, lambda_ax = 1.08750  (units Mp^2/g1)
+  g3 = 0.50: lambda_1B = 0.84375, lambda_c = 0.84375, lambda_1a = 0.84375, lambda_ax = 1.12500  (units Mp^2/g1)
+
+slope of m_1b^2 in H^2: 8*Mp^2/g3-2  (negative for g3 > 4 Mp^2)
+lambda_1b - lambda_ax = -3/8*g3*(8*Mp^2-g3)/g1/(4*Mp^2-g3)  (negative for g3 > 8 Mp^2 when g3 > 4 Mp^2)

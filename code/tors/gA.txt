@@ -1,0 +1,2 @@
+F lowest power 4 time 1022s
+N lowest power 3 time 106s

@@ -1,0 +1,14 @@
+exgen r_h=8.000 hunt ax8 part 0/2: 51 starts (4 local minima in the map)
+  start 0.005+0.240i -> Omega = -0.18789024 +0.31874308i  resid 1.4e-03 not converged
+  start 0.005+1.200i -> Omega = -0.00700010 +1.20000000i  resid 9.1e-04 not converged
+  start 0.025+0.000i: left the disc (last -0.0605+0.2444i)
+  start 0.145+0.000i: left the disc (last 0.1025+0.3189i)
+  start 0.265+0.000i: left the disc (last 0.4162+0.2939i)
+  start 0.385+0.000i: left the disc (last 0.5593+0.2786i)
+  start 0.085+0.090i: left the disc (last -0.0921+0.2728i)
+  start 0.205+0.090i: left the disc (last 0.1603+0.3554i)
+  start 0.325+0.090i: left the disc (last 0.4087+0.3656i)
+  start 0.025+0.180i -> Omega = -0.18287882 +0.31289563i  resid 1.5e-03 not converged
+  start 0.145+0.180i: left the disc (last -0.0624+0.3222i)
+  start 0.265+0.180i: left the disc (last 0.2598+0.4565i)
+  start 0.385+0.180i: left the disc (last 0.4324+0.5365i)

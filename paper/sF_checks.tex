@@ -1,0 +1,273 @@
+%---------------------------------------------------------------------
+\section{Methods and checks}
+\label{app:checks}
+
+This appendix summarises how the results of the paper were obtained and how they
+were checked. Every result is produced by a script that names, in its header,
+the place in the paper it serves, its method and the command that runs it. The
+scripts, their intermediate data and an index that lists the script behind each
+result are publicly available under the MIT licence at
+\url{https://github.com/DavidVasak/ccgg-semiclassical-vacua}. Four benchmark results, the
+plane-wave gain of Table~\ref{tab:planewavesvd}, a real and a complex growth rate of
+small black holes (Sec.~\ref{sec:hairy}) and the static zero mode behind $M_*$
+(\eq{eq:Mstar}), are recomputed from the scripts alone by a single command, which
+starts from the Maple derivations, deletes all stored intermediate results and
+compares the outcome with the expected values. A file that accompanies the code
+lists for each benchmark the inputs, the numerical settings, the tolerance tests
+and the expected output. Together they take about two minutes.
+
+\subsection{Tools}
+
+\begin{itemize}
+\item \emph{Computer algebra.} The derivations of the earlier drafts were first
+  done with SymPy and then repeated independently with Maple, so that these steps
+  can be checked in two systems. The later ones, the small-hole limit and the
+  static zero modes of Sec.~\ref{sec:hairy} and the plane waves of
+  Appendix~\ref{app:planewaves}, were done in Maple and checked by independent
+  routes, the limit against the full equations at finite size and the plane waves
+  against their homogeneous and their Einstein-Cartan limits. A small set of Maple procedures
+  implements the definitions (\ref{eq:Sdef}), (\ref{eq:Rdef}) and the Lagrangian
+  (\ref{eq:L}) literally, with explicit index loops, and computes Euler-Lagrange
+  equations of reduced actions. All further Maple scripts build on it.
+\item \emph{Numerics.} NumPy, SciPy and mpmath for linear algebra, root finding,
+  integration of ordinary differential equations and high-precision checks.
+\item \emph{Automatic differentiation.} JAX, for the nonlinear homogeneous
+  equations of Sec.~\ref{sec:ghosts}, whose Euler-Lagrange equations are obtained
+  by differentiating the Lagrangian exactly in floating point rather than by
+  deriving them symbolically.
+\end{itemize}
+
+\subsection{Symbolic derivations and their checks}
+
+\paragraph{Field equations.} The covariant equations (\ref{eq:V}) and (\ref{eq:C})
+were derived by hand (Appendix~\ref{app:variation}) and checked against the
+reduced Euler-Lagrange equations of the static ansatz of Sec.~\ref{sec:static}
+with general $N$ and $\rho$. Random polynomials were substituted for the twelve
+functions and the comparison was made at random radii. Each vierbein equation
+agreed exactly with the corresponding component of \eq{eq:V}. Each connection
+equation agreed with the corresponding component of \eq{eq:C} up to a constant
+factor ($\pm 2$ or $\pm 4$) that counts the components related by the symmetry.
+These factors are the same for the terms proportional to $g_1$, $\Mp^2$ and
+$g_3$, so that the relative weights of \eq{eq:C} are confirmed.
+
+\paragraph{Identities.} On the same kind of configuration, with
+$\theta$-dependent components and with $\lambda \neq \lambda_0$, the following
+relations of Sec.~\ref{sec:method} were verified to working precision. The
+affine connection from the vierbein postulate is metric compatible, its
+antisymmetric part is the torsion, and
+$\partial_\lambda\varepsilon = \varepsilon\,\gamma^\mu{}_{\mu\lambda}$. The conversion
+identities (\ref{eq:divX}) hold with the full covariant derivative. The momentum
+forms (\ref{eq:Vq}) and (\ref{eq:Cq}) agree with Eqs.~(\ref{eq:V}) and
+(\ref{eq:C}) component by component, including the antisymmetric part. The
+Noether identities (\ref{eq:NL}) and (\ref{eq:ND}) hold off shell. For a
+configuration with the two axial components, the antisymmetric part of \eq{eq:V}
+equals $-(\Mp^2 + g_3)\mathring\nabla^\nu S_{\rho\nu\sigma}$.
+
+\paragraph{Homogeneous configurations (Maple).} The script
+\texttt{cosmo/flrw\_vacua.mpl} inserts the ansatz (\ref{eq:flrw}) into the Maple
+procedures and compares every intermediate result with the formula printed in
+the paper, as a difference that must simplify to zero for arbitrary $g_1$, $g_3$,
+$\Mp$ and $\lambda$. The checks cover the torsion and curvature components, the Lagrangians
+(\ref{eq:LUW}) and (\ref{eq:Lred}), the four field equations
+(\ref{eq:n})--(\ref{eq:Q}), the equivalence of the variables $(n, a, U, W)$ and
+$(n, a, \Hw, y)$, the Noether identity (\ref{eq:noetherflrw}), the torsion-free
+limit, the reduction of the constraint to $H^2 = \kappa$ on the vector branch,
+\eq{eq:c2}, the form (\ref{eq:LambdaT}) of $\Lambda_{\mathrm{eff}}$ and the purely
+axial vacuum. All differences vanish identically. The script
+\texttt{cosmo/mixed\_vacua.mpl} traces the branch with vector and axial torsion,
+verifies each point in all four field equations and computes its isotropic
+exponents. The script \texttt{cosmo/iso\_perturbations.mpl} derives the linearised
+equations and the isotropic masses and exponents of Appendix~\ref{app:flrw}. The
+script \texttt{generic/torsionfree\_nonEinstein.mpl} computes the Riemann tensor of
+a given metric from its Christoffel symbols and tests the torsion-free vacuum
+conditions of Sec.~\ref{sec:vacuumgeneric} on the Einstein static universe and on
+the products of two-dimensional spaces. As a check it reproduces
+$R_{\mu\nu} = -3H^2g_{\mu\nu}$ and $H^2 = \lambda/3$ for de Sitter space.
+
+\paragraph{Torsion-free vacua that are not Einstein spaces.} The equations quoted
+in Sec.~\ref{sec:vacuumgeneric} follow in two lines from the torsion-free vierbein
+equation (\ref{eq:E}) of Sec.~\ref{sec:notorsion}, which is algebraic in the
+curvatures $\mathcal{R}_1, \dots, \mathcal{R}_4$ of the four kinds of coordinate
+planes. With our signs de Sitter space of Hubble rate $H$ has all four equal to
+$-H^2$, and a sphere of radius $a$ has $-1/a^2$. The Einstein static universe,
+written as $\mathrm{d}s^2 = \mathrm{d}t^2 - \mathrm{d}r^2/(1 - r^2/A^2) - r^2\mathrm{d}\Omega^2$,
+has $F = 1$ and $G^{-2} = 1 - r^2/A^2$, and \eq{eq:abcd} gives $\mathcal{R}_1 = \mathcal{R}_2 = 0$
+and $\mathcal{R}_3 = \mathcal{R}_4 = -1/A^2$. The time component (\ref{eq:Ett}) then
+reads $-3g_1/A^4 + \Mp^2(3/A^2 - \lambda) = 0$, and the angular component
+$g_1/A^4 + \Mp^2(1/A^2 - \lambda) = 0$. For the product of a two-dimensional de
+Sitter or anti-de Sitter space of radius $a_1$ with a sphere of radius $a_2$ the
+mixed planes are flat, $\mathcal{R}_2 = \mathcal{R}_3 = 0$, while
+$\mathcal{R}_1 = \mp1/a_1^2$ (upper sign de Sitter) and $\mathcal{R}_4 = -1/a_2^2$. The
+first two components of \eq{eq:E} coincide, and the sum and the difference of the
+first and the third give $\mathcal{R}_1 + \mathcal{R}_4 = -2\lambda$ and
+$(\mathcal{R}_1 - \mathcal{R}_4)[\Mp^2 + 2g_1(\mathcal{R}_1 + \mathcal{R}_4)] = 0$. The
+first factor gives the Nariai solution, $a_1 = a_2$ for de Sitter, the second the
+family $1/a_2^2 \pm 1/a_1^2 = \Mp^2/2g_1$ at $\lambda = \Mp^2/4g_1$.
+
+\paragraph{Static configurations.} Further checks are the reduction to the
+torsion-free equations, the Schwarzschild-de Sitter solution and the agreement
+between the homogeneous vacua and the members of the static family with constant
+torsion norm. The latter was verified in closed form by inserting the
+configuration (\ref{eq:ABstatic}) into the twelve reduced static equations, which
+vanish to working precision for both vacua.
+
+\subsection{Numerical methods}
+
+\paragraph{Spectra of homogeneous perturbations.} The quadratic action of all 40
+homogeneous perturbations (Appendix~\ref{app:flrw}) was derived symbolically for
+general $H$ and $\Hw$. The exponents are the roots of $\det M(\sigma)$, computed
+block by block as common roots of the maximal non-vanishing minors. The
+computation reproduces the flat-spacetime masses (\ref{eq:spectrum}), which were
+obtained independently with a different gauge, and the closed-form isotropic
+exponents on the torsionful vacua and on torsion-free de Sitter space. At every
+background the linear term of the expanded Lagrangian, i.e.\ the background
+equations, vanished to better than $10^{-20}$.
+
+\paragraph{Energies of the modes.} The sign of the energy (\ref{eq:Ekrein}) of
+each oscillating mode was evaluated from its null vector $Y_0$ of the rescaled
+problem. The method was tested on the modified theory on flat spacetime, where it
+reproduces the ghosts found independently from the kinetic matrix after the
+constraints are solved.
+
+\paragraph{Propagator residues.} The exchange amplitude of Sec.~\ref{sec:modflat}
+was computed from the quadratic Lagrangian of all 40 field components around flat
+spacetime. Averaged over a plane wave it gives a Hermitian $40\times40$ matrix
+$\mathcal{O}(k)$, and the ten gauge vectors (translations and local Lorentz
+rotations) were verified to be exact null vectors for every $k$. Conserved sources
+were imposed by gauge fixing. The field components $S$ on which the gauge vectors
+have an invertible submatrix are set to zero. For a conserved source the
+components $J_S$ then follow from the others, $J_K$, and
+$W = J_K^\dagger\mathcal{O}_{KK}^{-1}J_K$ with $J_K$ free. (A basis $B$ of the
+conserved sources would instead multiply $\det\mathcal{O}$ by $\det(B^\dagger B)$,
+whose zeros are spurious poles.) In the rest frame $\mathcal{O}$ splits into blocks
+of fixed spin and parity, on the light cone into blocks of fixed helicity $0$,
+$\pm1$, $\pm2$. The light-cone blocks have their own massive poles, and these
+agree with the rest-frame masses. The Einstein-Cartan theory and the teleparallel
+equivalent of general relativity give exactly the graviton, two healthy states of
+helicity $\pm2$, as they must.
+
+% V12 (referee report on V11, comment M4)
+\paragraph{Proof of Proposition~\ref{prop:nogo}.} The proof uses only the spin-2
+part of $\mathcal{O}(k)$. All steps are done in closed form in
+\texttt{code/mod/nogo\_spin2.mpl}. Residues are normalised so that a healthy scalar
+field, $L = \frac12(\partial\phi)^2 - \frac12m^2\phi^2$, has the residue $+1$.
+
+\medskip
+Firstly, the spin-2 part depends on the torsion couplings only through
+$g_{\mathrm t}$. In the rest frame, $k = (\omega, 0, 0, 0)$ and $k^2 = \omega^2$, the
+multiplet $2a$ is a single component, the rotation part of the connection with a
+symmetric traceless pair of spatial indices, and its block is
+$4g_1k^2 + 2\Mp^2 - g_{\mathrm t}$. The multiplet $2b$ couples the metric component
+$h_{xy}$ to the boost part $w_{0(xy)}$ of the connection,
+\begin{equation}
+  a(2b) = \begin{pmatrix} g_{\mathrm t}\,k^2 & \mathrm{i}\left(2\Mp^2 - g_{\mathrm t}\right)\omega \\
+  -\mathrm{i}\left(2\Mp^2 - g_{\mathrm t}\right)\omega & -4g_1k^2 - 2\Mp^2 + g_{\mathrm t} \end{pmatrix} .
+  \label{eq:a2b}
+\end{equation}
+The coefficients of $\omega^2$ are the kinetic coefficients, $g_{\mathrm t}$ for the
+metric, $-4g_1$ for the boost part and $+4g_1$ for the rotation part. The torsion
+terms contain no derivative of the connection and cannot change the last two.
+
+\medskip
+Secondly, every spin-2 source is conserved. The gauge vectors, the translations
+$\xi^i$ and the local Lorentz rotations $\lambda_{ij}$, are a vector and an
+antisymmetric tensor. They carry spin and helicity at most 1 and have no component
+in the spin-2 blocks, which we also verified directly. A further gauge symmetry at
+special couplings would be a null vector of $\mathcal{O}(k)$ for every $k$, and its
+helicity-2 part would be a null vector of the helicity-2 block $\mathcal{O}_2$ for
+every $k$. With the unit vectors $e_t$, $e_x$, $e_y$, $e_z$ along the axes,
+$k = (k_0, 0, 0, k_z)$ and $e_\pm = (e_x \pm \mathrm{i}e_y)/\sqrt2$, the block acts on
+the vierbein component $e_+e_+$ and the connection components
+$(e_+\wedge e_t)\,e_+$ (boost part) and $(e_+\wedge e_z)\,e_+$ (rotation part), and
+\begin{equation}
+  \det\mathcal{O}_2 = -\tfrac14\,k^2\left(4g_1k^2 + 2\Mp^2 - g_{\mathrm t}\right)
+  \left(2g_1g_{\mathrm t}k^2 + \Mp^2\left(2\Mp^2 - g_{\mathrm t}\right)\right) .
+  \label{eq:detO2}
+\end{equation}
+For $g_1 \neq 0$ the first bracket is not identically zero, and the second would
+need $g_{\mathrm t} = 0$ and $g_{\mathrm t} = 2\Mp^2$ at once. The poles and residues
+of the spin-2 blocks are therefore physical for every coupling with $g_1 \neq 0$,
+also where the spin-1 and spin-0 sectors change their structure.
+
+\medskip
+Thirdly, the massive poles. The two rest-frame blocks give the masses
+(\ref{eq:spectrummod}) and the residues
+\begin{equation}
+  \mathrm{Res}_{2a} = \frac{1}{4g_1} , \qquad
+  \mathrm{Res}_{2b} = -\frac{\Mp^4 + 4g_1^2m_{2b}^2}{4g_1\Mp^4} .
+  \label{eq:res2}
+\end{equation}
+For a real mass the second has the sign of $-g_1$. The helicity-2 block gives
+residues of the same signs at every momentum on the mass shell. With
+$m_{2b}^2 = 2\Mp^2m_{2a}^2/g_{\mathrm t}$ and $m_{2a}^2 = (g_{\mathrm t} - 2\Mp^2)/4g_1$
+there are four cases.
+\begin{itemize}
+\item $g_1 > 0$, $g_{\mathrm t} < 2\Mp^2$. Then $m_{2a}^2 < 0$, and $2a$ is a tachyon.
+\item $g_1 > 0$, $g_{\mathrm t} > 2\Mp^2$. Then $m_{2a}^2 > 0$ and $m_{2b}^2 > 0$, and the
+  residue of $2b$ is negative, so $2b$ is a ghost.
+\item $g_1 < 0$, $g_{\mathrm t} < 2\Mp^2$. Then $m_{2a}^2 > 0$ with the residue
+  $1/4g_1 < 0$, and $2a$ is a ghost.
+\item $g_1 < 0$, $g_{\mathrm t} > 2\Mp^2$. Then $m_{2a}^2 < 0$, and $2a$ is a tachyon.
+\end{itemize}
+At $g_{\mathrm t} = 0$ the $2b$ pole is absent, and the first or the third case
+applies.
+
+\medskip
+Fourthly, the line $g_{\mathrm t} = 2\Mp^2$. There
+\begin{equation}
+  \mathcal{O}_2 = k^2\,\mathrm{diag}\left(\Mp^2, -2g_1, 2g_1\right)
+  \label{eq:O2line}
+\end{equation}
+in the basis above, for every $k$. A source $J = (J_1, J_2, J_3)$ of helicity 2
+gives the amplitude
+$W = \left(\lvert J_1\rvert^2/\Mp^2 - \lvert J_2\rvert^2/2g_1 + \lvert J_3\rvert^2/2g_1\right)/k^2$.
+These are three massless states of helicity 2, of which one has negative norm for
+either sign of $g_1$, the boost part for $g_1 > 0$ and the rotation part for
+$g_1 < 0$. Since no gauge vector has helicity 2, the source is conserved. This
+completes the proof.
+
+\paragraph{Map to the couplings of Lin, Hobson and Lasenby.} Ref.~\cite{Lin2019}
+writes the general parity-even Lagrangian with an Einstein-Cartan coupling
+$\lambda_{\mathrm{LHL}}$, curvature-squared couplings $r_1, \dots, r_5$ and
+torsion-squared couplings $t_1, t_2, t_3$ (their Eq.~(49)), with the same signature
+and curvature and with the torsion $T = -2S$. Comparing term by term,
+\begin{align}
+  & \lambda_{\mathrm{LHL}} = \frac{\Mp^2}{2} , \quad
+  r_1 = r_2 = 2r_3 = -\frac{g_1}{2} , \quad r_4 = r_5 = 0 , \nonumber\\
+  & t_1 = \frac{g_{\mathrm t} - 2\Mp^2}{4} , \quad
+  t_2 = \frac{g_{\mathrm a} + \Mp^2}{2} , \quad
+  t_3 = \frac{g_{\mathrm v} + 4\Mp^2}{8} .
+  \label{eq:LHLmap}
+\end{align}
+The $t_i$ vanish together for the teleparallel equivalent of General Relativity,
+$\Upsilon = \Mp^2/2$, so they measure the distance from it. With this map the masses
+of their generic case (their Eq.~(58)) are exactly \eq{eq:spectrummod}, and their
+no-ghost conditions (their Eq.~(59)) have the signs of our residues wherever the
+squared mass is positive, which we checked at 400 random coupling points. Their
+special (critical) cases, in which extra gauge symmetries can appear, are in our
+couplings $g_{\mathrm t} = 2\Mp^2$ ($t_1 = 0$), $g_{\mathrm a} = -\Mp^2$ ($t_2 = 0$),
+$g_{\mathrm v} = -4\Mp^2$ ($t_3 = 0$), $g_{\mathrm s} = 0$ ($t_1 + t_2 = 0$),
+$g_{\mathrm t} + \alpha_3 = 0$ ($t_1 + t_3 = 0$), $g_{\mathrm t} = 0$
+($t_1 + \lambda_{\mathrm{LHL}} = 0$) and $g_{\mathrm v} = 0$
+($t_3 = \lambda_{\mathrm{LHL}}$). Their conditions on the $r_i$ never hold for
+$g_1 \neq 0$. Of these surfaces only $g_{\mathrm t} = 2\Mp^2$ and $g_{\mathrm t} = 0$
+touch the spin-2 sector, and both are covered by the proof above.
+
+\paragraph{Nonlinear homogeneous evolution.} For Sec.~\ref{sec:ghosts} the field
+equations were written for a general homogeneous tetrad and connection, 30
+dynamical variables and 10 constraints after gauge fixing
+(Appendix~\ref{app:numerics}). Their linearisation reproduces the exponents of
+Table~\ref{tab:Bspec}, an independent check of the spectra above, since the two
+computations use different variables and different gauges. Along every solution
+the constraints were monitored and stayed below $10^{-10}$. A run that did not
+finish within its time budget was counted as undecided, never as returning or
+leaving.
+
+\paragraph{Black holes.} The construction of the static black holes, the
+location of the branch of hairy black holes and the search for radial
+instabilities are described step by step in Appendix~\ref{app:numerics}.
+
+\paragraph{Counting local solutions.} The counts of local static solutions in
+Sec.~\ref{sec:hair} were obtained from Taylor expansions of the linearised
+equations at a regular point and were stable under a change of the order of the
+expansion.

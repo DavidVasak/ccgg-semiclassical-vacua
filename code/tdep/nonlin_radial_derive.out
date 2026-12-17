@@ -1,0 +1,33 @@
+Warning, (in anonymous procedure) `q` is implicitly declared local
+|nonlin_radial_derive.mpl:30|
+Warning, (in anonymous procedure) `j` is implicitly declared local
+|nonlin_radial_derive.mpl:32|
+Warning, (in anonymous procedure) `n` is implicitly declared local
+|nonlin_radial_derive.mpl:34|
+Warning, (in anonymous procedure) `m` is implicitly declared local
+|nonlin_radial_derive.mpl:34|
+Warning, (in anonymous procedure) `n` is implicitly declared local
+|nonlin_radial_derive.mpl:35|
+Warning, (in anonymous procedure) `m` is implicitly declared local
+|nonlin_radial_derive.mpl:35|
+Lagrangian density / sin(theta) free of theta: true  (0 s)
+Euler-Lagrange equations done (0 s)
+E00  denominator 4*s_0_0^2*r^2
+       h:["0_1", "0_2"] s:["0_1", "1_0", "1_1"] a1:["0_1"] a2:["0_1", "1_0"] P:["0_1"] Q:["0_1"]
+E01  denominator 8*s_0_0^2*r^2
+       h:["0_1", "1_0", "1_1"] s:["1_0", "2_0"] a1:["0_1", "1_0"] a2:["1_0"] P:["0_1", "1_0"] Q:["0_1", "1_0"]
+E10  denominator 4*s_0_0^2*r^2
+       h:["0_1", "0_2"] s:["0_1", "1_0", "1_1"] a1:["0_1"] a2:["0_1", "1_0"] P:["0_1"] Q:["0_1"]
+E11  denominator 8*s_0_0^2*r^2
+       h:["0_1", "1_0", "1_1"] s:["1_0", "2_0"] a1:["0_1", "1_0"] a2:["1_0"] P:["0_1", "1_0"] Q:["0_1", "1_0"]
+rho  denominator 2*s_0_0^2*r^3
+       h:["0_1", "0_2"] s:["0_1", "1_0", "1_1"] a1:["0_1"] a2:["1_0"] P:["0_1", "1_0"] Q:["0_1", "1_0"]
+a1   denominator 2*s_0_0^2
+       h:[] s:["0_1"] a1:["0_1", "0_2"] a2:["1_0", "1_1"] P:["0_1"] Q:["0_1"]
+a2   denominator 4*s_0_0^2
+       h:["0_1"] s:["1_0"] a1:["0_1", "1_1"] a2:["1_0", "2_0"] P:["0_1", "1_0"] Q:["0_1", "1_0"]
+P    denominator 2*s_0_0^2*r^2
+       h:["0_1"] s:["0_1", "1_0"] a1:["0_1"] a2:["0_1", "1_0"] P:["0_1", "0_2", "1_1"] Q:["0_1", "1_0"]
+Q    denominator 2*s_0_0^2*r^2
+       h:["0_1"] s:["0_1", "1_0"] a1:["0_1"] a2:["0_1", "1_0"] P:["0_1", "1_0"] Q:["0_1", "0_2", "1_1"]
+written nonlin_radial_derive.txt (0 s)

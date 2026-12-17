@@ -1,0 +1,2 @@
+G lowest power 4 time 925s
+rho lowest power 4 time 122s

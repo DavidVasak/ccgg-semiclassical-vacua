@@ -1,0 +1,2 @@
+exgen qbBu r_h=5.000  Omega = -0.00400319 +0.40410988i  resid 2.0e-13 ok  (17 s)
+exgen qbBu r_h=5.100  Omega = -0.00391295 +0.40406089i  resid 7.7e-05 LOST  (35 s)

@@ -1,0 +1,18 @@
+row 1/13 (27 s)
+row 2/13 (53 s)
+row 3/13 (80 s)
+row 4/13 (103 s)
+row 5/13 (127 s)
+row 6/13 (154 s)
+row 7/13 (180 s)
+row 8/13 (206 s)
+row 9/13 (233 s)
+row 10/13 (260 s)
+row 11/13 (287 s)
+row 12/13 (313 s)
+row 13/13 (338 s)
+r_h=2.500: median resid 2.97e-07, 3 candidates
+   start 0.913+0.000i -> x = -1.176142-3.342237i (Omega = -0.235228-0.668447i) resid 1.7e-02/median -
+   start 0.020+0.000i -> x = -0.259863+0.000000i (Omega = -0.051973+0.000000i) resid 1.8e-09/median MODE
+   start 0.020+1.500i -> x = -1.982617+4.416385i (Omega = -0.396523+0.883277i) resid 1.8e-01/median -
+done (411 s)

@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\numberwithin{equation}{section}
+\usepackage{amsthm}
+\newtheorem{proposition}{Proposition}[section]
+\usepackage{breqn}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[section]{placeins}
+\usepackage{tocloft}
+\setlength{\cftsecnumwidth}{1.9em}
+\setlength{\cftsubsecnumwidth}{2.6em}
+\usepackage{hyperref}
+
+\geometry{margin=2.6cm}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,
+            urlcolor=blue!50!black}
+
+\newcommand{\Mp}{M_{\mathrm{p}}}
+\newcommand{\eq}[1]{Eq.~(\ref{#1})}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\Hw}{H_\omega}
+\definecolor{cTF}{HTML}{1F5FA8}
+\definecolor{cB}{HTML}{C8641E}
+\definecolor{cUn}{HTML}{B22222}
+\definecolor{cOk}{HTML}{2E7D32}
+
+\title{\bf Semiclassical vacua of Covariant Canonical Gauge Gravity\\[4pt]
+\large Torsionful de Sitter states, their stability,
+and a modified torsion term}
+
+\author{
+  David Vasak\thanks{\texttt{vasak@fias.uni-frankfurt.de}}\\[2pt]
+  \small Frankfurt Institute for Advanced Studies (FIAS),\\
+  \small Ruth-Moufang-Strasse 1, 60438 Frankfurt am Main, Germany
+}
+
+\date{Draft V12, 17 December 2026, 14:34}
+
+% allow a little extra stretch in paragraphs that would otherwise run into the margin (long file names)
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+
+\input{s0_abstract}
+
+
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
+
+\input{s1_intro}
+\input{s2_ccgg}
+\input{s3_homog}
+\input{s4_stab}
+\input{s5_static}
+\input{s5_hairy}
+\input{s6_vacuum}
+\input{s7_mod}
+\input{s7b_rz}
+\input{s8_limits}
+
+\clearpage
+\appendix
+\section*{Appendices}
+\addcontentsline{toc}{section}{Appendices}
+\input{sA_variation}
+% \input{sC_comparison}   % deleted at the author's request (V101, tag at L4607); file removed in V12, see tag V11
+\input{sF_checks}
+\input{sB_irreducible}
+\input{sE_homog}
+\input{sH_constants}
+\input{sG_numerics}
+% plane waves with exact time dependence (V11, 9 Dec 2026)
+\input{sP_planewaves}
+\input{sD_static}
+
+\input{sbib}
+
+
+\end{document}

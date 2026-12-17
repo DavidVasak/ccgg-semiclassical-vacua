@@ -1,0 +1,25 @@
+g3=0.7143 scan [0.002, 4.000] n=200: 20 candidates
+   from 0.0422: x = 0.1906522 +0.0000000i  True depth 8.2e-06
+   from 0.1025: x = 0.1906522 -0.0000000i  True depth 1.4e-05
+   from 0.1828: x = 0.1906521 +0.0000000i  True depth 9.2e-06
+   from 0.2833: x = 0.1891832 +0.0001598i  True depth 5.6e-02
+   from 0.3234: x = 0.1858838 +0.0139653i  True depth 4.6e-01
+   from 0.3837: x = 0.1107435 -0.0316436i  False depth 9.5e-01
+   from 0.4239: x = 0.0744316 -0.0456932i  False depth 9.3e-01
+/home/vasak/Projects/CCGG_semiclassical_vacua/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/home/vasak/Projects/CCGG_semiclassical_vacua/.venv/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+   from 0.5444: x = -0.3200287 -0.2022668i  False depth nan
+   from 0.6047: x = -0.7730412 -4.1395891i  False depth nan
+   from 0.6449: x = 1.6859737 -0.2216507i  False depth 8.1e-01
+   from 0.7453: x = 0.8243209 -0.0000000i  True depth 5.5e-12
+   from 0.8257: x = 0.8243209 -0.0000000i  True depth 3.6e-12
+   from 0.9463: x = 0.8243209 +0.0000000i  True depth 9.1e-12
+   from 0.9864: x = 0.8243209 -0.0000000i  True depth 4.0e-12
+   from 1.0467: x = 0.8243209 -0.0000000i  True depth 1.4e-11
+   from 1.1070: x = 0.8243209 -0.0000000i  True depth 9.5e-12
+   from 1.1672: x = 0.8243209 +0.0000000i  True depth 1.0e-11
+   from 1.2677: x = 1.8439461 -0.0156580i  False depth 1.3e+00
+   from 1.3481: x = 1.9315656 -0.0158179i  False depth 9.7e-01
+   from 1.4686: x = -5.7465586 -2.1720425i  False depth nan

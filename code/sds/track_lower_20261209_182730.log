@@ -1,0 +1,3 @@
+lower g3=2.600 lam=0.8438: x = 0.19246 +0.00000i  depth 8.0e-06  MODE  (666 s)
+lower g3=2.650 lam=0.8538: x = 0.17264 +0.00012i  depth 5.2e-03  lost?  (1372 s)
+lower g3=2.700 lam=0.8638: x = 0.15681 +0.00000i  depth 5.9e-03  lost?  (4467 s)

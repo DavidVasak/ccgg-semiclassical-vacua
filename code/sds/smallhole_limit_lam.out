@@ -1,0 +1,51 @@
+Warning, (in anonymous procedure) `q` is implicitly declared local
+|smallhole_limit_lam.mpl:27|
+Warning, (in anonymous procedure) `j` is implicitly declared local
+|smallhole_limit_lam.mpl:29|
+Warning, (in anonymous procedure) `n` is implicitly declared local
+|smallhole_limit_lam.mpl:31|
+Warning, (in anonymous procedure) `m` is implicitly declared local
+|smallhole_limit_lam.mpl:31|
+Warning, (in anonymous procedure) `n` is implicitly declared local
+|smallhole_limit_lam.mpl:32|
+Warning, (in anonymous procedure) `m` is implicitly declared local
+|smallhole_limit_lam.mpl:32|
+Lagrangian density / sin(theta) free of theta: true  (0 s)
+Euler-Lagrange equations done (0 s)
+CHECK  background torsion-free: true;  g1-part and rest of all nine equations vanish on it: true
+B1  full system, leading derivatives [diff(diff(dQ(r),r),r), diff(dh(r),r), diff(ds(r),r), diff(da1(r),r), diff(da2(r),r), diff(dP(r),r)], pivots [g1 <> 0, g3 <> 0, Om <> 0, 2*Lt^2*r^6+12*Lt*Om*g1*r^5+12*Lt*g1*r^4-24*Lt*g1*r^3-18*Om*g1^2*r^2+36*g1^2*r-9*g1^2 <> 0]
+B1  matrix form exact: true
+B2  M1 = v w^T: true, rank 1, w^T v = 0
+B2  (w^T)' + w^T M0 = c w^T: true,  c = 2/3*(12*Om*g3*r^3-6*Om*g3*r^2-6*g3*r^2+20*Lt*r+9*g3*r-24*Lt-6*r+6)/(r-1)/(2*Om*r^2-4*r+1)/g3/r
+B3  limit system built: exact true, free of g1 true, contains g3 true  (1 s)
+B4  limit system depends on Lt: true; entries: [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [6, 6], [7, 1], [7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7]]
+B4  at Lt = 0 identical to smallhole_limit_matrices.txt: true
+    L[1,1] - L(Lt=0) = -4/3*Lt/(r-1)/(2*Om*r^2-4*r+1)/g3/r
+    L[1,2] - L(Lt=0) = -8/3*r*Lt*(2*r-3)/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[1,3] - L(Lt=0) = 4/3*Lt*(3*r-4)/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[1,4] - L(Lt=0) = -16/3*Lt*Om*r^2/(r-1)/(2*Om*r^2-4*r+1)/g3
+    L[1,5] - L(Lt=0) = 16/3*Lt*Om*r^2/(r-1)/(2*Om*r^2-4*r+1)/g3
+    L[1,6] - L(Lt=0) = 8/3*r*Lt*(2*r-3)/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[3,1] - L(Lt=0) = 16/3*Lt/r^2/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[3,2] - L(Lt=0) = 32/3*Lt*(2*r-3)/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[3,3] - L(Lt=0) = -16/3*Lt*(3*r-4)/(r-1)/(2*Om*r^2-4*r+1)/g3/r
+    L[3,4] - L(Lt=0) = 64/3*r*Lt*Om/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[3,5] - L(Lt=0) = -64/3*r*Lt*Om/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[3,6] - L(Lt=0) = -32/3*Lt*(2*r-3)/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[6,1] - L(Lt=0) = -2/3*Lt/r^3/(r-1)/g3/(2*Om*r^2-4*r+1)
+    L[6,2] - L(Lt=0) = -4/3*Lt*(2*r-3)/(r-1)/(2*Om*r^2-4*r+1)/g3/r
+    L[6,3] - L(Lt=0) = 2/3*Lt*(3*r-4)/r^2/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[6,4] - L(Lt=0) = -8/3*Lt*Om/(r-1)/g3/(2*Om*r^2-4*r+1)
+    L[6,5] - L(Lt=0) = 8/3*Lt*Om/(r-1)/g3/(2*Om*r^2-4*r+1)
+    L[6,6] - L(Lt=0) = 4/3*Lt*(2*r-3)/(r-1)/(2*Om*r^2-4*r+1)/g3/r
+    L[7,1] - L(Lt=0) = 1/9*r*Lt*(12*Om^2*g3*r^4-6*Om*g3*r^3-12*Om*r^3-60*g3*r^3+12*Om*r^2+162*g3*r^2+40*Lt*r-135*g3*r+84*r^2-48*Lt+39*g3-174*r+90)/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[7,2] - L(Lt=0) = 2/9*r^3*Lt*(6*Om*g3*r^3-18*Om*g3*r^2+12*Om*r^3+12*g3*r^3+80*Lt*r^2-12*Om*r^2+6*g3*r^2-216*Lt*r-33*g3*r+12*r^2+144*Lt+9*g3+18*r-42)/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[7,3] - L(Lt=0) = -1/9*r^2*Lt*(-12*Om^2*g3*r^4+60*Om*g3*r^4-54*Om*g3*r^3-6*Om*g3*r^2+12*Om*r^3+48*g3*r^3+120*Lt*r^2-12*Om*r^2-84*g3*r^2-304*Lt*r+51*g3*r-120*r^2+192*Lt-24*g3+246*r-126)/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[7,4] - L(Lt=0) = 1/9*r*Lt*(12*Om^2*g3*r^5+12*Om^2*g3*r^4+24*Om^2*r^5+24*Om*g3*r^5+160*Lt*Om*r^4-24*Om^2*r^4+108*Om*g3*r^4-192*Lt*Om*r^3-72*Om*g3*r^3+24*Om*r^4+12*Om*g3*r^2-120*Om*r^3+60*g3*r^3+72*Om*r^2-150*g3*r^2+123*g3*r-132*r^2-33*g3+330*r-174)/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[7,5] - L(Lt=0) = -1/9*r*Lt*(36*Om^2*g3*r^5-12*Om^2*g3*r^4-24*Om^2*r^5+24*Om*g3*r^5+160*Lt*Om*r^4+24*Om^2*r^4+60*Om*g3*r^4-192*Lt*Om*r^3-312*Om*r^4-12*Om*g3*r^2+408*Om*r^3-60*g3*r^3-72*Om*r^2+150*g3*r^2-336*r^3-123*g3*r+876*r^2+33*g3-666*r+174)/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[7,6] - L(Lt=0) = -2/9*r^3*Lt*(-12*Om^2*g3*r^4+30*Om*g3*r^3-24*Om*g3*r^2+12*Om*r^3+12*g3*r^3+80*Lt*r^2-12*Om*r^2+6*g3*r^2-216*Lt*r-33*g3*r-108*r^2+144*Lt+9*g3+222*r-114)/g3/(r-1)/(2*Om*r^2-4*r+1)
+    L[7,7] - L(Lt=0) = 8/3*Lt*(5*r-6)/(r-1)/(2*Om*r^2-4*r+1)/g3/r
+written smallhole_limit_lam1p_matrices.txt
+written smallhole_limit_lam2p60_matrices.txt
+written smallhole_limit_lam4p_matrices.txt
+done (1 s)

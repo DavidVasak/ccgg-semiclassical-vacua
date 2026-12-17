@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=2mm]}]
+% basin
+\draw[dashed,thick,cOk!70!black,fill=cOk!5] (0,0) ellipse (5.2cm and 1.9cm);
+\node[cOk!60!black] at (3.7,1.75) {basin of B};
+% manifold of copies of B
+\draw[line width=1.6pt,cB] (-3.6,0) -- (3.6,0);
+\node[cB,align=center,below] at (-1.9,-0.15) {copies of vacuum B\\ (constant coordinate rescalings)};
+\foreach \x in {-2.4,-0.8,0.8,2.4} \fill[cB] (\x,0) circle (2.2pt);
+% returning trajectories
+\draw[->,thick,cTF] (-3.9,1.45) .. controls (-3.0,1.2) and (-2.6,0.5) .. (-2.43,0.08);
+\draw[->,thick,cTF] (-1.2,1.55) .. controls (-1.4,1.0) and (-0.6,0.7) .. (-0.82,0.09);
+\draw[->,thick,cTF] (1.9,-1.6) .. controls (1.3,-1.2) and (0.6,-0.7) .. (0.78,-0.09);
+\draw[->,thick,cTF] (4.3,-0.9) .. controls (3.4,-0.9) and (2.6,-0.5) .. (2.42,-0.09);
+\node[cTF,align=center] at (-1.6,2.55) {perturbed solutions return, all modes decay as $\mathrm{e}^{-\gamma t}$ with $\gamma \ge 0.18\,\Mp$};
+% escaping trajectory
+\fill[cUn] (5.45,0.35) circle (1.6pt);
+\draw[->,thick,cUn] (5.45,0.35) .. controls (5.9,0.6) and (6.3,1.0) .. (6.8,1.7);
+\node[cUn,align=left,anchor=north west] at (5.5,0.15) {deformations of\\ order one leave};
+\end{tikzpicture}

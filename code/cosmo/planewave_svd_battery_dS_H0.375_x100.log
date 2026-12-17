@@ -1,0 +1,10 @@
+hel2_b1_dS_H0.375: dynamical components [0, 1, 2] of 3
+hel2_b1_dS_H0.375          x0 = 100     norm phys   d = 6: max G = 1.104 at x = 66.89 (s = 0.402), max after 1st Hubble time 0.9167, final 0.000264  [1 s]
+hel1_b1_dS_H0.375: dynamical components [1, 2, 5, 6] of 7
+hel1_b1_dS_H0.375          x0 = 100     norm phys   d = 8: max G = 1.005 at x = 98.92 (s = 0.011), max after 1st Hubble time 0.5182, final 0.00114  [2 s]
+hel0long_b3_dS_H0.375: dynamical components [0, 1, 2] of 4
+hel0long_b3_dS_H0.375      x0 = 100     norm phys   d = 6: max G = 1.256 at x = 59.35 (s = 0.522), max after 1st Hubble time 1.08, final 0.00526  [1 s]
+hel0long_b1_dS_H0.375: dynamical components [1, 2, 3, 4] of 6
+hel0long_b1_dS_H0.375      x0 = 100     norm phys   d = 6: max G = 2.98 at x = 51.49 (s = 0.664), max after 1st Hubble time 2.732, final 0.095  [2 s]
+hel0flat_b1_dS_H0.375: dynamical components [2, 3, 4] of 6
+hel0flat_b1_dS_H0.375      x0 = 3       norm phys   d = 6: max G = 1.989 at x = 2.367 (s = 0.237), max after 1st Hubble time 1.192, final 0.0666  [1 s]

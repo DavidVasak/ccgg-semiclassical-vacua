@@ -1,0 +1,4 @@
+newton: A=-0.00600 lambda=0.264291 |F|=1.6e-05 reject 268s
+newton: A=-0.00300 lambda=0.265862 |F|=4.2e-06 reject 85s
+newton: A=-0.00150 lambda=0.271007 |F|=1.7e-05 reject 75s
+newton: A=-0.00075 lambda=0.272301 |F|=4.1e-06 reject 124s

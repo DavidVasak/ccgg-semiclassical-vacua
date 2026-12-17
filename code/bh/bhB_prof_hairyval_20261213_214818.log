@@ -1,0 +1,19 @@
+VALIDATION: de Sitter vacuum (hairy branch of V10)
+profile: g1 = 2.33333, g3 = 0.714286, lam = 0.371297, r_h = 0.3000, B: H = 0.351804, beta0 = 0.000000, chi(near zone) = 0.000000
+  GN 0: step 0.5, |R|_2 = 1.186e+01, max 9.849e+00, sigma_min 1.84e-06
+  GN 1: step 1, |R|_2 = 2.238e+00, max 1.890e+00, sigma_min 1.74e-06
+  GN 2: step 0, |R|_2 = 2.238e+00, max 1.890e+00, sigma_min 1.25e-06
+chi = 0.18795: min |R|_2 = 2.2375e+00, max 1.890e+00, r_c = 2.678463, sigma(r_h) = 1.010372  (272 s)
+  GN 0: step 0.25, |R|_2 = 4.791e+01, max 4.377e+01, sigma_min 1.39e-06
+  GN 1: step 0.5, |R|_2 = 3.764e+01, max 1.887e+01, sigma_min 5.17e-06
+  GN 2: step 0.5, |R|_2 = 2.784e+01, max 1.487e+01, sigma_min 4.71e-06
+  GN 3: step 0.25, |R|_2 = 2.257e+01, max 1.193e+01, sigma_min 3.93e-06
+  GN 4: step 0.25, |R|_2 = 1.852e+01, max 1.045e+01, sigma_min 3.54e-06
+  GN 5: step 0.1, |R|_2 = 1.696e+01, max 9.684e+00, sigma_min 3.29e-06
+  GN 6: step 0.05, |R|_2 = 1.620e+01, max 9.267e+00, sigma_min 2.91e-06
+  GN 7: step 0.05, |R|_2 = 1.550e+01, max 8.868e+00, sigma_min 2.65e-06
+  GN 8: step 0.02, |R|_2 = 1.522e+01, max 8.700e+00, sigma_min 2.17e-06
+  GN 9: step 0.02, |R|_2 = 1.502e+01, max 8.536e+00, sigma_min 1.79e-06
+  GN 10: step 1, |R|_2 = 6.358e+00, max 5.344e+00, sigma_min 3.86e-06
+  GN 11: step 0.01, |R|_2 = 6.337e+00, max 5.333e+00, sigma_min 9.38e-07
+chi = 0.15000: min |R|_2 = 6.3370e+00, max 5.333e+00, r_c = 2.612073, sigma(r_h) = 1.023864  (479 s)

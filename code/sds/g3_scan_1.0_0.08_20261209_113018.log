@@ -1,0 +1,4 @@
+g3=1.0000 rh=0.080: window (0.4018, 0.6429), lambda=0.5223, r_c=2.356, kappa_h=6.229, kappa_c=0.4029
+g3=1.0000 rh=0.080: grid done (1061 s), median sv 1.22e-05, 46 local minima, 3 candidates ['1.664:2e-02', '0.628:9e-02', '1.784:3e-01']
+g3=1.0000 rh=0.080: refined minima (x, ratio to median) ['1.660:5e-07', '0.631:4e-06', '1.767:2e-01']
+g3=1.0000 rh=0.080: GROWING MODES Omega/kappa_h = ['0.6311', '1.6596']  (1544 s)

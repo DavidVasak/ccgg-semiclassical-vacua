@@ -1,0 +1,9 @@
+N=15: lambda=0.3712975 (reference 0.3712974, diff +1.0e-07) |F|=2.0e-10 38s
+Traceback (most recent call last):
+  File "/home/claude/planckhole/bh/robust.py", line 13, in <module>
+    pl['dh']=pad(p['dh']); pl['dc']=pad(p['dc'])
+             ~~~^^^^^^^^^
+  File "/home/claude/planckhole/bh/robust.py", line 12, in <lambda>
+    pad=lambda d:np.concatenate([d,np.zeros((6,Nn+1-d.shape[1]))],axis=1)
+                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+ValueError: negative dimensions are not allowed

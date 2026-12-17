@@ -1,0 +1,5 @@
+r_h=0.300  det signs ----------+  roots Omega* ['0.40639 (sv 2e-10)']
+r_h=0.400  det signs --------+++  roots Omega* ['0.25856 (sv 2e-10)']
+r_h=0.500  det signs -------++++  roots Omega* ['0.16306 (sv 3e-10)']
+r_h=0.600  det signs -----++++++  roots Omega* ['0.09473 (sv 2e-10)']
+r_h=0.650  det signs ----+++++++  roots Omega* ['0.06705 (sv 5e-10)']

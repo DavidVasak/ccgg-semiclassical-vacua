@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/claude/planckhole/bh/bifdet.py", line 12, in <module>
+    du=np.zeros(9); du[j]=1e-4*max(1,abs(u0[j])); J[:,j]=(sh.residual(u0+du)-sh.residual(u0-du))/(2*du[j])
+                                                                             ~~~~~~~~~~~^^^^^^^
+  File "/home/claude/planckhole/bh/contL.py", line 27, in residual
+    return s.side_h(u[:4])-s.side_c(u[4],u[5:])
+           ~~~~~~~~^^^^^^^
+  File "/home/claude/planckhole/bh/contL.py", line 12, in side_h
+    if err>1e-7: raise RuntimeError('h-series %g'%err)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: h-series 1.44464e-07

@@ -1,0 +1,38 @@
+\begin{tikzpicture}[font=\footnotesize,
+  st/.style={draw,rounded corners=2pt,align=center,text width=3.8cm,minimum height=0.95cm,inner sep=3pt},
+  un/.style={st,fill=cUn!12,draw=cUn!80!black},
+  cs/.style={st,fill=cOk!12,draw=cOk!70!black},
+  na/.style={st,fill=gray!10,draw=gray!70!black},
+  op/.style={st,dashed,fill=white,draw=gray!70!black},
+  dec/.style={-{Stealth[length=2.2mm]},thick},
+  exp/.style={-{Stealth[length=2.2mm]},thick,dashed}]
+% class (i)
+\node[cs] (q0) at (0,4.2) {\textbf{$q = 0$ state}, $\lambda = \lambda_0$\\ de Sitter, $H^2 = g_2$\\ stable for $\Mp^2 < g_3 < 4\Mp^2$};
+\begin{scope}[on background layer]
+\node[draw=cOk!70!black,fill=cOk!4,rounded corners=4pt,inner sep=7pt,fit=(q0),label={[cOk!60!black,font=\small]above:(i) vanishing momenta}] (ci) {};
+\end{scope}
+% class (ii)
+\node[un] (flat) at (0,1.3) {\textbf{flat spacetime}\\ $\lambda = 0$};
+\node[cs] (dS) at (0,-0.8) {\textbf{torsion-free dS}, $H^2 = \lambda/3$\\ stable for $\lambda_c < \lambda < \lambda_{\mathrm{ax}}$};
+\node[na] (sds) at (0,-2.7) {\textbf{Schwarzschild-dS}\\ radially unstable};
+\begin{scope}[on background layer]
+\node[draw=cTF,fill=cTF!5,rounded corners=4pt,inner sep=7pt,fit=(flat)(dS)(sds),label={[cTF,font=\small]above:(ii) torsion-free Einstein spaces}] (cii) {};
+\end{scope}
+\draw[densely dotted,thick,gray] (ci.west) -- ++(-0.75,0) |- node[pos=0.25,below,sloped,font=\scriptsize]{member of (ii) at $\lambda = \lambda_0$} (dS.west);
+% class (iii)
+\node[cs] (B) at (9.2,0.6) {\textbf{vacuum B}, $0 < \Hw$\\ stable for $\lambda < \lambda_c$};
+\node[un] (A) at (9.2,-1.3) {\textbf{vacuum A}, $\Hw < -H/2$\\ always unstable};
+\node[na] (ax) at (9.2,-3.0) {\textbf{axial vacuum}\\ tuned $\lambda$, not analysed};
+\begin{scope}[on background layer]
+\node[draw=cB,fill=cB!5,rounded corners=4pt,inner sep=7pt,fit=(B)(A)(ax),label={[cB,font=\small]above:(iii) torsionful vacua}] (ciii) {};
+\end{scope}
+% open end states
+\node[op,text width=2.9cm] (axend) at (5.9,4.2) {end state with axial torsion?};
+\node[op,text width=2.9cm] (aniso) at (5.9,2.65) {anisotropic end state?};
+% decays
+\draw[exp,gray] (q0.east) -- node[above,font=\scriptsize]{$0^-$, $g_3 < \Mp^2$} (axend.west);
+\draw[dec,cOk!70!black] ([yshift=-6pt]flat.east) -- node[below,sloped,font=\scriptsize]{$0^+$, computed} ([yshift=4pt]B.west);
+\draw[exp,gray] ([yshift=6pt]flat.east) -- node[pos=0.5,above,sloped,font=\scriptsize]{$2a$, $2b$, 1} (aniso.west);
+\draw[exp,cB] ([yshift=4pt]dS.east) -- node[above,sloped,font=\scriptsize]{vector, $\lambda < \lambda_c$} ([yshift=-6pt]B.west);
+\draw[exp,cTF] ([yshift=-14pt]B.west) -- node[below,sloped,font=\scriptsize]{vector, $\lambda > \lambda_c$} ([yshift=-6pt]dS.east);
+\end{tikzpicture}

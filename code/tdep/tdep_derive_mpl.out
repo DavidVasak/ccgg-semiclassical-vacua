@@ -1,0 +1,24 @@
+Warning, (in anonymous procedure) `q` is implicitly declared local
+|tdep_derive.mpl:38|
+Warning, (in anonymous procedure) `j` is implicitly declared local
+|tdep_derive.mpl:40|
+Warning, (in anonymous procedure) `n` is implicitly declared local
+|tdep_derive.mpl:42|
+Warning, (in anonymous procedure) `m` is implicitly declared local
+|tdep_derive.mpl:42|
+Warning, (in anonymous procedure) `n` is implicitly declared local
+|tdep_derive.mpl:43|
+Warning, (in anonymous procedure) `m` is implicitly declared local
+|tdep_derive.mpl:43|
+Lagrangian density / sin(theta) free of theta: true  (0 s)
+Euler-Lagrange equations done (0 s)
+linearised E00 (0 s)
+linearised E01 (0 s)
+linearised E10 (0 s)
+linearised E11 (0 s)
+linearised rho (0 s)
+linearised a1 (0 s)
+linearised a2 (0 s)
+linearised P (0 s)
+linearised Q (0 s)
+written tdep_derive_maple.txt (0 s)

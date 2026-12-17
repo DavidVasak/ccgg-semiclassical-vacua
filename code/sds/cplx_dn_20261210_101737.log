@@ -1,0 +1,6 @@
+cplx_dn g3=2.950 lam=0.9141: x = 0.71561 +0.04388i  depth 4.1e-10  MODE  (628 s)
+cplx_dn g3=2.940 lam=0.9121: x = 0.71519 +0.01818i  depth 5.6e-10  MODE  (623 s)
+cplx_dn g3=2.930 lam=0.9100: x = 0.68088 +0.00158i  depth 1.3e-04  MODE  (1700 s)
+cplx_dn g3=2.920 lam=0.9080: x = 0.66030 +0.00000i  depth 1.7e-10  MODE  (1570 s)
+cplx_dn g3=2.910 lam=0.9060: x = 0.64624 +0.00000i  depth 1.4e-07  MODE  (1316 s)
+cplx_dn g3=2.900 lam=0.9040: x = 0.63435 +0.00000i  depth 3.7e-07  MODE  (1011 s)

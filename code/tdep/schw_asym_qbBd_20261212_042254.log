@@ -1,0 +1,5 @@
+exgen qbBd r_h=5.000  Omega = -0.00400319 +0.40410988i  resid 2.0e-13 ok  (38 s)
+exgen qbBd r_h=4.900  Omega = -0.00399449 +0.40421014i  resid 9.6e-14 ok  (49 s)
+exgen qbBd r_h=4.800  Omega = -0.00349546 +0.40378042i  resid 3.3e-13 ok  (58 s)
+exgen qbBd r_h=4.700  Omega = -0.00398483 +0.40436252i  resid 1.2e-13 ok  (67 s)
+exgen qbBd r_h=4.600  Omega = -0.00512781 +0.40611691i  resid 9.9e-05 LOST  (82 s)

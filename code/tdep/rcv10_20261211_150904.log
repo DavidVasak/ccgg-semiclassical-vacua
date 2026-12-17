@@ -1,0 +1,5 @@
+exgen r_h=2.000 L=10 Omega = 0.11324 -0.02000i  resid 1.798e-01  (1 s)
+exgen r_h=2.000 L=10 Omega = 0.11324 -0.01000i  resid 1.795e-01  (1 s)
+exgen r_h=2.000 L=10 Omega = 0.11324 +0.00000i  resid 8.746e-05  (2 s)
+exgen r_h=2.000 L=10 Omega = 0.11324 +0.01000i  resid 1.795e-01  (2 s)
+exgen r_h=2.000 L=10 Omega = 0.11324 +0.02000i  resid 1.798e-01  (3 s)

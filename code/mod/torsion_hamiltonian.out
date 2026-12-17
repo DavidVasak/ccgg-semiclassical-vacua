@@ -1,0 +1,33 @@
+Euler check k.S = 2 Q: true
+
+Hamiltonian H = b1 k_ikl k^ikl + b2 k_ikl k^lki + b3 u_k u^k with
+  b1 = 1/4*(2*c1-c2)/(2*c1+c2)/(c1-c2)
+  b2 = -1/2*c2/(2*c1+c2)/(c1-c2)
+  b3 = -c3/(2*c1+c2)/(2*c1+c2+3*c3)
+Warning, (in anonymous procedure) `mm` is implicitly declared local
+|torsion_hamiltonian.mpl:59|
+
+tensor sample: trace [0, 0, 0, 0], axial part [0, 0, 0, 0]
+
+irreducible coefficients Q(part) = A_part * (part).(part):
+  A_t = c1+1/2*c2
+  A_v = c1+1/2*c2+3/2*c3
+  A_a = c1-c2
+det Hessian = 268435456*(2*c1+c2)^16*(2*c1+c2+3*c3)^4*(c1-c2)^4
+H in irreducible parts: |k_t|^2/(4 A_t) + |k_v|^2/(4 A_v) + |k_a|^2/(4 A_a), check on samples:
+  H/Q on sample = 1 (should be 1)
+  H/Q on sample = 1 (should be 1)
+  H/Q on sample = 1 (should be 1)
+involution test Q(back) - Q = 0
+
+CCGG: A_t = 1/2*g3, A_v = 1/2*g3, A_a = 1/2*g3
+   b1 = 1/2/g3, b2 = 0, b3 = 0
+
+teleparallel: A_t = 2*U, A_v = -4*U, A_a = -U
+   b1 = 0, b2 = 1/4/U, b3 = -1/8/U
+
+CCGG + teleparallel: A_t = 1/2*g3+2*U, A_v = 1/2*g3-4*U, A_a = 1/2*g3-U
+   b1 = -1/2*g3/(g3+4*U)/(-g3+2*U), b2 = 2*U/(g3+4*U)/(-g3+2*U), b3 = -4*U/(g3+4*U)/(-g3+8*U)
+
+modified example point: A_t = 3/2, A_v = -3/2, A_a = 3/2
+   b1 = 1/6, b2 = 0, b3 = -2/9

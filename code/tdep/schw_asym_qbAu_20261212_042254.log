@@ -1,0 +1,4 @@
+exgen qbAu r_h=5.000  Omega = -0.00575115 +0.40792606i  resid 8.3e-14 ok  (16 s)
+exgen qbAu r_h=5.100  Omega = -0.00578764 +0.41012340i  resid 1.2e-13 ok  (24 s)
+exgen qbAu r_h=5.200  Omega = -0.00275919 +0.41540099i  resid 1.4e-13 ok  (34 s)
+exgen qbAu r_h=5.300  Omega = -0.00146609 +0.42069226i  resid 6.8e-06 LOST  (53 s)

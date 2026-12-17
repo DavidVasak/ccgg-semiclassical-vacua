@@ -1,0 +1,16 @@
+row 1/13 (25 s)
+row 2/13 (50 s)
+row 3/13 (75 s)
+row 4/13 (96 s)
+row 5/13 (120 s)
+row 6/13 (141 s)
+row 7/13 (162 s)
+row 8/13 (183 s)
+row 9/13 (204 s)
+row 10/13 (227 s)
+row 11/13 (251 s)
+row 12/13 (274 s)
+row 13/13 (297 s)
+r_h=4.000: median resid 5.06e-08, 1 candidates
+   start 2.004+0.000i -> x = -0.348156-8.563656i (Omega = -0.043519-1.070457i) resid 7.5e+00/median -
+done (334 s)

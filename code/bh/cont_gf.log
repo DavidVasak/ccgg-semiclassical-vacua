@@ -1,0 +1,4 @@
+arc: lambda=0.25197 ds=0.0200 |R|=8.8e-05 ok |w|=0.026  627s
+arc: lambda=0.25078 ds=0.0260 |R|=1.4e-04 reject |w|=0.057  930s
+arc: lambda=0.24784 ds=0.0130 |R|=1.3e-06 ok |w|=0.001  490s
+arc: lambda=0.24640 ds=0.0169 |R|=2.6e-05 ok |w|=0.010  303s

@@ -1,0 +1,7 @@
+branch in g3 from bhB_br_g10to07_rh0.1_chi2.2d.pkl (g3 = 5.71074, chi = -2.20426, lambda = 0.74814140), r_h = 0.1000, to g3 = 0.714286
+  remesh to r_c = 1.8871 (|R|_2 before 5.63e-05)
+  GN 0: step 0.1, |R|_2 = 5.471e-05, max 3.434e-05, sigma_min 1.18e-06
+  GN 1: step 0, |R|_2 = 5.471e-05, max 3.434e-05, sigma_min 1.18e-06
+  remesh did not reconverge
+lambda below -inf: stop
+done (28 s)

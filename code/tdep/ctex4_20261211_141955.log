@@ -1,0 +1,2 @@
+exgen ex4up r_h=4.000  Omega = -0.034359 +0.429857i  (Omega/kappa_h = -0.2749 +3.4389i)  resid 4.5e-15 ok  (22 s)
+ex4up: stopped (decaying)

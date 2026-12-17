@@ -1,0 +1,37 @@
+Warning, (in anonymous procedure within FieldStrengths) `j` is implicitly
+declared local |../_maple/ccgg_core.mpl:27|
+Warning, (in anonymous procedure within FieldStrengths) `k` is implicitly
+declared local |../_maple/ccgg_core.mpl:29|
+Warning, (in Invariants) `i` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `j` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `m` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `nu` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `al` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `be` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+torsion-free de Sitter: linear term vanishes: true
+det M(sigma, p), torsion-free de Sitter:
+1/256*(256*H^6*g1^3*p^2+192*H^5*Mp^2*g1^2*sigma+64*H^4*Mp^2*g1^2*p^2+352*H^4*Mp^2*g1^2*sigma^2+192*H^3*Mp^2*g1^2*p^2*sigma+192*H^3*Mp^2*g1^2*sigma^3+32*H^2*Mp^2*g1^2*p^4+64*H^2*Mp^2*g1^2*p^2*sigma^2+32*H^2*Mp^2*g1^2*sigma^4+144*H^4*g1^2*g3*sigma^2-96*H^3*Mp^4*g1*sigma+192*H^3*g1^2*g3*p^2*sigma+312*H^3*g1^2*g3*sigma^3-48*H^2*Mp^4*g1*p^2-104*H^2*Mp^4*g1*sigma^2+48*H^2*g1^2*g3*p^4+280*H^2*g1^2*g3*p^2*sigma^2+232*H^2*g1^2*g3*sigma^4-48*H*Mp^4*g1*p^2*sigma-48*H*Mp^4*g1*sigma^3+72*H*g1^2*g3*p^4*sigma+144*H*g1^2*g3*p^2*sigma^3+72*H*g1^2*g3*sigma^5-8*Mp^4*g1*p^4-16*Mp^4*g1*p^2*sigma^2-8*Mp^4*g1*sigma^4+8*g1^2*g3*p^6+24*g1^2*g3*p^4*sigma^2+24*g1^2*g3*p^2*sigma^4+8*g1^2*g3*sigma^6+48*H^3*Mp^2*g1*g3*sigma+32*H^2*Mp^2*g1*g3*p^2+16*H^2*Mp^2*g1*g3*sigma^2+12*H*Mp^6*sigma+4*Mp^6*p^2+4*Mp^6*sigma^2-4*H^2*g1*g3^2*p^2+18*H^2*g1*g3^2*sigma^2-12*H*Mp^4*g3*sigma+12*H*g1*g3^2*p^2*sigma+12*H*g1*g3^2*sigma^3-4*Mp^4*g3*p^2-4*Mp^4*g3*sigma^2+2*g1*g3^2*p^4+4*g1*g3^2*p^2*sigma^2+2*g1*g3^2*sigma^4+3*H*Mp^2*g3^2*sigma+Mp^2*g3^2*p^2+Mp^2*g3^2*sigma^2)^4
+
+factors of the base polynomial: [6, 0]
+p = 0: sigma^4*(3*H+sigma)^4*(8*H^2*Mp^2*g1+6*H*g1*g3*sigma-2*Mp^4+2*g1*g3*sigma^2+Mp^2*g3)^4*(8*H^2*g1+12*H*g1*sigma+4*g1*sigma^2-2*Mp^2+g3)^4
+Warning, (in MaxRe) `z` is implicitly declared local |planewave_hel2.mpl:87|
+torsion-free de Sitter, lambda = 0.40: largest Re sigma for 0.02 <= p <= 22: -0.00181   (H = 0.3651)
+   damping rates at p = 100 in units of H: {-2.50, -1.50, -.501}
+torsion-free de Sitter, lambda = 0.45: largest Re sigma for 0.02 <= p <= 22: -0.00166   (H = 0.3873)
+   damping rates at p = 100 in units of H: {-2.50, -1.50, -.501}
+torsion-free de Sitter, lambda = 0.50: largest Re sigma for 0.02 <= p <= 22: -0.00156   (H = 0.4082)
+   damping rates at p = 100 in units of H: {-2.50, -1.50, -.500}
+vacuum B: linear term vanishes: true
+vacuum B, p = 0: g3^4*sigma^4*(3*H+sigma)^4*(H+W)^4*(8*H^2*Mp^2-4*H*Mp^2*W+12*H*Mp^2*sigma-4*Mp^2*W^2+4*Mp^2*sigma^2+2*H^2*g3+2*H*W*g3+3*H*g3*sigma+2*W^2*g3+g3*sigma^2)^4*(8*H^2*Mp^2+2*H*Mp^2*W+12*H*Mp^2*sigma+2*Mp^2*W^2+4*Mp^2*sigma^2+2*H^2*g3-H*W*g3+3*H*g3*sigma-W^2*g3+g3*sigma^2)^4
+vacuum B, lambda = 0.00 (H = 0.9129, Hw = 0.2224): largest Re sigma for p > 0: -0.00024
+   damping rates at p = 100 in units of H: {-2.08, -1.50, -.920}
+vacuum B, lambda = 0.20 (H = 0.6783, Hw = 0.2671): largest Re sigma for p > 0: -0.00039
+   damping rates at p = 100 in units of H: {-2.21, -1.50, -.785}
+vacuum B, lambda = 0.35 (H = 0.4244, Hw = 0.3333): largest Re sigma for p > 0: -0.00107
+   damping rates at p = 100 in units of H: {-2.43, -1.50, -.568}

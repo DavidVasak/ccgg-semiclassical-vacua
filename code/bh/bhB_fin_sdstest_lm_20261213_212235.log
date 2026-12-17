@@ -1,0 +1,20 @@
+VALIDATION RUN: vacuum de Sitter (H = sqrt(lam/3)), expected Schwarzschild-de Sitter; hair in the guess -0.148
+g1 = 2.33333, g3 = 10, lam = 0.45: B has H = 0.387298, beta0 = 0.000000, lam_c = 1.125000
+r_h = 0.1000, r_c(guess) = 2.53054, hair rapidity at the horizon beta0 r_h/C1 = 0.0000, chi(near zone) = 0.00000; N = 20, rho = 0.25 r_h, 16 segments
+horizon series with the hair data: err 5.0e-11, reached 1.00 of the homotopy, a2(r_h) = -0.20412  (24 s)
+horizon data fitted to the guess at the first node: max rel. deviation 1.03e-02 -> 1.59e-03, sigma(r_h) = 0.99936
+initial |F| (relative jumps) = 2.580e+00, per segment: 6.0e-02 2.6e+00 1.1e+00 8.3e-01 7.8e-01 8.3e-01 1.0e+00 1.3e+00 1.5e+00 1.5e+00 1.3e+00 1.1e+00 9.2e-01 8.3e-01 3.9e-01 5.3e-01
+   |F| = 2.580e+00  r_c = 2.530536  chi = a2(r_h) = -0.205044  sigma(r_h) = 0.999358  (70 s)
+   |F| = 3.061e-01  r_c = 2.532433  chi = a2(r_h) = -0.095947  sigma(r_h) = 0.994989  (86 s)
+   |F| = 9.237e-02  r_c = 2.530533  chi = a2(r_h) = 0.005167  sigma(r_h) = 1.000799  (130 s)
+   |F| = 4.671e-05  r_c = 2.530536  chi = a2(r_h) = 0.000068  sigma(r_h) = 0.999999  (144 s)
+   |F| = 5.044e-08  r_c = 2.530536  chi = a2(r_h) = 0.000000  sigma(r_h) = 1.000000  (158 s)
+   |F| = 8.210e-09  r_c = 2.530536  chi = a2(r_h) = -0.000000  sigma(r_h) = 1.000000  (173 s)
+   |F| = 6.039e-09  r_c = 2.530536  chi = a2(r_h) = -0.000000  sigma(r_h) = 1.000000  (187 s)
+   |F| = 3.061e-09  r_c = 2.530536  chi = a2(r_h) = -0.000000  sigma(r_h) = 1.000000  (201 s)
+   |F| = 2.643e-09  r_c = 2.530536  chi = a2(r_h) = -0.000000  sigma(r_h) = 1.000000  (218 s)
+   |F| = 6.628e-10  r_c = 2.530536  chi = a2(r_h) = -0.000000  sigma(r_h) = 1.000000  (232 s)
+least_squares: `xtol` termination condition is satisfied.
+/home/vasak/Projects/CCGG_semiclassical_vacua/code/bh/bhB_finite.py:339: RuntimeWarning: divide by zero encountered in scalar divide
+  % (D['F'], D['dh'][3, 0], chi_nz, D['dh'][3, 0]/chi_nz, D['dh'][1, 0], D['z'][4], 1/H, time.time() - T0))
+final |F| = 6.628e-10: chi = a2(r_h) = -0.000000 (near zone 0.000000, ratio -inf), sigma(r_h) = 1.000000, r_c = 2.530536 (1/H_B = 2.581989)  (253 s)

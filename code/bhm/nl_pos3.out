@@ -1,0 +1,13 @@
+A=+0.0600 r_h=0.821816 |F|=1.9e-08  M_inf=0.401024 (r_h/2=0.410908, rel -2.41e-02)  kappa=0.623576 (1/2r_h=0.608409, rel +2.49e-02) 35s
+A=+0.0700 r_h=0.824886 |F|=7.4e-03  M_inf=0.469782 (r_h/2=0.412443, rel +1.39e-01)  kappa=0.620392 (1/2r_h=0.606144, rel +2.35e-02) 23s
+A=+0.0800 r_h=0.828472 |F|=4.5e-08  M_inf=0.400402 (r_h/2=0.414236, rel -3.34e-02)  kappa=0.624419 (1/2r_h=0.603521, rel +3.46e-02) 63s
+Traceback (most recent call last):
+  File "/home/claude/planckhole/bhm/nonlin0.py", line 63, in <module>
+    t0=time.time(); z,n=correct(zp,A)
+                        ~~~~~~~^^^^^^
+  File "/home/claude/planckhole/bhm/nonlin0.py", line 43, in correct
+    J=fd(z,Fz); fresh=True
+  File "/home/claude/planckhole/bhm/nonlin0.py", line 30, in fd
+    dz=np.zeros(5); dz[j]=1e-6*max(1,abs(z[j])) if j<4 else 1e-3; J[:,j]=(F(z+dz,A)-Fz)/dz[j]
+                                                                          ~~~~~~~~~^~~
+TypeError: unsupported operand type(s) for -: 'NoneType' and 'float'

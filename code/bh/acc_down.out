@@ -1,0 +1,12 @@
+clean: A=+0.0300 lambda=0.366285 |F|=2.6e-08  71s
+clean: A=+0.0240 lambda=0.366319 |F|=6.2e-09  163s
+clean: A=+0.0180 lambda=0.366353 |F|=9.5e-08  128s
+clean: A=+0.0120 lambda=0.366551 |F|=8.1e-10  124s
+clean: A=+0.0070 lambda=0.366716 |F|=4.5e-08  147s
+clean: A=-0.0070 lambda=0.366784 |F|=5.8e-10  27s
+clean: A=-0.0120 lambda=0.366810 |F|=1.9e-08  89s
+clean: A=-0.0180 lambda=0.366841 |F|=5.9e-09  65s
+clean: A=-0.0250 lambda=0.366894 |F|=3.4e-08  85s
+clean: A=-0.0350 lambda=0.367001 |F|=2.6e-08  96s
+clean: A=-0.0500 lambda=0.367162 |F|=2.4e-08  55s
+clean: A=-0.0700 lambda=0.367379 |F|=1.5e-07  58s

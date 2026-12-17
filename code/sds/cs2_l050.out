@@ -1,0 +1,2 @@
+ccgg r_h=0.300 lam=0.5000 r_c=2.286 kappa_h=1.592: modes (Omega, sv, dip) [(np.float64(1.42724), '2e-09', '7e-06'), (np.float64(3.04857), '6e-08', '4e-04')] (555s)
+ccgg r_h=0.800 lam=0.5000 r_c=1.949 kappa_h=0.425: modes (Omega, sv, dip) [(np.float64(0.3338), '1e-08', '7e-06'), (np.float64(0.77806), '1e-06', '5e-04')] (199s)

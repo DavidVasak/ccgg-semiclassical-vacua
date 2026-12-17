@@ -1,0 +1,8 @@
+Om0=1.480 N=20 r_m=None: minimum at Omega=1.47976 sv=1.3e-11 (edges 1.1e-04 8.7e-05)
+Om0=1.480 N=26 r_m=None: minimum at Omega=1.47976 sv=3.6e-10 (edges 7.0e-05 6.6e-05)
+Om0=1.480 N=20 r_m=0.6: minimum at Omega=1.47976 sv=3.9e-09 (edges 1.3e-04 1.1e-04)
+Om0=1.480 N=20 r_m=1.5: minimum at Omega=1.47976 sv=6.2e-11 (edges 1.6e-05 1.3e-05)
+Om0=3.110 N=20 r_m=None: minimum at Omega=3.10310 sv=5.0e-11 (edges 1.9e-05 2.1e-05)
+Om0=3.110 N=26 r_m=None: minimum at Omega=3.10310 sv=4.3e-11 (edges 1.7e-05 2.6e-05)
+Om0=3.110 N=20 r_m=0.6: minimum at Omega=3.10310 sv=6.3e-11 (edges 5.5e-05 1.5e-04)
+Om0=3.110 N=20 r_m=1.5: minimum at Omega=3.10310 sv=4.9e-12 (edges 5.2e-06 5.9e-06)

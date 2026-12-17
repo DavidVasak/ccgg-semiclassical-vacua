@@ -1,0 +1,23 @@
+== CCGG vacuum B, lambda=0  H=0.9129
+  sigma=(-2.7368+0j)           m^2=(0.0053-0j)        mult 8 null 0  real s  energy sign None  kinetic sign [1]
+  sigma=(-1.9577+0j)           m^2=(1.5291-0j)        mult 5 null 5  real s  energy sign None  kinetic sign [1]
+  sigma=(-0.9129+0j)           m^2=(1.6668-0j)        mult 3 null 3  real s  energy sign None  kinetic sign [1]
+  sigma=(-1.7428+0j)           m^2=(1.7357-0j)        mult 5 null 5  real s  energy sign None  kinetic sign [-1]
+  sigma=(-1.381+0j)            m^2=(1.8751-0j)        mult 1 null 1  real s  energy sign None  kinetic sign [-1]
+  sigma=(-1.3694+0.214j)       m^2=(1.921-0j)         mult 3 null 3  oscillating  energy sign [-1]  kinetic sign [-1]
+  sigma=(-1.3694+0.479j)       m^2=(2.1046+0j)        mult 1 null 1  oscillating  energy sign [1]  kinetic sign [1]
+== CCGG vacuum B, lambda=1/5  H=0.6783
+  sigma=(-2.0329+0j)           m^2=(0.004-0j)         mult 8 null 0  real s  energy sign None  kinetic sign [-1]
+  sigma=(-1.5202+0j)           m^2=(0.7824-0j)        mult 5 null 5  real s  energy sign None  kinetic sign [1]
+  sigma=(-1.3566+0j)           m^2=(0.9202-0j)        mult 3 null 3  real s  energy sign None  kinetic sign [1]
+  sigma=(-1.2323+0j)           m^2=(0.989-0j)         mult 5 null 5  real s  energy sign None  kinetic sign [-1]
+  sigma=(-1.2126+0j)           m^2=(0.9971-0j)        mult 1 null 1  real s  energy sign None  kinetic sign [-1]
+  sigma=(-1.0174+0.0886j)      m^2=(1.043-0j)         mult 3 null 3  oscillating  energy sign [-1]  kinetic sign [-1]
+  sigma=(-1.0174+0.4376j)      m^2=(1.2267-0j)        mult 1 null 1  oscillating  energy sign [1]  kinetic sign [1]
+== CCGG vacuum B, lambda=7/20  H=0.4244
+  sigma=(-1.2711+0j)           m^2=(0.0025-0j)        mult 8 null 0  real s  energy sign None  kinetic sign [-1]
+  sigma=(-1.091+0j)            m^2=(0.1987-0j)        mult 1 null 1  real s  energy sign None  kinetic sign [-1]
+  sigma=(-1.0641+0j)           m^2=(0.2224-0j)        mult 5 null 5  real s  energy sign None  kinetic sign [1]
+  sigma=(-1.0373+0j)           m^2=(0.2446-0j)        mult 3 null 3  real s  energy sign None  kinetic sign [-1]
+  sigma=(-0.8487+0j)           m^2=(0.3602-0j)        mult 3 null 3  real s  energy sign None  kinetic sign [1]
+  sigma=(-0.6365+0.1545j)      m^2=(0.429-0j)         mult 1 null 5  oscillating  energy sign [1]  kinetic sign [1]

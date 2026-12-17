@@ -1,0 +1,19 @@
+g3=3.0000 scan [0.002, 4.000] n=200: 18 candidates
+   from 0.3034: x = 0.4602235 -0.0991672i  True depth 5.4e-08
+   from 0.4239: x = 0.4602235 -0.0991672i  True depth 3.6e-07
+   from 0.4842: x = 0.4602242 -0.0991683i  False depth 5.2e-05
+   from 0.5244: x = 0.4602235 -0.0991672i  False depth 5.0e-07
+   from 0.6047: x = 0.4602235 -0.0991672i  True depth 1.6e-07
+   from 0.6650: x = 0.4602235 -0.0991672i  True depth 1.2e-06
+   from 0.7453: x = 0.4859810 -0.0916547i  False depth 5.9e-01
+   from 0.8056: x = 0.5224337 -0.0721950i  False depth 1.0e+00
+   from 0.8458: x = 0.5559676 -0.0594982i  False depth 1.2e+00
+   from 0.8860: x = 0.5938681 -0.0488004i  False depth 1.0e+00
+   from 0.9262: x = 0.6340486 -0.0402944i  False depth 9.9e-01
+   from 0.9864: x = 0.5638506 -0.0673432i  False depth 1.8e+00
+   from 1.0467: x = 0.6222380 -0.0514545i  False depth 1.1e+00
+   from 1.1070: x = 0.6844065 -0.0399208i  False depth 1.1e+00
+   from 1.1672: x = 0.7480329 -0.0317168i  False depth 1.6e+00
+   from 1.2275: x = 0.8127529 -0.0257385i  False depth 8.0e-01
+   from 1.3280: x = 0.9248752 -0.0186641i  False depth 1.2e+00
+   from 1.4083: x = 0.8992186 -0.0228316i  False depth 1.3e+00

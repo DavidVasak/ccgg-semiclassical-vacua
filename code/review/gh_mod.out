@@ -1,0 +1,6 @@
+== modified theory, flat (check: ghosts 0+,1a,2b)  H=0.0000
+  sigma=(-0+0.4082j)           m^2=(0.1666-0j)        mult 5 null 0  oscillating  energy sign [-1]  kinetic sign [-1]
+  sigma=0.5j                   m^2=(0.25-0j)          mult 8 null 8  oscillating  energy sign [1]  kinetic sign [1]
+  sigma=(-0+0.5774j)           m^2=(0.3334-0j)        mult 1 null 0  oscillating  energy sign [-1]  kinetic sign [-1]
+  sigma=(-0+0.8165j)           m^2=(0.6667-0j)        mult 3 null 3  oscillating  energy sign [-1]  kinetic sign [-1]
+  sigma=2j                     m^2=(4-0j)             mult 1 null 1  oscillating  energy sign [1]  kinetic sign [1]

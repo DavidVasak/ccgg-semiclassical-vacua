@@ -1,0 +1,100 @@
+Warning, (in anonymous procedure within FieldStrengths) `j` is implicitly
+declared local |../_maple/ccgg_core.mpl:27|
+Warning, (in anonymous procedure within FieldStrengths) `k` is implicitly
+declared local |../_maple/ccgg_core.mpl:29|
+Warning, (in Invariants) `i` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `j` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `m` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `nu` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `al` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `be` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+1. Field strengths of the ansatz
+S^b_{tc} - (nU - a')/2 delta_bc  (b = c = 1)               OK (identically zero)
+S^b_{tc} for b <> c vanishes                               OK (identically zero)
+S^b_{cd} + a W eps_bcd  (b,c,d = 1,2,3)                    OK (identically zero)
+S^0_{mu nu} vanishes                                       OK (identically zero)
+R^0_{b t c} - U' delta_bc                                  OK (identically zero)
+R^0_{b c d} - 2 U W eps_bcd                                OK (identically zero)
+R^b_{c t d} + W' eps_bcd                                   OK (identically zero)
+R^b_{c d e} - (U^2 - W^2)(d_bd d_ce - d_be d_cd)           OK (identically zero)
+
+2. Reduced Lagrangian
+det(e) L - n a^3 L_(3.4)                                   OK (identically zero)
+L_(3.4) - L_(3.7) in rates                                 OK (identically zero)
+
+3. Field equations, n = 1
+E_n /(3a^3)  - Eq. (3.8)                                   OK (identically zero)
+E_a /(3a^2)  - Eq. (3.9)                                   OK (identically zero)
+E_U /(6a^2)  - Eq. (3.10)                                  OK (identically zero)
+E_W /(-6a^2) - Eq. (3.11)                                  OK (identically zero)
+   E_a contains a'' (through H'), E_n contains no second derivative:
+   highest derivative of a in E_n: 1, in E_a: 2
+
+   variation with respect to (n, a, Hw, y) instead of (n, a, U, W):
+   E_n (same)                                              OK (identically zero)
+   E_Hw - a E_U                                            OK (identically zero)
+   E_y  - a E_W                                            OK (identically zero)
+   E_a|_(Hw,y fixed) - [E_a + Hw E_U + y E_W]              OK (identically zero)
+
+4. Noether identity for arbitrary functions H, Hw, y
+dE_n/dt + 3H E_n - H E_a - 2(Hw' + H Hw) E_U + 2(y' + H y) E_W OK (identically zero)
+
+5. Torsion-free limit Hw = H, y = 0
+E_U - g1 (H'' + 4 H H')                                    OK (identically zero)
+with H' = C/a^4, H = a'/a: H'' + 4 H H' = 0                OK (identically zero)
+E_n - [g1 H'(H' + 2H^2) + Mp^2 (H^2 - lambda/3)]           OK (identically zero)
+
+6. Vacua
+4 E_U(const) - Eq. (3.13)                                  OK (identically zero)
+E_W(const) - Eq. (3.14)                                    OK (identically zero)
+no torsion: E_n = Mp^2 (h^2 - lambda/3)                    OK (identically zero)
+E_n(y=0) with h from (3.15), times 64 g1 w^2 ... vs c2     OK (identically zero)
+   E_n(y=0, h = h(w)) = 1/768*(192*Mp^4*g1*w^2-256*Mp^2*g1^2*lambda*w^2-192*g1^2*g3*w^4+288*Mp^2*g1*g3*w^2-48*Mp^4*g3+60*g1*g3^2*w^2-24*Mp^2*g3^2-3*g3^3)/g1^2/w^2
+192 g1^2 g3 w^2 (h(w)^2 - kappa) - c2   [all couplings]    OK (identically zero)
+   E_n(y=0) reduced modulo the quadratic (3.15) in w: 1/16*(48*Mp^4-64*Mp^2*g1*lambda-48*g1*g3*h^2+24*Mp^2*g3+3*g3^2)/g1
+Vieta: w_A + w_B + h                                       OK (identically zero)
+Vieta: w_A w_B + (4Mp^2 + g3)/(8 g1)                       OK (identically zero)
+E_a(const, y=0, w root of (3.15), h^2 = kappa) = 0         OK (identically zero)
+3 kappa - [lambda + (4Mp^2+g3)/g3 (lambda_c - lambda)]     OK (identically zero)
+3 kappa - [lambda_c + (4Mp^2/g3)(lambda_c - lambda)]       OK (identically zero)
+B at lambda_c: w = h (torsion vanishes)                    OK (identically zero)
+w = h: (3.13) reduces to 24 g1 h s^2                       OK (identically zero)
+   purely axial vacuum (h = w = 0): [{lambda = 3/4*(Mp^4+2*Mp^2*g3+g3^2)/Mp^2/g1, s = RootOf(2*_Z^2*g1+Mp^2+g3)}]
+   mixed: (3.13) with s^2 from (3.14): -16*g1*h^2*w+64*g1*w^3-4*Mp^2*h-8*Mp^2*w-g3*h-11*g3*w = 0
+                                   found := 0
+
+                               lammin := infinity
+
+                              lammax := -infinity
+
+   g1 = 7/3, g3 = 5/7: 8 points with s^2 > 0 on the mixed curve, lambda in [.4230093680, .5196475038]
+                                   found := 0
+
+                               lammin := infinity
+
+                              lammax := -infinity
+
+   g1 = 7/3, g3 = 3: 22 points with s^2 > 0 on the mixed curve, lambda in [.9449832855, 1.264839994]
+                                   found := 0
+
+                               lammin := infinity
+
+                              lammax := -infinity
+
+   g1 = 1, g3 = 1/2: 10 points with s^2 > 0 on the mixed curve, lambda in [.9147442425, 1.112181570]
+                                   found := 0
+
+                               lammin := infinity
+
+                              lammax := -infinity
+
+   g1 = 1, g3 = 10: 60 points with s^2 > 0 on the mixed curve, lambda in [8.247942450, 9.162384555]
+
+7. Sample couplings: H = 0.9129, Hw_B = 0.2224, Hw_A = -1.1354, H - Hw: 0.6905, 2.0483
+   lambda_c = 0.3788, lambda_kappa = 0.4465, lambda_0 = 0.6429

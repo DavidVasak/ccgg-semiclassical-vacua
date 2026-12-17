@@ -1,0 +1,1063 @@
+%=====================================================================
+\section{Action and field equations}
+\label{sec:method}
+
+This section collects the field theory that the rest of the paper uses. We state
+the action with matter, derive the field equations for general torsion, and
+identify their structure. Sec.~\ref{sec:vacuumgeneric} asks which vacuum states
+the equations admit before any symmetry is imposed, and
+Secs.~\ref{sec:where} and \ref{sec:reduction} set up the search for the vacuum.
+
+\subsection{Fields, connection and densities}
+\label{sec:fields}
+
+The independent fields are the vierbein $e^i{}_\mu$ and the
+spin connection $\omega^i{}_{j\mu}$, the gauge field of the Lorentz group. Its
+first index is lowered with the Minkowski metric, $\omega_{ij\mu} =
+\eta_{ik}\,\omega^k{}_{j\mu}$, and with both Lorentz indices down it is
+antisymmetric, $\omega_{ij\mu} = -\omega_{ji\mu}$, since the generators of the
+Lorentz group are antisymmetric in this form. The respective field strengths are the torsion
+and the Riemann-Cartan curvature,
+\begin{align}
+  S^i{}_{\mu\nu} &= \tfrac12\left(\partial_\nu e^i{}_\mu - \partial_\mu e^i{}_\nu
+  + \omega^i{}_{j\nu}e^j{}_\mu - \omega^i{}_{j\mu}e^j{}_\nu\right) , \label{eq:Sdef}\\
+  R^i{}_{j\mu\nu} &= \partial_\mu\omega^i{}_{j\nu} - \partial_\nu\omega^i{}_{j\mu}
+  + \omega^i{}_{n\mu}\omega^n{}_{j\nu} - \omega^i{}_{n\nu}\omega^n{}_{j\mu} . \label{eq:Rdef}
+\end{align}
+The determinant $\varepsilon = \det e^i{}_\mu = \sqrt{-g}$ is the volume element.
+A tilde marks a density of weight one, $\tilde A = \varepsilon A$.
+
+The affine connection $\gamma^\lambda{}_{\mu\nu}$ is defined by the vierbein
+postulate
+\begin{equation}
+  \partial_\nu e^i{}_\mu + \omega^i{}_{j\nu}e^j{}_\mu - \gamma^\lambda{}_{\mu\nu}e^i{}_\lambda = 0 ,
+  \label{eq:postulate}
+\end{equation}
+i.e.\ $\gamma^\lambda{}_{\mu\nu} = e_i{}^\lambda(\partial_\nu e^i{}_\mu
++ \omega^i{}_{j\nu}e^j{}_\mu)$, with the derivative index in the last position.
+The covariant derivative $\DD_\nu$ acts with $\omega$ on Lorentz indices and
+with $\gamma$ on coordinate indices. By construction it annihilates the vierbein,
+$\DD_\nu e^i{}_\mu = 0$, and, since $\omega$ is antisymmetric, also the metric.
+Lorentz and coordinate indices are therefore converted into each other with the
+vierbein under $\DD$. The Levi-Civita derivative is denoted by
+$\mathring\nabla$. Comparison with \eq{eq:Sdef} gives
+$S^i{}_{\mu\nu} = e^i{}_\lambda S^\lambda{}_{\mu\nu}$ with
+$S^\lambda{}_{\mu\nu} = \gamma^\lambda{}_{[\mu\nu]}$. The torsion decomposes
+into a vector, an axial and a tensor part,
+\begin{equation}
+  S_{\lambda\mu\nu} = \tfrac13\left(g_{\lambda\nu}v_\mu - g_{\lambda\mu}v_\nu\right)
+  + \epsilon_{\lambda\mu\nu\sigma}\,s^\sigma + t_{\lambda\mu\nu} ,
+  \qquad
+  v_\mu = S^\lambda{}_{\mu\lambda} , \quad
+  s^\sigma = \tfrac16\,\epsilon^{\sigma\lambda\mu\nu}S_{\lambda\mu\nu} ,
+  \label{eq:decomp}
+\end{equation}
+where $\epsilon_{\lambda\mu\nu\sigma}$ is the Levi-Civita tensor with
+$\epsilon_{0123} = \varepsilon$, and $t_{\lambda\mu\nu}$ is traceless and has no
+totally antisymmetric part.
+
+\paragraph{Divergence of densities.} The variation of the action produces
+divergences $\partial_\mu\tilde V^\mu$ of densities. To express them by the
+covariant derivative we need the derivative of the volume element. The trace of
+the vierbein postulate gives $e_i{}^\lambda\partial_\mu e^i{}_\lambda
+= \gamma^\lambda{}_{\lambda\mu}$, since $\omega^i{}_{i\mu} = 0$. With Jacobi's
+formula $\partial_\mu\varepsilon = \varepsilon\,e_i{}^\lambda\partial_\mu e^i{}_\lambda$
+this is
+\begin{equation}
+  \partial_\mu\varepsilon = \varepsilon\,\gamma^\lambda{}_{\lambda\mu} .
+  \label{eq:deps}
+\end{equation}
+We start from the tensor $V^\nu = \tilde V^\nu/\varepsilon$,
+\begin{equation}
+  \partial_\mu V^\nu = \partial_\mu\!\left(\frac{\tilde V^\nu}{\varepsilon}\right)
+  = \frac{1}{\varepsilon}\left(\partial_\mu\tilde V^\nu
+  - \gamma^\lambda{}_{\lambda\mu}\tilde V^\nu\right) ,
+\end{equation}
+and add $\gamma^\nu{}_{\lambda\mu}V^\lambda$ on both sides,
+\begin{equation}
+  \DD_\mu V^\nu = \frac{1}{\varepsilon}\left(\partial_\mu\tilde V^\nu
+  + \gamma^\nu{}_{\lambda\mu}\tilde V^\lambda - \gamma^\lambda{}_{\lambda\mu}\tilde V^\nu\right) .
+\end{equation}
+The bracket is the covariant derivative of the density $\tilde V^\nu$.
+Contracting $\mu$ with $\nu$, the two traces of $\gamma$ differ by the torsion,
+$\gamma^\mu{}_{\lambda\mu} - \gamma^\mu{}_{\mu\lambda} = 2S^\mu{}_{\lambda\mu} = 2v_\lambda$,
+and
+\begin{equation}
+  \frac{1}{\varepsilon}\,\partial_\mu\tilde V^\mu = \left(\DD_\mu - 2v_\mu\right)V^\mu .
+  \label{eq:divV}
+\end{equation}
+For an antisymmetric tensor $X^{\mu\nu} = \tilde X^{\mu\nu}/\varepsilon$ the
+covariant divergence contains in addition $\gamma^\nu{}_{\lambda\mu}X^{\mu\lambda}$.
+Only the antisymmetric part of $\gamma$ contributes, and
+$\gamma^\nu{}_{\lambda\mu}X^{\mu\lambda} = -S^\nu{}_{\lambda\mu}X^{\lambda\mu}$.
+Hence
+\begin{equation}
+  \frac{1}{\varepsilon}\,\partial_\mu\tilde X^{\mu\nu}
+  = \left(\DD_\mu - 2v_\mu\right)X^{\mu\nu} + S^\nu{}_{\lambda\mu}X^{\lambda\mu} .
+  \label{eq:divX}
+\end{equation}
+For a divergence on the second index the sign of the last term is reversed. If
+$V$ or $X$ carry Lorentz indices, $\DD$ contains the spin-connection terms, and
+the same terms appear on the left-hand side, e.g.\
+$\varepsilon^{-1}(\partial_\mu\tilde V_k{}^\mu - \omega^i{}_{k\mu}\tilde V_i{}^\mu)
+= (\DD_\mu - 2v_\mu)V_k{}^\mu$. The torsion terms arise because the
+antisymmetric part of $\gamma$ does not drop out of a divergence. Without torsion
+the right-hand sides are Levi-Civita divergences. A consequence of
+\eq{eq:divV} is the rule for integration by parts,
+\begin{equation}
+  \varepsilon\,U^\mu\DD_\mu Y = \partial_\mu\left(\varepsilon\,U^\mu Y\right)
+  - \varepsilon\,Y\left(\DD_\mu - 2v_\mu\right)U^\mu ,
+  \label{eq:parts}
+\end{equation}
+where $U^\mu$ and $Y$ may carry further indices, Lorentz or coordinate, which
+are contracted between $U^\mu$ and $Y$, so that $U^\mu Y$ is a vector field.
+
+\subsection{Action}
+\label{sec:action}
+
+The gravitational Hamiltonian density of CCGG is \cite{Overview}
+\begin{equation}
+  \tilde{\mathcal{H}}_{\mathrm{Gr}} = \frac{1}{4g_1\varepsilon}\,
+  \tilde q_i{}^{j\alpha\beta}\tilde q_j{}^i{}_{\alpha\beta}
+  + g_2\,\tilde q_i{}^{j\alpha\beta}e^i{}_\alpha e_{j\beta}
+  + \frac{1}{2g_3\varepsilon}\,\tilde k_i{}^{\alpha\beta}\tilde k^i{}_{\alpha\beta} ,
+  \label{eq:H}
+\end{equation}
+where the momentum densities $\tilde q$ and $\tilde k$ are conjugate to the
+connection and to the vierbein, and coordinate indices are moved with
+$g_{\mu\nu}$. The canonical equations relate the momenta to the field strengths,
+\begin{equation}
+  \tilde q_{ij}{}^{\alpha\beta} = \varepsilon\, q_{ij}{}^{\alpha\beta}
+  = \varepsilon\, g_1\left(R_{ij}{}^{\alpha\beta} - \bar R_{ij}{}^{\alpha\beta}\right) ,
+  \qquad
+  \tilde k_i{}^{\alpha\beta} = \varepsilon\, k_i{}^{\alpha\beta} = \varepsilon\, g_3S_i{}^{\alpha\beta} ,
+  \label{eq:momenta}
+\end{equation}
+with the curvature of the maximally symmetric spacetime
+$\bar R_{ij}{}^{\alpha\beta} = -g_2\left(e_i{}^\alpha e_j{}^\beta - e_i{}^\beta e_j{}^\alpha\right)$.
+Eliminating the momenta by these relations (a Legendre transformation, as in
+mechanics) yields the Lagrangian density
+\begin{equation}
+  \tilde{\mathcal{L}}_{\mathrm{Gr}} = \varepsilon\left[-\frac{g_1}{4}
+  \left(R - \bar R\right)_{ij\mu\nu}\left(R - \bar R\right)^{ij\mu\nu}
+  + \frac{g_3}{2}\,S_{\lambda\mu\nu}S^{\lambda\mu\nu}\right] .
+  \label{eq:Lsquare}
+\end{equation}
+Conversely, the derivatives of \eq{eq:Lsquare} with respect to the curvature and
+to the torsion are proportional to $R - \bar R$ and to $S$, i.e.\ to the momenta
+(\ref{eq:momenta}), with constant factors fixed by the conventions of
+Ref.~\cite{Overview}. To see what \eq{eq:Lsquare} contains, we expand the square. With
+$R = e_i{}^\mu e^{j\nu}R^i{}_{j\mu\nu}$ the cross term is
+$R_{ij\mu\nu}\bar R^{ij\mu\nu} = -g_2R_{ij\mu\nu}(e^{i\mu}e^{j\nu} - e^{i\nu}e^{j\mu})
+= -2g_2R$, and the square of $\bar R$ is a constant,
+$\bar R_{ij\mu\nu}\bar R^{ij\mu\nu} = g_2^2\cdot 2\,(4\cdot4 - 4) = 24\,g_2^2$. Hence
+\begin{align}
+  \mathcal{S} &= \int\mathrm{d}^4x\left(\tilde{\mathcal{L}}_{\mathrm{Gr}}
+  + \tilde{\mathcal{L}}_{\mathrm{m}}\right) , \nonumber\\
+  \tilde{\mathcal{L}}_{\mathrm{Gr}} &= \varepsilon\left[-\frac{g_1}{4}\,R_{ij\mu\nu}R^{ij\mu\nu}
+  - \frac{\Mp^2}{2}\left(R + 2\lambda_0\right)
+  + \frac{g_3}{2}\,S_{\lambda\mu\nu}S^{\lambda\mu\nu}\right] ,
+  \label{eq:L}
+\end{align}
+with
+\begin{equation}
+  \Mp^2 := 2g_1g_2 = \frac{1}{8\pi G} , \qquad \lambda_0 = 3g_2 = \frac{3\Mp^2}{2g_1} .
+  \label{eq:Mpl0}
+\end{equation}
+The cross term of the square is thus the Einstein-Hilbert term, and Newton's
+constant is not an independent coupling but the product of $g_1$ and $g_2$. The
+square of $\bar R$ is a cosmological term. The curvature $\bar R$ of
+\eq{eq:momenta} belongs to a maximally symmetric spacetime with
+$\bar R_{\mu\nu} = -3g_2\,g_{\mu\nu}$. With the sign conventions stated in the
+introduction, $g_2 > 0$ therefore corresponds to de Sitter
+space.\footnote{Ref.~\cite{Overview} labels the maximally symmetric state with
+$g_2 < 0$ as de Sitter. With its own definitions of the curvature and of the
+ground state, $\bar R_{\mu\nu} = -3g_2\,g_{\mu\nu}$, de Sitter space corresponds
+to $g_2 > 0$ in the signature $(+---)$, and to $g_2 < 0$ in the signature
+$(-+++)$ of Ref.~\cite{vandeVenn2023}.}
+
+The three terms of \eq{eq:L} have a simple meaning. The Einstein-Cartan term
+$-\frac{\Mp^2}{2}R$ alone would make the torsion an algebraic function of the
+spin density of matter, so that it vanishes in vacuum. The quadratic curvature
+term, with the dimensionless coupling $g_1$, contains the squares of the first
+derivatives of the connection and turns the connection into a dynamical field.
+The torsion term, with the coupling $g_3$ of dimension mass squared, contains
+the squares of the first derivatives of the vierbein, since the torsion does.
+Together they let torsion propagate. The couplings $g_1$ and $g_3$ also fix the
+masses of the torsion modes, as we shall see in Sec.~\ref{sec:stability}.
+
+The matter Lagrangian
+$\tilde{\mathcal{L}}_{\mathrm{m}} = \varepsilon\,\mathcal{L}_{\mathrm{m}}(\psi,\partial\psi,e,\omega)$
+is a Lorentz scalar density and invariant under diffeomorphisms. At fixed matter fields,
+its variation with respect to the vierbein defines the metric stress-energy
+tensor $T_{k}{}^\rho$ of matter, and its variation with respect to the connection
+the spin density $\Sigma_{ij}{}^\nu = -\Sigma_{ji}{}^\nu$,
+\begin{equation}
+  \delta\tilde{\mathcal{L}}_{\mathrm{m}} = -\varepsilon\left(T_{k}{}^\rho\,\delta e^k{}_\rho
+  + \Sigma_{ij}{}^\nu\,\delta\omega^{ij}{}_\nu\right) + \partial_\mu(\dots) .
+  \label{eq:sources}
+\end{equation}
+For a scalar field, $T_{k}{}^\rho = \partial^\rho\varphi\,\partial_k\varphi
+- e_k{}^\rho\mathcal{L}_{\mathrm{m}}$ with a positive energy density, and
+$\Sigma = 0$.  For a Dirac field the
+spin density is totally antisymmetric and couples to the axial torsion only.
+Since the connection is held fixed in the variation, $T$ is not symmetric for
+matter with spin. Its antisymmetric part is fixed by the spin density,
+\eq{eq:BR} below. In the literature on Poincar\'e gauge theory the same tensor is
+also called canonical, because on shell it coincides with the Noether current of
+translations \cite{Hehl1976}.
+
+\subsection{Field equations}
+\label{sec:fieldeqs}
+
+The variation of $\mathcal{S}$ with respect to the vierbein at fixed connection,
+and with respect to the connection at fixed vierbein, is carried out in
+Appendix~\ref{app:variation}. It gives density equations, which we divide by
+$\varepsilon$ and convert with Eqs.~(\ref{eq:divV}) and (\ref{eq:divX}). The
+vierbein equation reads
+\begin{align}
+  E_k{}^\rho :=\;
+  &g_1\left(R^{ij\rho\nu}R_{ijk\nu} - \tfrac14 e_k{}^\rho R^{ij\mu\nu}R_{ij\mu\nu}\right)
+  + \Mp^2\left(R^\rho{}_k - \tfrac12 e_k{}^\rho R - \lambda_0\,e_k{}^\rho\right)
+  \nonumber\\
+  &- 2g_3\left(S_i{}^{\rho\nu}S^i{}_{k\nu} - \tfrac14 e_k{}^\rho S_{i\mu\nu}S^{i\mu\nu}\right)
+  + g_3\,S^\rho{}_{\lambda\nu}S_k{}^{\lambda\nu}
+  - g_3\left(\DD_\nu - 2v_\nu\right)S_k{}^{\rho\nu} = T_{k}{}^\rho ,
+  \label{eq:V}
+\end{align}
+with the Ricci tensor $R^\rho{}_k = e_i{}^\rho R^{ij}{}_{\mu\nu}e_k{}^\mu e_j{}^\nu$.
+With both indices as coordinate indices, $R_{\rho\sigma} = g_{\rho\alpha}e^k{}_\sigma R^\alpha{}_k$,
+it is not symmetric if the connection has torsion. \eq{eq:V} is an extended
+Einstein equation. Its second term is the Einstein tensor of the Riemann-Cartan
+connection with the cosmological term $\lambda_0$, and for $g_1 = g_3 = 0$ and
+vanishing torsion the equation reduces to Einstein's equation. The first term is
+the stress-energy of the curvature-squared term, which has the form of the
+stress-energy tensor of a Yang-Mills field with the Lorentz group as gauge
+group, and the remaining terms are the stress-energy of the torsion.
+
+\medskip
+A vacuum energy density of matter, $\mathcal{L}_{\mathrm{m}} = -\theta_{\mathrm{vac}}$,
+gives $T_{k}{}^\rho = \theta_{\mathrm{vac}}\,e_k{}^\rho$, since
+$\delta\varepsilon = \varepsilon\,e_k{}^\rho\delta e^k{}_\rho$ by Jacobi's formula. It
+has the same form as the term $-\Mp^2\lambda_0e_k{}^\rho$ of the vierbein
+equation (\ref{eq:V}), and moved to the left-hand side it combines with it to
+the effective constant
+\begin{equation}
+  \lambda = \lambda_0 + \frac{\theta_{\mathrm{vac}}}{\Mp^2} .
+  \label{eq:lambdaeff}
+\end{equation}
+In the analyses of Secs.~\ref{sec:cosmo} to \ref{sec:static} all other sources
+vanish and $\lambda$ is a free parameter. Empty spacetime has $\lambda = \lambda_0$.
+Minkowski spacetime, i.e.\ flat spacetime without torsion, solves the equations
+only for $\lambda = 0$, i.e.\ for $\theta_{\mathrm{vac}} = -\Mp^2\lambda_0$. The
+converse does not hold. We shall find that for $\lambda = 0$ the equations also
+admit expanding states with torsion.
+
+The connection equation reads
+\begin{align}
+  P_{ij}{}^\nu :=\;
+  &g_1\left[\left(\DD_\mu - 2v_\mu\right)R_{ij}{}^{\mu\nu}
+  + S^\nu{}_{\lambda\mu}R_{ij}{}^{\lambda\mu}\right]
+  + \Mp^2\left(S^\nu{}_{ij} + e_i{}^\nu v_j - e_j{}^\nu v_i\right)
+  + g_3\,S_{[ij]}{}^\nu = \Sigma_{ij}{}^\nu ,
+  \label{eq:C}
+\end{align}
+where $S_{ij}{}^\nu = e_j{}^\mu S_{i\mu}{}^\nu = S_i{}^{\mu\nu}e_{j\mu}$ is the
+torsion (\ref{eq:Sdef}) with its first coordinate index converted into the Lorentz
+index $j$ by the vierbein. It thus carries the two Lorentz indices of the
+connection, like every term of \eq{eq:C}. The last two terms of the vierbein equation
+(\ref{eq:V}) and the torsion term in the bracket of the connection equation
+(\ref{eq:C}) are the conversion terms of Eqs.~(\ref{eq:divV}) and
+(\ref{eq:divX}). $ P_{ij}{}^\nu$ is antisymmetric in the Lorentz indices.
+
+Eqs.~(\ref{eq:V}) and (\ref{eq:C}), and the identities derived from them in
+this section, were also checked by computer algebra on explicit field
+configurations (Appendix~\ref{app:checks}).
+
+\paragraph{Energy-momentum and spin of spacetime.} The left-hand sides define two
+tensors of the gravitational field itself,
+\begin{equation}
+  \Theta_k{}^\rho := -E_k{}^\rho , \qquad \tau_{ij}{}^\nu := -P_{ij}{}^\nu .
+  \label{eq:Thetatau}
+\end{equation}
+$\Theta$ is the metric energy-momentum tensor of spacetime, also called its
+strain-energy tensor, and $\tau$ its spin density. The field equations
+(\ref{eq:V}) and (\ref{eq:C}) then become the balance conditions
+$\Theta_{k}{}^\rho + T_{k}{}^\rho = 0$ and $\tau_{ij}{}^\nu + \Sigma_{ij}{}^\nu = 0$
+\cite{Overview}. The total energy-momentum and the total spin density of
+spacetime and matter vanish.
+
+\paragraph{Momentum form.} Expressed by the momenta (\ref{eq:momenta}), the
+equations simplify (Appendix~\ref{app:momentumform}),
+\begin{align}
+  E_k{}^\rho &=
+  \frac{1}{g_1}\left(q^{ij\rho\nu}q_{ijk\nu} - \tfrac14 e_k{}^\rho q^{ij\mu\nu}q_{ij\mu\nu}\right)
+  - 2g_2\,q_{kj}{}^{\rho\nu}e^j{}_\nu
+  \nonumber\\
+  &\quad - \frac{2}{g_3}\left(k_i{}^{\rho\nu}k^i{}_{k\nu} - \tfrac14 e_k{}^\rho k_{i\mu\nu}k^{i\mu\nu}\right)
+  - J_k{}^\rho = T_{k}{}^\rho ,
+  \label{eq:Vq}\\
+  P_{ij}{}^\nu &= \left(\DD_\mu - 2v_\mu\right)q_{ij}{}^{\mu\nu}
+  + S^\nu{}_{\lambda\mu}q_{ij}{}^{\lambda\mu} + k_{[ij]}{}^\nu = \Sigma_{ij}{}^\nu ,
+  \label{eq:Cq}
+\end{align}
+with the divergence of the vierbein momentum
+\begin{equation}
+  J_k{}^\rho = \left(\DD_\nu - 2v_\nu\right)k_k{}^{\rho\nu}
+  - S^\rho{}_{\lambda\nu}k_k{}^{\lambda\nu} .
+  \label{eq:J}
+\end{equation}
+The Einstein-Cartan term of the connection equation (\ref{eq:C}) is absorbed into
+the divergence of the momentum $q = g_1(R - \bar R)$. To see this, consider the
+part $-g_1\bar R$ of $q$ in \eq{eq:Cq}. Since $\bar R_{ij}{}^{\mu\nu} =
+-g_2(e_i{}^\mu e_j{}^\nu - e_i{}^\nu e_j{}^\mu)$ is built from the vierbein alone,
+and $\DD$ annihilates the vierbein, $\DD_\mu\bar R_{ij}{}^{\mu\nu} = 0$. Only the
+two torsion terms of the divergence act on $\bar R$,
+\begin{equation}
+  -g_1\left[-2v_\mu\bar R_{ij}{}^{\mu\nu} + S^\nu{}_{\lambda\mu}\bar R_{ij}{}^{\lambda\mu}\right]
+  = -2g_1g_2\left[v_ie_j{}^\nu - v_je_i{}^\nu - S^\nu{}_{ij}\right]
+  = \Mp^2\left(S^\nu{}_{ij} + e_i{}^\nu v_j - e_j{}^\nu v_i\right) ,
+\end{equation}
+with $S^\nu{}_{ij} = S^\nu{}_{\lambda\mu}e_i{}^\lambda e_j{}^\mu$, which is the
+Einstein-Cartan term of \eq{eq:C}. In the same way the terms of the vierbein
+equation that contain $\bar R$ twice or once combine with the Einstein term into
+the form (\ref{eq:Vq}), and the constant terms cancel because $\lambda_0 = 3g_2$
+(Appendix~\ref{app:momentumform}). By Eqs.~(\ref{eq:divV}) and
+(\ref{eq:divX}) the divergences in Eqs.~(\ref{eq:Vq}) and (\ref{eq:Cq}) are
+$\varepsilon^{-1}$ times the partial divergences of the momentum densities
+$\tilde k$ and $\tilde q$, with spin-connection terms for their Lorentz indices.
+In this form each equation states that the divergence of a momentum density is
+balanced by terms algebraic in the momenta and by the matter source. We need
+the momentum form for the structure of the equations (Sec.~\ref{sec:evolution})
+and for the state of vanishing momenta (Sec.~\ref{sec:vacuumgeneric}).
+
+\subsection{Symmetric and antisymmetric parts, Noether identities}
+\label{sec:identities}
+
+\paragraph{Symmetric part.} With both indices converted to coordinate indices,
+$E_{\sigma\rho} = e^k{}_\sigma g_{\rho\alpha}E_k{}^\alpha$, the vierbein equation
+(\ref{eq:V}) splits into a symmetric and an antisymmetric part. A term of the
+form $M_{\sigma A}M_\rho{}^A$, summed over a collective index $A$, is symmetric
+in $\sigma$ and $\rho$. This applies to the quadratic curvature term, with
+$A = (ij\nu)$, and to the two torsion terms quadratic in $S$, with $A = (i\nu)$
+and $A = (\lambda\nu)$. The symmetric part of \eq{eq:V} is therefore
+\begin{align}
+  E_{(\sigma\rho)} =\;
+  &g_1\left(R^{ij}{}_{\sigma\nu}R_{ij\rho}{}^{\nu} - \tfrac14 g_{\sigma\rho}R^{ij\mu\nu}R_{ij\mu\nu}\right)
+  + \Mp^2\left(R_{(\sigma\rho)} - \tfrac12 g_{\sigma\rho}R - \lambda_0\,g_{\sigma\rho}\right)
+  \nonumber\\
+  &- 2g_3\left(S^\lambda{}_{\sigma\nu}S_{\lambda\rho}{}^{\nu} - \tfrac14 g_{\sigma\rho}S_{\lambda\mu\nu}S^{\lambda\mu\nu}\right)
+  + g_3\,S_{\sigma\lambda\nu}S_\rho{}^{\lambda\nu}
+  - g_3\left(\DD_\nu - 2v_\nu\right)S_{(\sigma\rho)}{}^\nu = T_{(\sigma\rho)} ,
+  \label{eq:Vsym}
+\end{align}
+where in
+$S_{\sigma\rho}{}^\nu = \eta_{km}e^m{}_\sigma g^{\mu\nu}S^k{}_{\rho\mu}$ the first
+index stems from the Lorentz index of the torsion. It is the symmetric Einstein
+equation of the theory. In the momentum form the terms quadratic in $q$ and $k$
+are symmetric in the same way, and the equation reads
+\begin{equation}
+  E_{(\sigma\rho)} = \frac{1}{g_1}\left(q^{ij}{}_{\sigma\nu}q_{ij\rho}{}^{\nu}
+  - \tfrac14 g_{\sigma\rho}q^2\right) - 2g_2Q_{(\sigma\rho)}
+  - \frac{2}{g_3}\left(k^{\lambda}{}_{\sigma\nu}k_{\lambda\rho}{}^{\nu}
+  - \tfrac14 g_{\sigma\rho}k^2\right) - J_{(\sigma\rho)} ,
+  \label{eq:Vsymq}
+\end{equation}
+with
+$Q_{\sigma\rho} = q_{\sigma\lambda\rho}{}^\lambda$ and
+$J_{\sigma\rho} = e^k{}_\sigma g_{\rho\alpha}J_k{}^\alpha$.
+
+\paragraph{Antisymmetric part.} Only the Ricci tensor and the divergence term of
+the vierbein equation (\ref{eq:V}) have antisymmetric parts,
+\begin{equation}
+  E_{[\sigma\rho]} = \Mp^2R_{[\rho\sigma]}
+  - g_3\left(\DD_\nu - 2v_\nu\right)S_{[\sigma\rho]}{}^\nu = T_{[\sigma\rho]} ,
+\end{equation}
+with $S_{\sigma\rho}{}^\nu$ as above. The
+antisymmetric part of the Ricci tensor is fixed by the torsion. Contracting the
+first Bianchi identity of the Riemann-Cartan connection (Appendix~\ref{app:ricci})
+gives
+\begin{equation}
+  R_{[\rho\sigma]} \equiv \left(\DD_\nu - 2v_\nu\right)S^\nu{}_{\rho\sigma}
+  + \DD_\rho v_\sigma - \DD_\sigma v_\rho .
+  \label{eq:Ricanti}
+\end{equation}
+The antisymmetric part of the vierbein equation (\ref{eq:V}) is thus a first-order equation
+for the torsion,
+\begin{equation}
+  E_{[\sigma\rho]} = \Mp^2\left[\left(\DD_\nu - 2v_\nu\right)S^\nu{}_{\rho\sigma}
+  + \DD_\rho v_\sigma - \DD_\sigma v_\rho\right]
+  - g_3\left(\DD_\nu - 2v_\nu\right)S_{[\sigma\rho]}{}^\nu = T_{[\sigma\rho]} .
+  \label{eq:Vanti}
+\end{equation}
+In the momentum form it reads
+$E_{[\sigma\rho]} = -2g_2Q_{[\sigma\rho]} - J_{[\sigma\rho]}$. (For totally
+antisymmetric torsion $v = 0$ and $S_{[\sigma\rho]}{}^\nu = -S^\nu{}_{\rho\sigma}$,
+and \eq{eq:Vanti} becomes
+$(\Mp^2 + g_3)\DD_\nu S^\nu{}_{\rho\sigma} = T_{[\sigma\rho]}$.)
+
+\paragraph{Noether identities.} The invariance of
+$\tilde{\mathcal{L}}_{\mathrm{Gr}}$ under local Lorentz transformations and under
+diffeomorphisms implies two identities that hold for arbitrary fields
+(Appendix~\ref{app:noether}). In the identities and balance laws of this
+subsection we write all tensors with coordinate indices, converting Lorentz indices with the vierbein, e.g.\
+$P_{\sigma\rho}{}^\nu = e^i{}_\sigma e^j{}_\rho P_{ij}{}^\nu$ and
+$R^{\lambda\kappa}{}_{\nu\mu} = e_i{}^\lambda e_j{}^\kappa R^{ij}{}_{\nu\mu}$. Since
+$\DD$ annihilates the vierbein, the conversion commutes with the derivatives, and
+\begin{align}
+  \left(\DD_\nu - 2v_\nu\right)P_{\sigma\rho}{}^\nu + E_{[\sigma\rho]} &\equiv 0 ,
+  \label{eq:NL}\\
+  \left(\DD_\mu - 2v_\mu\right)E_\nu{}^\mu
+  - 2E_\lambda{}^\mu S^\lambda{}_{\mu\nu} - P_{\lambda\kappa}{}^\mu R^{\lambda\kappa}{}_{\nu\mu} &\equiv 0 .
+  \label{eq:ND}
+\end{align}
+Since
+the matter Lagrangian is invariant under the same transformations, it obeys the
+same identities with $E \to -T$ and $P \to -\Sigma$ once the matter
+equations hold. We draw two consequences.
+
+\paragraph{The antisymmetric part is not independent.} By \eq{eq:NL} the
+antisymmetric part (\ref{eq:Vanti}) of the vierbein equation is minus the
+divergence of the connection equation (\ref{eq:C}). ``On shell'', i.e.\ with the connection equation
+holding, \eq{eq:Vanti} is equivalent to
+\begin{equation}
+  \left(\DD_\nu - 2v_\nu\right)\Sigma_{\sigma\rho}{}^\nu + T_{[\sigma\rho]} = 0 ,
+  \label{eq:BR}
+\end{equation}
+which the matter fields satisfy by their own field equations. In vacuum it
+holds identically. The independent gravitational field equations are therefore
+the connection equation (\ref{eq:C}) and the symmetric part (\ref{eq:Vsym}) of
+the vierbein equation. The meaning of \eq{eq:BR} is seen in special relativity.
+In Cartesian coordinates without torsion and curvature it reads
+$\partial_\nu\Sigma_{\sigma\rho}{}^\nu = -T_{[\sigma\rho]}$, and the identity (\ref{eq:ND})
+gives $\partial_\nu T_{\rho}{}^\nu = 0$. With $x_\sigma = \eta_{\sigma\mu}x^\mu$ one has
+$\partial_\nu(x_{[\sigma}T_{\rho]}{}^\nu) = -T_{[\sigma\rho]}$, so that \eq{eq:BR} is
+equivalent to the conservation law
+\begin{equation}
+  \partial_\nu\left(\Sigma_{\sigma\rho}{}^\nu - x_{[\sigma}T_{\rho]}{}^\nu\right) = 0 .
+\end{equation}
+The conserved current is the sum of the spin current $\Sigma_{\sigma\rho}{}^\nu$ and the
+orbital angular-momentum current $-x_{[\sigma}T_{\rho]}{}^\nu$, whose sign and
+factor follow from our normalisation of $\Sigma$. \eq{eq:BR} is therefore the
+balance of the total angular momentum. The antisymmetric part $T_{[\sigma\rho]}$ is
+not itself an angular momentum. It is the torque density by which matter
+exchanges orbital and spin angular momentum. The same relation underlies the
+Belinfante-Rosenfeld construction \cite{Belinfante1940,Rosenfeld1940,Hehl1976}.
+Since $T_{[\sigma\rho]}$ is the divergence of the spin density, a divergence built
+from $\Sigma$ can be added to $T$ that removes its antisymmetric part
+without changing the total energy and momentum. The result is the symmetric
+energy-momentum tensor that is the source of the metric in General Relativity.
+In the present theory this construction is not needed. The symmetric part of
+the stress-energy tensor $T$ is the source of the symmetric vierbein equation
+(\ref{eq:Vsym}), as in General Relativity, and \eq{eq:BR} fixes its antisymmetric
+part by the spin density.
+
+\paragraph{Energy-momentum balance.} On shell, i.e.\ with the field equations
+inserted, the identity (\ref{eq:ND}) becomes
+\begin{equation}
+  \left(\DD_\mu - 2v_\mu\right)T_{\nu}{}^\mu
+  = 2T_{\lambda}{}^\mu S^\lambda{}_{\mu\nu} + \Sigma_{\lambda\kappa}{}^\mu R^{\lambda\kappa}{}_{\nu\mu} .
+  \label{eq:EMbalance}
+\end{equation}
+In special relativity, in Cartesian coordinates, it reduces to
+$\partial_\mu T_{\nu}{}^\mu = 0$. Its time component is the conservation of
+energy, its space components the conservation of momentum. Integrated over a
+spatial volume, the change of energy and momentum in the volume equals their
+flux through the surface. In a Riemann-Cartan spacetime the left-hand side of
+\eq{eq:EMbalance} is, by \eq{eq:divV}, the divergence of the energy-momentum
+density $\tilde T_{\nu}{}^\mu$, and the right-hand side is a force density.
+The torsion acts on the energy-momentum and the curvature on the spin. Energy and
+momentum of matter are therefore not conserved but balanced by these forces,
+which is why we call \eq{eq:EMbalance} a balance equation. The term with the spin
+density is a force of the Mathisson-Papapetrou type \cite{Hehl1976}.
+
+\paragraph{Spinless matter does not feel torsion.} For spinless matter,
+$\Sigma = 0$, and \eq{eq:BR} makes $T_{\mu\nu}$ symmetric. To compare the
+covariant derivative $\DD$ with the Levi-Civita derivative $\mathring\nabla$ of
+General Relativity, we define the \emph{contortion} as the difference of the two
+affine connections,
+\begin{equation}
+  K^\lambda{}_{\mu\nu} := \gamma^\lambda{}_{\mu\nu} - \mathring\Gamma^\lambda{}_{\mu\nu} .
+  \label{eq:contortion}
+\end{equation}
+The difference of two connections is a tensor, so $K$ is a tensor. Since the
+Christoffel symbols $\mathring\Gamma$ are symmetric in their lower indices, the
+antisymmetric part of $K$ is the torsion, $K^\lambda{}_{[\mu\nu]} =
+S^\lambda{}_{\mu\nu}$. Since both connections leave the metric unchanged,
+$\partial_\nu g_{\lambda\mu} = \gamma_{\lambda\mu\nu} + \gamma_{\mu\lambda\nu}$ and the same for
+$\mathring\Gamma$, so that $K_{\lambda\mu\nu} = -K_{\mu\lambda\nu}$. These two
+properties fix $K$ in terms of the torsion,
+\begin{equation}
+  K_{\lambda\mu\nu} = S_{\lambda\mu\nu} - S_{\mu\lambda\nu} - S_{\nu\lambda\mu} ,
+  \qquad K^\mu{}_{\lambda\mu} = 2v_\lambda ,
+  \label{eq:Kofs}
+\end{equation}
+as one checks by inserting the right-hand side into the two properties. The
+contortion carries all the information of the torsion, written as a correction
+to the Christoffel symbols.
+
+We now insert $\DD = \mathring\nabla + K$ into the balance equation
+(\ref{eq:EMbalance}) with $\Sigma = 0$. For the mixed tensor $T_\nu{}^\mu$,
+\begin{equation}
+  \DD_\mu T_\nu{}^\mu = \mathring\nabla_\mu T_\nu{}^\mu
+  + K^\mu{}_{\lambda\mu}T_\nu{}^\lambda - K^\lambda{}_{\nu\mu}T_\lambda{}^\mu
+  = \mathring\nabla_\mu T_\nu{}^\mu + 2v_\lambda T_\nu{}^\lambda
+  - K_{\lambda\nu\mu}T^{\lambda\mu} .
+\end{equation}
+The second term cancels $-2v_\mu T_\nu{}^\mu$ on the left-hand side of
+\eq{eq:EMbalance}. In the third term, for symmetric $T^{\lambda\mu}$, the middle
+term of \eq{eq:Kofs} drops out, being antisymmetric in $\lambda$ and $\mu$, and the
+other two give $K_{\lambda\nu\mu}T^{\lambda\mu} = -2S_{\lambda\mu\nu}T^{\lambda\mu}$.
+This is exactly minus the torsion force $2T_\lambda{}^\mu S^\lambda{}_{\mu\nu}$ on the
+right-hand side. What is left is
+\begin{equation}
+  \mathring\nabla_\mu T_{\nu}{}^\mu = 0 ,
+  \label{eq:spinless}
+\end{equation}
+the covariant conservation law of General Relativity, with or without torsion
+\cite{Hehl1976,YasskinStoeger1980}.
+
+\paragraph{Spinless bodies move on geodesics of the metric.} Consider a cloud of
+spinless dust, $T^{\mu\nu} = \rho u^\mu u^\nu$ with density $\rho$ and four-velocity
+$u^\mu$, $u_\mu u^\mu = 1$. \eq{eq:spinless} reads
+$u^\nu\mathring\nabla_\mu(\rho u^\mu) + \rho u^\mu\mathring\nabla_\mu u^\nu = 0$.
+Contracted with $u_\nu$, and with $u_\nu\mathring\nabla_\mu u^\nu =
+\frac12\partial_\mu(u_\nu u^\nu) = 0$, the first term gives
+$\mathring\nabla_\mu(\rho u^\mu) = 0$, the conservation of the number of
+particles. The remainder is
+\begin{equation}
+  u^\mu\mathring\nabla_\mu u^\nu = 0 ,
+\end{equation}
+the geodesic equation of the metric. Each grain of dust, and by the same
+argument applied to its centre of mass, every small body of spinless matter,
+moves on a geodesic of the metric, not on an autoparallel of the connection
+$\gamma$. Torsion acts on such matter only indirectly, through the metric that it
+helps to shape.
+
+\subsection{Evolution equations and constraints}
+\label{sec:evolution}
+
+The separation of the field equations into evolution equations and constraints
+can be made covariant. We introduce a foliation of spacetime by spacelike
+hypersurfaces $t = \mathrm{const}$ with the unit normal
+$n_\mu = N\partial_\mu t$, $N > 0$, and a time vector field $t^\mu$ with
+$t^\mu\partial_\mu t = 1$. In adapted coordinates, $x^0 = t$, the normal is
+proportional to $\delta^0_\mu$ and $t^\mu = \delta^\mu_0$. We assume
+$g_1g_3 \neq 0$.
+
+\paragraph{Structure.} In the momentum form each field equation consists of the
+divergence of a momentum density, antisymmetric in its two coordinate indices,
+and of terms without derivatives of the momenta. By Eqs.~(\ref{eq:divV}) and
+(\ref{eq:divX}) the divergences are $\varepsilon^{-1}\partial_\nu\tilde k_k{}^{\rho\nu}$
+and $\varepsilon^{-1}\partial_\mu\tilde q_{ij}{}^{\mu\nu}$, up to terms without
+derivatives of the momenta. For an antisymmetric density $\tilde M^{\rho\nu}$,
+\begin{equation}
+  n_\rho\,\partial_\nu\tilde M^{\rho\nu} = \partial_\nu\left(n_\rho\tilde M^{\rho\nu}\right)
+  - \tilde M^{\rho\nu}\partial_\nu n_\rho .
+\end{equation}
+The vector density $n_\rho\tilde M^{\rho\nu}$ is tangent to the hypersurfaces,
+since $n_\nu n_\rho\tilde M^{\rho\nu} = 0$. Its divergence contains only
+derivatives along the hypersurface, and the last term contains no derivative of
+$\tilde M$. The projection of a field equation on the normal therefore contains
+no time derivative of the momenta. The projection on the hypersurface,
+with $h^\sigma{}_\rho = \delta^\sigma_\rho - n^\sigma n_\rho$, contains the time
+derivative of the momentum components $n_\nu\tilde M^{\sigma\nu}$.
+
+\paragraph{Constraints and evolution equations.} Hence the field equations
+separate as follows (Fig.~\ref{fig:structure}).
+\begin{itemize}
+\item \emph{Constraints.} The normal projections $n_\rho E_k{}^\rho$ of the
+  vierbein equation (\ref{eq:V}), four equations, and $n_\nu P_{ij}{}^\nu$ of the
+  connection equation (\ref{eq:C}), six equations. In adapted coordinates the
+  latter read
+  \begin{equation}
+    \partial_a\tilde q_{ij}{}^{a0} - \omega^k{}_{ia}\tilde q_{kj}{}^{a0}
+    - \omega^k{}_{ja}\tilde q_{ik}{}^{a0} + \tilde k_{[ij]}{}^0 = \tilde\Sigma_{ij}{}^0 ,
+    \label{eq:Gauss}
+  \end{equation}
+  with spatial coordinate indices $a = 1,2,3$. In terms of the fields, by the
+  canonical relations (\ref{eq:momenta}),
+  \begin{equation}
+    g_1\left[\partial_a\left(\varepsilon\,\mathcal{E}_{ij}{}^a\right)
+    - \omega^k{}_{ia}\,\varepsilon\,\mathcal{E}_{kj}{}^a
+    - \omega^k{}_{ja}\,\varepsilon\,\mathcal{E}_{ik}{}^a\right]
+    + \varepsilon\,g_3S_{[ij]}{}^0 = \varepsilon\,\Sigma_{ij}{}^0 ,
+    \qquad
+    \mathcal{E}_{ij}{}^a := \left(R - \bar R\right)_{ij}{}^{a0} .
+  \end{equation}
+  The curvature components $R_{ij}{}^{a0}$ contain the time derivatives
+  $\partial_0\omega_{ij}{}^a$. They play the role of the electric field of a gauge
+  theory, with one field $\mathcal{E}_{ij}{}^a$ for each of the six generators
+  $ij$ of the Lorentz group. The equation states that the covariant divergence of
+  this electric field is fixed by the spin density of matter and by the torsion,
+  as Gauss's law $\nabla\cdot\boldsymbol{E} = \rho$ fixes the divergence of the
+  electric field by the charge density. It is the Gauss law of the Lorentz
+  group. The four constraints from the vierbein equation (\ref{eq:V}) are the
+  analogues of the Hamiltonian and momentum constraints of General Relativity.
+\item \emph{Evolution equations.} The projections $h^\sigma{}_\rho E_k{}^\rho$,
+  twelve equations, and $h^\sigma{}_\nu P_{ij}{}^\nu$, eighteen equations. In
+  adapted coordinates they are the components $\rho = b$ and $\nu = b$ with a
+  spatial index $b$. In these components the divergence of the momentum contains
+  the time derivative, for example
+  $\partial_\mu\tilde q_{ij}{}^{\mu b} = \partial_0\tilde q_{ij}{}^{0b}
+  + \partial_a\tilde q_{ij}{}^{ab}$, and in the same way
+  $\partial_\nu\tilde k_k{}^{b\nu}$ contains $\partial_0\tilde k_k{}^{b0}$.
+  Through the canonical relations (\ref{eq:momenta}) the momenta
+  $\tilde q_{ij}{}^{0b} \propto R_{ij}{}^{0b}$ and $\tilde k_k{}^{b0} \propto
+  S_k{}^{b0}$ contain the first time derivatives of $\omega^{ij}{}_b$ and of
+  $e^k{}_b$, by Eqs.~(\ref{eq:Rdef}) and (\ref{eq:Sdef}). The evolution equations
+  are therefore of second order in time for the spatial components of the
+  fields, like Newton's equation of motion.
+\item \emph{Lagrange multipliers.} The components along the time vector,
+  $t^\mu e^k{}_\mu$ and $t^\mu\omega^{ij}{}_\mu$, i.e.\ $e^k{}_0$ and
+  $\omega^{ij}{}_0$ in adapted coordinates, enter the field strengths without
+  time derivatives, because $S^i{}_{\mu\nu}$ and $R^{ij}{}_{\mu\nu}$ are
+  antisymmetric in $\mu$ and $\nu$. The variation of the action with respect to
+  these ten components yields exactly the ten constraints, $E_k{}^0$ and
+  $P_{ij}{}^0$. The multipliers themselves are not determined by the field
+  equations. They are fixed by the choice of the time vector and of the Lorentz
+  frame. The time vector is fixed by the lapse, which says how much proper time
+  passes between neighbouring hypersurfaces, and by the three components of the
+  shift, which say how the spatial coordinates are carried from one hypersurface
+  to the next. A change of lapse and shift is a change of the four coordinates,
+  $t \to \bar t(t, x)$ and $x^a \to \bar x^a(t, x)$, i.e.\ a diffeomorphism, with four free
+  functions. The choice of the Lorentz frame along the time vector, a local boost
+  and rotation, corresponds to the six local Lorentz transformations.
+\end{itemize}
+Why do the constraints not over-determine the evolution? The answer is the same
+as in General Relativity, where it follows from the Bianchi identity. The
+identities (\ref{eq:NL}) and (\ref{eq:ND}) hold for arbitrary fields and contain
+one more derivative than the field equations. By Eqs.~(\ref{eq:divV}) and
+(\ref{eq:divX}) their divergence terms are partial divergences of densities, e.g.\
+$\varepsilon^{-1}\partial_\mu(\varepsilon E_\nu{}^\mu)$ in \eq{eq:ND}. Splitting
+$\mu$ into $0$ and $a$ gives
+\begin{equation}
+  \partial_0\left(\varepsilon E_\nu{}^0\right) = -\partial_a\left(\varepsilon E_\nu{}^a\right)
+  + \left(\text{terms linear in } E \text{ and } P\right) ,
+\end{equation}
+and \eq{eq:NL} gives the same for $P_{ij}{}^0$. The left-hand side is the time
+derivative of a constraint. On the right-hand side stand the evolution equations
+$E_\nu{}^a$ and $P_{ij}{}^a$ and terms proportional to the field equations. If the
+evolution equations hold everywhere, the time derivatives of the constraints are
+linear combinations of the constraints themselves. Constraints that hold at the
+initial time therefore hold at all times. They need to be imposed only once, on
+the initial data. If they are first class, which we have not shown, the 30 components
+$e^k{}_a$ and $\omega^{ij}{}_a$ carry at most 20 propagating degrees of
+freedom. For $g_3 = 0$ the vierbein equation (\ref{eq:V}) contains no derivative of the
+vierbein, and all its components become constraints. For $g_1 = 0$ the connection
+equation is algebraic in the connection, as in Einstein-Cartan theory. The same
+separation applies when the field equations are reduced by a symmetry, with the
+coordinate on which the reduced fields depend in the role of time.
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  bx/.style={draw,rounded corners=2pt,align=center,text width=3.3cm,inner sep=3pt,minimum height=0.95cm},
+  eq/.style={bx,fill=gray!12,text width=4.6cm},
+  cons/.style={bx,fill=cB!10,draw=cB!80!black},
+  evo/.style={bx,fill=cTF!8,draw=cTF!80!black},
+  mul/.style={bx,fill=gray!5,dashed},
+  arr/.style={-{Stealth[length=2mm]},thin}]
+\node[eq] (V) at (-3.6,0) {\textbf{vierbein equation} (\ref{eq:V})\\ $E_k{}^\rho$, 16 components};
+\node[eq] (C) at (3.6,0) {\textbf{connection equation} (\ref{eq:C})\\ $P_{ij}{}^\nu$, 24 components};
+\node[cons] (Vc) at (-5.4,-1.9) {normal part $n_\rho E_k{}^\rho$, 4\\ Hamiltonian and momentum constraints};
+\node[evo] (Ve) at (-1.8,-1.9) {tangential part, 12\\ evolution of $e^k{}_a$};
+\node[cons] (Cc) at (1.8,-1.9) {normal part $n_\nu P_{ij}{}^\nu$, 6\\ Gauss law of the Lorentz group};
+\node[evo] (Ce) at (5.4,-1.9) {tangential part, 18\\ evolution of $\omega^{ij}{}_a$};
+\node[mul,text width=7.5cm] (M) at (0,-3.6) {multipliers $e^k{}_0$ and $\omega^{ij}{}_0$, 10, fixed by the choice of\\ lapse, shift and Lorentz frame, i.e.\ by the gauge};
+\node[bx,fill=cOk!8,draw=cOk!70!black,text width=5.2cm] (S) at (-3.6,1.75) {symmetric part (\ref{eq:Vsym}), 10, independent\\ antisymmetric part (\ref{eq:Vanti}), 6, follows from $P$ by (\ref{eq:NL})};
+\foreach \a/\b in {V/Vc,V/Ve,C/Cc,C/Ce} \draw[arr] (\a.south) -- (\b.north);
+\draw[arr] (V.north) -- (S.south);
+\draw[arr,dashed] (Vc.south) -- (M.north west);
+\draw[arr,dashed] (Cc.south) -- (M.north);
+\end{tikzpicture}
+\caption{Structure of the field equations. In a foliation by hypersurfaces with
+normal $n$, the projections of both equations on $n$ contain no time
+derivatives of the momenta and are constraints (orange). The projections on the
+hypersurfaces evolve the spatial components of vierbein and connection (blue).
+The time components of the fields enter without time derivatives and act as
+Lagrange multipliers whose variation yields the constraints. By the Noether
+identity (\ref{eq:NL}) the antisymmetric part of the vierbein equation is not an
+independent equation. The same structure appears in the reduced equations of
+Secs.~\ref{sec:cosmo} and \ref{sec:static}, with $t$ or $r$ as evolution
+variable.}
+\label{fig:structure}
+\end{figure}
+
+\subsection{Energy-momentum of spacetime and the vacuum}
+\label{sec:vacuumgeneric}
+
+We now ask which vacuum states the field equations admit, before any symmetry
+is imposed. A vacuum has $\Sigma = 0$ and at most a vacuum energy of matter,
+$T_{k}{}^\rho = \theta_{\mathrm{vac}}e_k{}^\rho$. On every solution
+$\Theta_{k}{}^\rho = -\theta_{\mathrm{vac}}e_k{}^\rho$. The metric energy-momentum
+tensor therefore takes the same value on all vacua and cannot distinguish
+between them. We sort the vacua into three classes, which we label by the
+momenta $q$ and $k$ of \eq{eq:momenta}. The classes are a guide to the solutions
+studied in this paper, not a complete classification. They overlap, and a statement
+that a solution does not exist refers to the ansatz and the branches examined.
+Here $k$ is always the torsion momentum,
+$k = g_3S$, never a curvature. When we speak of flat spacetime we always mean
+Minkowski spacetime, i.e.\ vanishing curvature and torsion. Spacetimes whose
+spatial sections are flat but which expand, as in cosmology, are called
+spatially flat.
+
+\paragraph{(i) Vanishing momenta.} $q = 0$ and $k = 0$ solve the connection
+equation (\ref{eq:Cq}) identically and the vierbein equation (\ref{eq:Vq}) for
+$\theta_{\mathrm{vac}} = 0$. The geometry is $S = 0$ and $R = \bar R$, i.e.\
+$R^{ij}{}_{\mu\nu} = -g_2(e^i{}_\mu e^j{}_\nu - e^i{}_\nu e^j{}_\mu)$. This is the
+curvature of a maximally symmetric spacetime with $R_{\mu\nu} = -3g_2\,g_{\mu\nu}$,
+de Sitter spacetime with the curvature radius $1/\sqrt{g_2}$ for $g_2 > 0$ and
+anti-de Sitter spacetime for $g_2 < 0$. This is the ground state of
+Refs.~\cite{AN,Overview}. It exists only for $\theta_{\mathrm{vac}} = 0$.
+
+\paragraph{(ii) Torsion-free vacua.} For $k = 0$ the connection is the
+Levi-Civita connection, $\bar R$ is covariantly constant, and the connection
+equation (\ref{eq:Cq}) becomes $g_1\mathring\nabla_\mu R^\mu{}_{\nu\alpha\beta} = 0$.
+The contracted second Bianchi identity of the Levi-Civita connection,
+$\mathring\nabla_\mu R^\mu{}_{\nu\alpha\beta} = \mathring\nabla_\alpha R_{\nu\beta}
+- \mathring\nabla_\beta R_{\nu\alpha}$, turns this into a condition on the Ricci
+tensor, the Codazzi condition,
+\begin{equation}
+  \mathring\nabla_\alpha R_{\nu\beta} = \mathring\nabla_\beta R_{\nu\alpha} .
+\end{equation}
+It holds in particular for every Einstein space, $R_{\mu\nu} = -\Lambda g_{\mu\nu}$
+with constant $\Lambda$, since then $\mathring\nabla R_{\mu\nu} = 0$. Its curvature
+is the Weyl tensor $C$, which carries the part of the curvature not fixed by
+the Ricci tensor, plus the curvature of a maximally symmetric space with the
+same $\Lambda$, so that its momentum is
+$q_{ij}{}^{\alpha\beta} = g_1\left[C_{ij}{}^{\alpha\beta} - (\Lambda/3 - g_2)(e_i{}^\alpha e_j{}^\beta - e_i{}^\beta e_j{}^\alpha)\right]$.
+In the vierbein equation (\ref{eq:Vq}) the quadratic term vanishes, since the Weyl
+part obeys the four-dimensional identity
+$C^{\alpha\beta\gamma\rho}C_{\alpha\beta\gamma\sigma} = \frac14\delta^\rho_\sigma C^2$
+\cite{Lanczos1938} and the cross terms are traceless. The linear term gives
+$\Mp^2(\Lambda - \lambda_0)e_k{}^\rho = \theta_{\mathrm{vac}}e_k{}^\rho$, i.e.\
+$\Lambda = \lambda$ with $\lambda$ from \eq{eq:lambdaeff}. All Einstein spaces with
+$\Lambda = \lambda$ are vacua. The class contains de Sitter and anti-de Sitter
+spacetime, Minkowski spacetime for $\lambda = 0$, and the Schwarzschild-de Sitter
+and Kerr-de Sitter metrics. They have $q \neq 0$ and, for
+$\theta_{\mathrm{vac}} = 0$, the same vanishing metric energy-momentum tensor as the state (i).
+The state (i) itself belongs to this class. It is the de Sitter space with
+$\Lambda = \lambda = \lambda_0$, the one member at which the momentum $q$ vanishes.
+
+Are there torsion-free vacua that are not Einstein spaces? They need a Ricci
+tensor that satisfies the condition above without being proportional to the
+metric. Every metric with a covariantly constant Ricci tensor does so, and
+two such metrics are simple enough to test by hand or by computer algebra
+(Appendix~\ref{app:checks}).
+\begin{itemize}
+\item The \emph{Einstein static universe}, $\mathrm{d}s^2 = \mathrm{d}t^2 -
+  A^2\mathrm{d}\Omega_3^2$, a static universe whose spatial sections are
+  three-spheres of radius $A$. Its Ricci tensor is
+  $R^\mu{}_\nu = \mathrm{diag}(0, -2, -2, -2)/A^2$, not proportional to
+  $\delta^\mu_\nu$. The time and space components of the vierbein equation
+  give $-3g_1/A^4 + \Mp^2(3/A^2 - \lambda) = 0$ and
+  $g_1/A^4 + \Mp^2(1/A^2 - \lambda) = 0$. Their difference fixes
+  $A^2 = 2g_1/\Mp^2$, and then $\lambda = 3\Mp^2/4g_1 = \lambda_0/2$.
+\item The products of a two-dimensional de Sitter or anti-de Sitter space of
+  radius $a_1$ with a two-sphere of radius $a_2$. Besides the Nariai solution
+  with $a_1 = a_2$, which is an Einstein space, the equations admit the family
+  $1/a_2^2 \pm 1/a_1^2 = \Mp^2/2g_1$ (upper sign de Sitter, lower sign
+  anti-de Sitter) at the single value $\lambda = \Mp^2/4g_1 = \lambda_0/6$.
+\end{itemize}
+Torsion-free vacua that are not Einstein spaces thus exist, but the examples
+we know require a special value of $\lambda$, at which the curvature-squared
+term balances the Einstein term. We have not shown that this is true in general.
+For a generic $\lambda$ the torsion-free vacua we use are the Einstein spaces.
+
+\paragraph{(iii) Torsionful vacua.} For $k \neq 0$ the vacuum cannot be
+maximally symmetric. A maximally symmetric state looks the same in every Lorentz
+frame, so its torsion would have to be a tensor that is invariant under all
+Lorentz transformations. The only invariant tensors are built from the metric
+$\eta_{ij}$, with two indices, and the Levi-Civita symbol $\epsilon_{ijkl}$, with
+four, and no combination of them has the three indices of the torsion. A
+torsionful vacuum therefore singles out a direction, at best a timelike one with
+rotational symmetry, $SO(3)$, in its rest frame. How much curvature the torsion
+produces is seen from the trace of the vierbein equation (\ref{eq:V}). The
+curvature-squared term and the first torsion term are traceless, by
+$\delta^k_\rho\delta^\rho_k = 4$, the Einstein term gives
+$\Mp^2(R - 2R - 4\lambda_0)$, the term $g_3S^\rho{}_{\lambda\nu}S_\rho{}^{\lambda\nu}$
+gives $g_3S^2$, and the divergence term gives $g_3(\DD_\nu - 2v_\nu)v^\nu$, since
+$S_\rho{}^{\rho\nu} = -v^\nu$. With the vacuum energy included,
+\begin{equation}
+  -\Mp^2\left(R + 4\lambda\right)
+  + g_3\left[\left(\DD_\nu - 2v_\nu\right)v^\nu + S_{\lambda\mu\nu}S^{\lambda\mu\nu}\right] = 0 .
+  \label{eq:trace}
+\end{equation}
+Without torsion the scalar curvature is $R = -4\lambda$, the value of de Sitter
+space with $\Lambda = \lambda$. Torsion shifts it away from this value.
+
+\paragraph{Kinetic terms.} Since all vacua have the same metric energy-momentum tensor, the
+physical vacuum must be selected by its stability. A first indication comes from
+the signs of the kinetic terms, i.e.\ of the terms quadratic in time derivatives.
+At a given point we choose coordinates with $g_{\mu\nu} = \eta_{\mu\nu}$ and the
+vierbein $e^i{}_\mu = \delta^i_\mu$ there. At this point the spatial coordinate
+axes and the spatial Lorentz directions coincide, and we denote both by Latin
+indices $a, b, c = 1,2,3$. The time derivatives of the fields enter the
+Lagrangian (\ref{eq:L}) only through the components of the field strengths with
+one index $0$. By Eqs.~(\ref{eq:Rdef}) and (\ref{eq:Sdef}),
+\begin{equation}
+  R^{ij}{}_{0a} = \partial_0\omega^{ij}{}_a + \dots , \qquad
+  S^k{}_{0a} = \tfrac12\left(\partial_ae^k{}_0 - \partial_0e^k{}_a
+  + \omega^k{}_{ja}e^j{}_0 - \omega^k{}_{j0}e^j{}_a\right)
+  = -\tfrac12\partial_0e^k{}_a + \dots ,
+\end{equation}
+where the dots contain no time derivatives. In
+$R_{ij\mu\nu}R^{ij\mu\nu}$ the components $0a$ and $a0$ contribute equally, and
+raising the indices with $\eta$ gives a factor $\eta^{00}\eta^{aa} = -1$ times
+$\eta^{ii}\eta^{jj}$, which is $+1$ for a rotation pair $ij = bc$ and $-1$ for a
+boost pair $ij = 0b$. The same bookkeeping applies to
+$S_{k\mu\nu}S^{k\mu\nu}$ with $\eta^{kk}$. The part of the Lagrangian quadratic in
+the time derivatives is therefore
+\begin{equation}
+  \mathcal{L}_{\mathrm{kin}} = g_1\sum_a\Big[\sum_{b<c}\left(\partial_0\omega^{bc}{}_a\right)^2
+  - \sum_b\left(\partial_0\omega^{0b}{}_a\right)^2\Big]
+  + \frac{g_3}{4}\sum_a\Big[\sum_b\left(\partial_0e^b{}_a\right)^2
+  - \left(\partial_0e^0{}_a\right)^2\Big] .
+\end{equation}
+A field component whose squared time derivative has a positive coefficient has
+a positive kinetic energy. For $g_1 > 0$ the rotation components
+$\omega^{bc}{}_a$ of the connection have a positive and the boost components
+$\omega^{0b}{}_a$ a negative kinetic energy. For $g_1 < 0$ it is the other
+way round. The kinetic energy of the connection is thus indefinite for either
+sign of $g_1$, as for a Yang-Mills field whose gauge group, here the Lorentz
+group, is not compact. For the vierbein the components $e^b{}_a$ have the
+sign of $g_3$ and the components $e^0{}_a$ the opposite sign. The latter can
+be set to zero by a local boost, so that the physical part of the kinetic term
+of the vierbein has the sign of $g_3$.
+
+What a negative kinetic term means is best seen for a single oscillator. An
+ordinary oscillator has $L = \frac12\dot x^2 - \frac12\omega^2x^2$ and the
+positive energy $E = \frac12\dot x^2 + \frac12\omega^2x^2$. If the whole
+Lagrangian changes sign, $L = -\frac12\dot y^2 + \frac12\omega^2y^2$, the equation
+of motion $\ddot y = -\omega^2y$ is unchanged and $y$ still oscillates, but its
+energy $E = \dot y\,\partial L/\partial\dot y - L = -\frac12\dot y^2 - \frac12\omega^2y^2$
+is negative. Such a degree of freedom is called a \emph{ghost}. (If only the
+kinetic term changed sign, $L = -\frac12\dot y^2 - \frac12\omega^2y^2$, the
+equation of motion would be $\ddot y = +\omega^2y$ and $y$ would grow, which is a
+different instability.) A single ghost is harmless. But since its energy is
+negative, a ghost and an ordinary mode can be excited together at no cost in
+total energy, and once they interact, energy can flow from one to the other
+without bound. A negative kinetic term of a field component is therefore a
+warning, not yet a verdict. Whether a component with negative kinetic energy
+survives as a ghost depends on its potential terms, on its couplings to the
+other components and on the constraints of Sec.~\ref{sec:evolution}, which may
+remove it. For a general state this requires a Hamiltonian analysis, which we
+have not done. For the candidate vacua found below we determine the sign of the
+energy of every mode directly.
+
+\subsection{Irreducible parts of the torsion equation}
+\label{sec:irreducible}
+
+The purely torsional, algebraic terms of the connection equation (\ref{eq:C}) are diagonal in the decomposition
+(\ref{eq:decomp}) (Appendix~\ref{app:irreducible}),
+\begin{align}
+  \Mp^2\left(S_{\nu ij} + g_{\nu i}v_j - g_{\nu j}v_i\right) + g_3 S_{[ij]\nu}
+  &= \tfrac16\left(4\Mp^2 + g_3\right)\left(g_{\nu i}v_j - g_{\nu j}v_i\right)
+  \nonumber\\
+  &\quad + \left(\Mp^2 + g_3\right)\epsilon_{ij\nu\sigma}s^\sigma
+  + \left(\Mp^2 - \tfrac12 g_3\right)t_{\nu ij} .
+  \label{eq:weights}
+\end{align}
+The three parts thus enter with the weights $4\Mp^2 + g_3$, $\Mp^2 + g_3$ and
+$2\Mp^2 - g_3$. What this means is seen by switching on one kind of torsion at a
+time. A purely vector torsion, $s = t = 0$, produces on the right-hand side only
+the vector term, proportional to $4\Mp^2 + g_3$. A purely axial torsion produces
+only the axial term, proportional to $\Mp^2 + g_3$, and a purely tensor torsion
+only the tensor term, proportional to $2\Mp^2 - g_3$. The three kinds of torsion
+do not mix in these terms, and each has its own coefficient. The coefficients
+act like the stiffness of a spring that pulls the torsion back to zero, and we
+shall find that the masses of the torsion modes are proportional to them. Where
+a weight changes sign, the corresponding kind of torsion is no longer pulled back
+but pushed away. The separation holds only for the algebraic terms. The
+derivative term of the connection equation (\ref{eq:C}) mixes the three parts,
+since the curvature is quadratic in the connection.
+
+
+\subsection{Where to look for the vacuum}
+\label{sec:where}
+
+The three classes of Sec.~\ref{sec:vacuumgeneric} tell us what to look for.
+Maximal symmetry only admits the classes (i) and (ii), i.e.\ torsion-free de
+Sitter, Minkowski and anti-de Sitter space. A torsionful vacuum singles out a
+direction, and the most symmetric possibility is a timelike direction with
+rotational symmetry in its rest frame. Two symmetry groups of this kind are large
+enough to reduce the field equations to ordinary differential equations.
+\begin{itemize}
+\item \emph{Spatial homogeneity and isotropy.} The group of translations and
+  rotations of Euclidean space acts on the hypersurfaces of constant time. The fields
+  depend on time only, and the preferred direction is the time direction of
+  comoving observers. This is the setting of cosmology. Its solutions with
+  constant expansion rate are the homogeneous vacua (Sec.~\ref{sec:cosmo}).
+\item \emph{Static spherical symmetry.} Time translations and rotations
+  about a centre act on spacetime. Static means more than invariance under time
+  translations, which is called stationarity and would still allow rotation. The
+  generator of the time translations is in addition orthogonal to the
+  hypersurfaces of constant time, so that nothing rotates and the configuration is
+  invariant under time reversal of the metric. The fields depend on the radius only. This is
+  the setting of black holes and of localised objects, and it tells us whether a
+  vacuum can host a mass (Sec.~\ref{sec:static}).
+\end{itemize}
+The two settings are not independent. De Sitter space has both symmetries, since
+it can be written in cosmological and in static coordinates. A de Sitter vacuum
+with torsion should therefore appear in both, and we shall find that it does. The
+general time-dependent, spherically symmetric case, which describes collapse or
+the growth of bubbles of one vacuum inside another, leads to partial
+differential equations and is not treated here. Time dependence enters our
+analysis through the stability of the homogeneous vacua and through their
+nonlinear evolution.
+
+\paragraph{The criterion.} A semiclassical vacuum, as defined in the
+introduction, is a solution of the field equations with $\Sigma = 0$ and
+$T_k{}^\rho = \theta_{\mathrm{vac}}e_k{}^\rho$ that is stable. The field
+equations alone do not single out one solution, and on all of them the
+metric energy-momentum tensor takes the same value $\Theta_k{}^\rho =
+-\theta_{\mathrm{vac}}e_k{}^\rho$. Stability is therefore the decisive criterion.
+We test it by perturbation theory (Sec.~\ref{sec:stability}). A solution is
+linearly stable if no small perturbation grows exponentially. This is a
+necessary condition. Because of the possible ghosts discussed above, we also
+determine the sign of the energy of every mode, and for the states that pass the
+linear test we follow the full nonlinear evolution after perturbations of finite
+size.
+
+\paragraph{Parameters.} The theory has the couplings $g_1$, $g_3$ and $\Mp$, and
+the vacuum energy enters only through the effective cosmological term $\lambda$
+of \eq{eq:lambdaeff}. We treat $\lambda$ as a free parameter. Two values are
+distinguished. Empty spacetime without vacuum energy has $\lambda = \lambda_0 =
+3\Mp^2/2g_1$, and Minkowski spacetime is a solution only for $\lambda = 0$, i.e.\
+if the vacuum energy of matter is tuned to $\theta_{\mathrm{vac}} = -\Mp^2\lambda_0$.
+Several statements were obtained numerically at the sample couplings
+\begin{equation}
+  g_1 = \tfrac73 , \qquad g_3 = \tfrac57\,\Mp^2 , \qquad \lambda = 0 ,
+  \label{eq:sample}
+\end{equation}
+and at further points that we state where they are used.
+
+\paragraph{Why these couplings, and how much do the results depend on them?}
+The values (\ref{eq:sample}) are generic positive numbers, picked so that no
+weight of \eq{eq:weights} vanishes and all thresholds of Sec.~\ref{sec:stability}
+are distinct. They have no further significance. The dependence on them is
+simpler than it looks, because the classical theory has a scaling symmetry.
+Suppose that all lengths of a solution are multiplied by a factor $\zeta$, at fixed
+vierbein, which is dimensionless. Then derivatives and the connection scale as
+$1/\zeta$, the curvature as $1/\zeta^2$, the torsion as $1/\zeta$, and the volume element
+$\mathrm{d}^4x$ as $\zeta^4$. Evaluated on the stretched fields, the four terms of
+the action (\ref{eq:L}) become, in terms of the original fields,
+\begin{align}
+  g_1RR\,\mathrm{d}^4x &\to g_1RR\,\mathrm{d}^4x , &
+  \Mp^2R\,\mathrm{d}^4x &\to \zeta^2\,\Mp^2R\,\mathrm{d}^4x , \nonumber\\
+  \Mp^2\lambda\,\mathrm{d}^4x &\to \zeta^4\,\Mp^2\lambda\,\mathrm{d}^4x , &
+  g_3SS\,\mathrm{d}^4x &\to \zeta^2\,g_3SS\,\mathrm{d}^4x .
+\end{align}
+After division by the common factor $\zeta^2$, which does not change the field
+equations, the action of the stretched fields in the theory with couplings
+$(g_1, g_3, \lambda)$ is the action of the original fields in the theory with
+couplings $(g_1/\zeta^2, g_3, \zeta^2\lambda)$. The stretched fields solve the first
+theory if and only if the original fields solve the second. Read the other way
+round, a solution of the theory with couplings $(g_1, g_3, \lambda)$, stretched by
+$\zeta$, is a solution of the theory with couplings $(\zeta^2g_1, g_3, \lambda/\zeta^2)$.
+Its lengths and the length $\sqrt{g_1}/\Mp$ of its couplings have both grown by the
+factor $\zeta$. The classical vacuum problem
+therefore depends on the couplings only through the two numbers that do not
+change under this map,
+\begin{equation}
+  g_3/\Mp^2 \qquad\text{and}\qquad g_1\lambda/\Mp^2 .
+  \label{eq:scaling}
+\end{equation}
+The coupling $g_1$ only sets the unit of length,
+\begin{equation}
+  L = \sqrt{g_1}/\Mp .
+  \label{eq:Lunit}
+\end{equation}
+All lengths of a solution scale with $\sqrt{g_1}$, all rates and masses of its
+perturbations with $1/\sqrt{g_1}$, and the masses of black holes, $M = 4\pi\Mp^2r_h$
+for a Schwarzschild horizon $r_h = 2GM$, with $\sqrt{g_1}\,\Mp$. A genuine test of
+how the results depend on the couplings therefore needs further values of
+$g_3/\Mp^2$. Where we use them ($g_3 = 3$ and $10\,\Mp^2$, and scans over $g_3$), we
+say so.
+
+\medskip
+The scaling symmetry also tells us how to read the lengths of our numerical
+results. Divided by $\Mp^2$, which does not change the classical field equations,
+the action contains the couplings only as $L^2 = g_1/\Mp^2$ and $g_3/\Mp^2$, besides
+$\lambda$. The classical theory thus has no length of its own other than $L$, and the
+Planck length $1/\Mp$ plays no role by itself. When we call a black hole \emph{small} or \emph{large}, we therefore
+always mean small or large compared with $L$, i.e.\ $r_h \ll L$ or $r_h \gtrsim L$.
+In the de Sitter vacua with $g_1\lambda$ of order one the cosmological horizon lies at
+a distance of order $L$, so that a small black hole is also small compared with the cosmological
+horizon. Our computations use $g_1 = 7/3$ and quote radii in units of $1/\Mp$. A
+horizon radius $r_h = 0.05\,\Mp^{-1}$ there means $r_h = 0.033\,L$, and by the
+scaling symmetry the same numbers describe every black hole with this ratio,
+whatever its mass. Whether a real black hole is small in this sense depends on the
+value of $g_1$, which we determine in Sec.~\ref{sec:observed}.
+
+\subsection{Symmetry reduction of the action}
+\label{sec:reduction}
+
+For a given symmetry there are two ways to obtain the equations of the
+symmetric configurations. The direct way inserts the most general symmetric
+ansatz into the field equations (\ref{eq:V}) and (\ref{eq:C}). This is always
+correct, but it produces many components that are related by the symmetry and
+must be sorted out. The shorter way inserts the ansatz into the Lagrangian
+(\ref{eq:L}), integrates over the coordinates on which nothing depends, and
+varies the resulting one-dimensional action with respect to the remaining
+functions. We use the second way. It is legitimate only if both ways give the
+same equations, and this requires care.
+
+\paragraph{Why the reduced action can be trusted.} The statement that the
+symmetric critical points of an invariant action are the critical points of the
+reduced action is the principle of symmetric criticality. Palais proved it for
+compact symmetry groups \cite{Palais1979}, and Fels and Torre gave the general
+conditions for the groups used in gravity \cite{FelsTorre2002}. The idea is
+simple. Let $\phi$ be the symmetric configuration and $\delta\phi$ an arbitrary
+variation. The change of the action, $\delta\mathcal{S} = \int\mathcal{E}(\phi)\,
+\delta\phi$, is the field equation $\mathcal{E}(\phi)$ contracted with the
+variation and integrated over spacetime. The variation splits into a symmetric
+part and a remainder. The symmetric part is a variation within the ansatz and is
+captured by the reduced action. The remainder is not invariant under the group.
+An example in spherical symmetry is a dipole perturbation, $\delta\phi \propto
+\cos\theta$. Since $\phi$ is symmetric, so is $\mathcal{E}(\phi)$, which is
+therefore constant on each orbit of the group, here on each sphere. In the
+integral over the orbit the remainder is thus multiplied by a constant, and its
+integral vanishes, in the example $\int\cos\theta\,\mathrm{d}\Omega = 0$. The
+remainder does not contribute to $\delta\mathcal{S}$, and the reduced action loses
+no equation. The argument needs two conditions. The group of rotations that
+fixes a point, here $SO(3)$, must be compact, so that the average over it exists,
+and no boundary terms may survive the integration over the orbits. Both
+conditions hold for the homogeneous and isotropic group, with flat or curved
+spatial sections, and for the static, spherically symmetric group
+\cite{FelsTorre2002}. If they fail, the reduced action can give equations that
+differ from the full field equations restricted to the ansatz, and its solutions
+need not solve the theory. A known example are the homogeneous but anisotropic
+Bianchi cosmologies of class B \cite{FelsTorre2002}.
+
+\paragraph{Two practical rules.} Firstly, the ansatz must be the most general one
+compatible with the symmetry. If a component is left out, its field equation is
+lost. This equation governs the momentum conjugate to the omitted component, and
+dropping it amounts to the unchecked assumption that this momentum evolves in a
+way compatible with the component being zero. The solution of the truncated
+equations may then violate a genuine field equation. The omission is harmless
+only if the equation of the omitted component is satisfied identically by the
+truncated configuration, e.g.\ because the omitted component is odd under a
+reflection under which the configuration is even. This has to be checked in each
+case. Secondly, functions that we later fix by a choice of coordinates must be
+varied before they are fixed. In cosmology this is the lapse $n = e^0{}_t$. In
+the static case it is the off-diagonal component $N = e^0{}_r$ and the areal
+radius $\rho$. Their equations are constraints, the Friedmann equation in
+cosmology and the radial analogue of the Hamiltonian constraint in the static
+case, and they would be missed if the gauge were fixed in the action. We
+parametrise the connection directly and not as the Levi-Civita connection plus a
+contortion. The variation with respect to the vierbein is then taken at fixed
+connection, as in the derivation of \eq{eq:V}.
+
+\paragraph{Check.} We have verified the equivalence explicitly. For the static
+ansatz with all twelve functions, the reduced Euler-Lagrange equations agree with
+the components of Eqs.~(\ref{eq:V}) and (\ref{eq:C}) up to constant factors that
+count the components related by the symmetry (Appendix~\ref{app:checks}). The
+reduced equations follow from one action and therefore obey the reduced form of
+the Noether identities, which provides a further check. All symbolic and
+numerical methods of this paper, and the scripts behind each result, are
+summarised in Appendix~\ref{app:checks}. The scripts are publicly available at
+\url{https://github.com/DavidVasak/ccgg-semiclassical-vacua}.
+

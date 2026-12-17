@@ -1,0 +1,13 @@
+# Python packages of the CCGG semiclassical vacua workspace (draft V10).
+# Exact versions with which every result and every stored .pkl file of V10 was produced.
+# SymPy and dill are pinned exactly because the stored results (*.pkl) contain SymPy objects and, in code/mod,
+# two dill files with compiled functions. Pickles of one version need not load in another. These versions need
+# Python 3.12 or later. Python 3.13 is recommended: the dill files store Python byte code of 3.13.
+# Install with:  bash setup.sh   (creates .venv and runs tools/check_env.py)
+numpy==2.5.3
+scipy==1.18.1
+sympy==1.14.0
+mpmath==1.3.0
+matplotlib==3.11.2
+jax[cpu]==0.12.1
+dill==0.4.1

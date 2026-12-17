@@ -1,0 +1,24 @@
+profile: g1 = 2.33333, g3 = 3, lam = 0, r_h = 0.0500, B: H = 0.661438, beta0 = -0.296186, chi(near zone) = -5.077039
+  GN 0: step 1, |R|_2 = 1.167e+01, max 8.430e+00, sigma_min 6.61e-06
+  GN 1: step 0.1, |R|_2 = 1.138e+01, max 8.856e+00, sigma_min 1.70e-06
+  GN 2: step 0.1, |R|_2 = 1.093e+01, max 9.000e+00, sigma_min 1.55e-06
+  GN 3: step 0.1, |R|_2 = 1.006e+01, max 8.668e+00, sigma_min 1.43e-06
+  GN 4: step 0.25, |R|_2 = 8.231e+00, max 6.569e+00, sigma_min 1.49e-06
+  GN 5: step 0.25, |R|_2 = 6.525e+00, max 4.832e+00, sigma_min 4.17e-06
+  GN 6: step 0.25, |R|_2 = 6.173e+00, max 5.714e+00, sigma_min 3.43e-06
+  GN 7: step 0.1, |R|_2 = 5.862e+00, max 5.499e+00, sigma_min 2.96e-06
+  GN 8: step 0.1, |R|_2 = 5.651e+00, max 5.343e+00, sigma_min 2.59e-06
+  GN 9: step 0.1, |R|_2 = 5.468e+00, max 5.179e+00, sigma_min 2.28e-06
+  GN 10: step 0.1, |R|_2 = 5.196e+00, max 4.912e+00, sigma_min 2.01e-06
+  GN 11: step 0.25, |R|_2 = 4.483e+00, max 4.171e+00, sigma_min 1.79e-06
+chi = -5.07704: min |R|_2 = 4.4831e+00, max 4.171e+00, r_c = 1.518025, sigma(r_h) = 0.976852  (387 s)
+  GN 0: step 0, |R|_2 = 1.269e+04, max 1.000e+03, sigma_min 2.83e-16
+chi = -5.69241: min |R|_2 = 1.2689e+04, max 1.000e+03, r_c = 1.518025, sigma(r_h) = 0.938632  (443 s)
+  GN 0: step 0, |R|_2 = 1.269e+04, max 1.000e+03, sigma_min 2.28e-06
+chi = -6.30778: min |R|_2 = 1.2689e+04, max 1.000e+03, r_c = 1.518025, sigma(r_h) = 0.879138  (485 s)
+  GN 0: step 0, |R|_2 = 1.269e+04, max 1.000e+03, sigma_min 0.00e+00
+chi = -6.92315: min |R|_2 = 1.2689e+04, max 1.000e+03, r_c = 1.518025, sigma(r_h) = 0.879138  (660 s)
+  GN 0: step 0, |R|_2 = 1.269e+04, max 1.000e+03, sigma_min 0.00e+00
+chi = -7.53852: min |R|_2 = 1.2689e+04, max 1.000e+03, r_c = 1.518025, sigma(r_h) = 0.879138  (829 s)
+  GN 0: step 0, |R|_2 = 1.269e+04, max 1.000e+03, sigma_min 0.00e+00
+chi = -8.15389: min |R|_2 = 1.2689e+04, max 1.000e+03, r_c = 1.518025, sigma(r_h) = 0.879138  (979 s)

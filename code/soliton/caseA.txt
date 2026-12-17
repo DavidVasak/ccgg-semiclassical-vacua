@@ -1,0 +1,5 @@
+== g1=7/3 c1=5/14 c2=0 c3=0
+block rows 3 cols 3 rank 3  gcd: (49*sigma**2 + 36)*(196*sigma**2 - 27)**2/1882384
+block rows 4 cols 3 rank 3  gcd: (196*sigma**2 - 27)*(980*sigma**2 - 891)/192080
+block rows 5 cols 4 rank 4  gcd: sigma**2*(70*sigma**2 - 27)*(245*sigma**2 - 162)/17150
+block rows 6 cols 6 rank 6  gcd: sigma**6*(35*sigma**2 - 99)*(70*sigma**2 - 27)**2/171500

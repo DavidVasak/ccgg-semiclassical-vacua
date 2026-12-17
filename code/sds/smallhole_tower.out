@@ -1,0 +1,32 @@
+1. on the boost subspace (case g3 <> 0):
+d                      2  3             2  2      3               2
+-- e2(r) = (-4 e2(r) g3  r  + 2 e2(r) g3  r  + 4 r  e2(r) g3 - 4 r  e2(r) g3
+dr
+
+                2                          /            2  3
+     + 2 b(r) g3  + 4 b(r) g3 - 16 b(r))  /  ((r - 1) g3  r )
+                                         /
+
+                             3             2
+                  d         r  e2(r) g3 - r  e2(r) g3 - 4 b(r)
+                  -- b(r) = ----------------------------------
+                  dr                       g3 r
+
+                                           2
+                        e1(r) = -2 e2(r) (r  - 2 r + 1)
+
+   rows ds' and da1' and the definitions dP' = dP1, dQ' = dQ1 hold identically: true
+2. equation for beta(r): g3*r^2*(r-1)*diff(diff(b(r),r),r)+g3*r*(2*r-1)*diff(b(r),r)+(-2*g3*r+2*g3+4)*b(r) = 0
+   with t = r_h/r, beta = t^2 u: the equation is g3 t^2 times the hypergeometric operator with c = 4, a, b = 2 -+ nu: true
+   a, b = 2 -+ nu with nu = sqrt(2 + 4/g3)
+3. recurrence of the Taylor coefficients cf(k) of u: (-g3*k^2-4*g3*k-2*g3+4)*cf(k)+(g3*k^2+5*g3*k+4*g3)*cf(k+1)
+   cf(k+1)/cf(k) = (g3*k^2+4*g3*k+2*g3-4)/g3/(k+4)/(k+1), so the series terminates after t^n iff the numerator vanishes at k = n, i.e. g3 = 4/(n^2+4*n+2)
+4. at t -> 1, 2F1(a, b; 4; t) with a + b = 4 behaves as -6/(Gamma(a) Gamma(b)) ln(1 - t) + O(1) (DLMF 15.4.21);
+   check at g3 = 3 (generic): series of 2F1 near t = 1 contains ln: true
+5. n = 0, g3 = 2: beta = 1/r^2, = Jacobi form true, solves all eight equations true, e2 = 0
+5. n = 1, g3 = 4/7: beta = 1/4*(4*r-5)/r^3, = Jacobi form true, solves all eight equations true, e2 = 5/r^5
+5. n = 2, g3 = 2/7: beta = 1/10*(10*r^2-30*r+21)/r^4, = Jacobi form true, solves all eight equations true, e2 = 3*(4*r-7)/r^6
+5. n = 3, g3 = 4/23: beta = 1/20*(20*r^3-105*r^2+168*r-84)/r^5, = Jacobi form true, solves all eight equations true, e2 = 21/5*(5*r^2-20*r+18)/r^7
+5. n = 4, g3 = 2/17: beta = 1/35*(35*r^4-280*r^3+756*r^2-840*r+330)/r^6, = Jacobi form true, solves all eight equations true, e2 = 8*(4*r^3-27*r^2+54*r-33)/r^8
+5. n = 5, g3 = 4/47: beta = 1/56*(56*r^5-630*r^4+2520*r^3-4620*r^2+3960*r-1287)/r^7, = Jacobi form true, solves all eight equations true, e2 = 45/7*(7*r^4-70*r^3+231*r^2-308*r+143)/r^9
+5. n = 6, g3 = 2/31: beta = 1/84*(84*r^6-1260*r^5+6930*r^4-18480*r^3+25740*r^2-18018*r+5005)/r^8, = Jacobi form true, solves all eight equations true, e2 = 15/2*(8*r^5-110*r^4+528*r^3-1144*r^2+1144*r-429)/r^10

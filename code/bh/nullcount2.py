@@ -1,0 +1,81 @@
+# === CCGG semiclassical vacua, draft V12 ===
+# bh/nullcount2.py
+# Local dimension near B, vector torsion
+# Paper:  Sec. 5.4 (two-parameter family)
+# Method: As nullcount.py with mpmath at 60 digits.
+# Run:    python3 nullcount2.py sector order   (from code/bh/)
+# ============================================================
+# local dimension of static solutions near vacuum B: Taylor series of the linearised equations at r0
+import sympy as sp, pickle, mpmath as mp, numpy as np, sys
+mp.mp.dps=60
+r,eps=sp.symbols('r epsilon')
+F,G,phi=[sp.Function(n)(r) for n in ('F','G','phi')]; beta=sp.Symbol('beta')
+w=[sp.Function('w%d'%i)(r) for i in range(1,9)]
+G1,G3=mp.mpf(7)/3,mp.mpf(5)/7
+qa=192*G1**2*G3; qb=-4*G1*(48+72*G3+15*G3**2); qc=3*G3*(4+G3)**2
+x2=(-qb-mp.sqrt(qb**2-4*qa*qc))/(2*qa); c=mp.sqrt(x2); H=(4+G3-8*G1*c**2)/(8*G1*c)
+Hs,cs=sp.Float(H,50),sp.Float(c,50); b=cs-Hs
+FB=sp.sqrt(1-Hs**2*r**2); GB=1/FB; phiB=-b*Hs*r/(1-Hs**2*r**2)
+r0=mp.mpf(1)/2; N=int(sys.argv[2])
+def lincoef(eqs,funcs,bgsub,extra=None):
+    d=[sp.Function('d%d'%i)(r) for i in range(len(funcs))]
+    out=[]
+    for e in eqs:
+        ex=e.subs({f:bgsub[f]+eps*dd for f,dd in zip(funcs,d)})
+        if extra: ex=ex.subs(extra[0],extra[1]+eps*extra[2])
+        ex=sp.expand(sp.diff(ex,eps).subs(eps,0).doit())
+        terms={}
+        for i,dd in enumerate(d):
+            for k in range(3):
+                dk=dd if k==0 else sp.Derivative(dd,(r,k))
+                cf=ex.coeff(dk)
+                if cf!=0: terms[(i,k)]=sp.lambdify(r,cf,'mpmath')
+        if extra:
+            cf=ex.coeff(extra[2])
+            if cf!=0: terms[('x',0)]=sp.lambdify(r,cf,'mpmath')
+        out.append(terms)
+    return out
+def count(lin,nf,extra=False):
+    nunk=nf*(N+1)+(1 if extra else 0)
+    rows=[]
+    for terms in lin:
+        # residual Taylor coefficients up to order N-2
+        L=N-2
+        R=[[mp.mpf(0)]*nunk for _ in range(L+1)]
+        for key,fn in terms.items():
+            tc=mp.taylor(fn,r0,L)
+            if key[0]=='x':
+                for m in range(L+1): R[m][nunk-1]+=tc[m]
+                continue
+            i,k=key
+            # d_i^{(k)} = sum_n a_n n!/(n-k)! s^{n-k}
+            for n in range(k,N+1):
+                fac=mp.factorial(n)/mp.factorial(n-k)
+                for m in range(L+1):
+                    p=m+(n-k)
+                    if p<=L: R[p][i*(N+1)+n]+=tc[m]*fac
+        rows+=R
+    A=mp.matrix(rows)
+    U,S,V=mp.svd_r(A)
+    sv=[S[i] for i in range(min(A.rows,A.cols))]
+    tol=mp.mpf(10)**(-30)*sv[0]
+    rank=sum(1 for x in sv if x>tol)
+    return nunk-rank, nunk, rank, [mp.nstr(x,3) for x in sv[-12:]]
+mode=sys.argv[1]
+if mode=='vec':
+    u_,z_=sp.Function('u')(r),sp.Function('z')(r)
+    E=pickle.load(open('vec_eqs.pkl','rb'))
+    eqs=[E[k] for k in ('F','N','G','rho','w1','w2','w3','w5')]
+    lin=lincoef(eqs,[F,G,u_,z_],{F:FB,G:GB,u_:phiB/GB,z_:b/FB})
+    print('general vector sector N=%d:'%N, count(lin,4)); sys.exit()
+if mode=='grad':
+    E=pickle.load(open('grad_eqs.pkl','rb'))
+    eqs=[sp.numer(sp.together(E[k])) for k in ('F','N','G','rho','w1','w2','w3','w5')]
+    lin=lincoef(eqs,[F,G,phi],{F:FB,G:GB,phi:phiB},(beta,b,sp.Symbol('db')))
+    print('gradient ansatz N=%d:'%N, count(lin,3,True))
+else:
+    E=pickle.load(open('sector6_eqs.pkl','rb'))
+    eqs=[E[k] for k in ('F','N','G','rho','w1','w2','w3','w5')]
+    bgw={F:FB,G:GB,w[0]:sp.diff(FB,r)/GB+FB*phiB/GB,w[1]:GB*b/FB,w[2]:r*b/FB,w[4]:1/GB+r*phiB/GB}
+    lin=lincoef(eqs,[F,G,w[0],w[1],w[2],w[4]],bgw)
+    print('even sector N=%d:'%N, count(lin,6))

@@ -1,0 +1,15 @@
+import sys, io, contextlib; sys.path.insert(0,'/home/claude/planckhole/bh')
+sys.argv=['x','0.3','1.0','0.25']
+src=open('bifdet.py').read()
+pre=src.split("for lam in lams:")[0]; body=src.split("for lam in lams:")[1]
+exec(pre)
+def det(lam):
+    g={'lam':lam}; g.update(globals()); buf=io.StringIO()
+    code="def _f(lam):\n"+"\n".join("    "+l[4:] if l.startswith("    ") else "    "+l for l in body.strip('\n').split('\n'))+"\n    return np.linalg.det(Js)\n"
+    exec(code,g); return g['_f'](lam)
+a,b=0.25,0.26; da,db=det(a),det(b)
+for it in range(5):
+    m=(a+b)/2; dm=det(m)
+    if np.sign(dm)==np.sign(da): a,da=m,dm
+    else: b,db=m,dm
+    print('bracket [%.5f, %.5f]'%(a,b),flush=True)

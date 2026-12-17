@@ -1,0 +1,2 @@
+series at r_c  x = 0.7335706+0.4986711i  residual 4.14e-07  depth 8.8e-03  (304 s)
+inward QR      x = 0.7328041+0.4990683i  |D|/|D0| 1.1e-08, residual of the series condition there 2.29e-12  (317 s)

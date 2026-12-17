@@ -1,0 +1,32 @@
+Linearised equations (amplitudes dH, dW, dy; exponent sigma):
+  constraint (3.8): 1/2*H0*(4*W0^2*g1-g3)*dH+1/2*W0*(4*H0^2*g1+4*H0*g1*sigma-8*W0^2*g1+4*Mp^2+g3)*dW
+  a equation (3.9): (-2*H0*W0^2*g1+2*W0*Mp^2+1/2*W0*g3-3/2*H0*g3-1/2*sigma*g3)*dH+(4*W0^3*g1-2*H0^2*W0*g1-2*H0*W0*g1*sigma+2*W0*Mp^2+1/2*W0*g3+2*H0*Mp^2+1/2*H0*g3+2*sigma*Mp^2+1/2*sigma*g3)*dW
+  vector    (3.10): (4*W0*g1*H0+W0*g1*sigma-Mp^2-1/4*g3)*dH+(2*H0^2*g1+3*H0*g1*sigma-6*W0^2*g1+g1*sigma^2+Mp^2+1/4*g3)*dW
+  axial     (3.11): dy*(2*H0^2*g1+3*H0*g1*sigma-6*W0^2*g1+g1*sigma^2+Mp^2+g3)
+  dy appears in (3.8)-(3.10): false;  dH, dW appear in (3.11): false
+
+Axial: sigma^2 + 3H sigma + m_ax^2 = 0 with m_ax^2 = (2*g1*(H0^2-3*W0^2)+Mp^2+g3)/g1
+  on torsion-free de Sitter (W0 = H0): m_ax^2 = (-4*H0^2*g1+Mp^2+g3)/g1
+
+Torsion-free de Sitter, det[(3.8),(3.10)] = -1/2*H0*(16*H0^2*Mp^2*g1+3*H0*g1*g3*sigma-4*Mp^4+g1*g3*sigma^2-Mp^2*g3)
+  check: det is proportional to sigma^2 + 3H sigma + m_v^2 with m_v^2 = Mp^2(16 g1 H^2 - 4Mp^2 - g3)/(g1 g3): -1/2*g3*g1*H0
+  det[(3.9),(3.10)] = -1/2*(sigma+3*H0)*(16*H0^2*Mp^2*g1+3*H0*g1*g3*sigma-4*Mp^4+g1*g3*sigma^2-Mp^2*g3)
+
+Torsionful vacuum (A or B), det[(3.8),(3.10)] with lambda and g1 eliminated:
+  -1/16*H0*(H0+2*W0+sigma)*(2*H0-2*W0+sigma)*g3*(4*Mp^2+g3)/W0/(H0+W0)
+  det[(3.9),(3.10)]: -1/16*(H0+2*W0+sigma)*(2*H0-2*W0+sigma)*g3*(4*Mp^2+g3)*(sigma+3*H0)/W0/(H0+W0)
+  roots in sigma: [-2*H0+2*W0, -H0-2*W0]
+
+Axial mass on B: g1 m_ax^2 = 2*g1*(H0^2-3*W0^2)+Mp^2+g3
+  dHw/dH on B = -1/2+1/2*2^(1/2)/((2*g1*h^2+4*Mp^2+g3)/g1)^(1/2)*h  (negative: Hw decreases as H grows)
+  at lambda_c (H = Hw = sqrt((4Mp^2+g3)/(16 g1))): g1 m_ax^2 = 3/4*g3
+  d/dH [g1 m_ax^2] on B = -2/((2*g1*h^2+4*Mp^2+g3)/g1)^(1/2)*((-3*h^2*g1-3*Mp^2-3/4*g3)*2^(1/2)+h*((2*g1*h^2+4*Mp^2+g3)/g1)^(1/2)*g1)
+
+Minkowski: linearised (3.8) = 0
+           linearised (3.9) = 1/2*sigma*(4*Mp^2+g3)*dW-1/2*dH*g3*sigma
+           linearised (3.10) = (-Mp^2-1/4*g3)*dH+(g1*sigma^2+Mp^2+1/4*g3)*dW
+           (3.10) with dH from (3.9): -dW*(4*Mp^4-g1*g3*sigma^2+Mp^2*g3)/g3
+           -> m_0+^2 = -Mp^2*(4*Mp^2+g3)/g1/g3,  m_0-^2 = (Mp^2+g3)/g1
+
+sigma^2 + 3 H sigma + m^2 = 0  <=>  sigma = -3H/2 +- sqrt(9H^2/4 - m^2) = -3H/2 +- i mu, mu^2 = m^2 - 9H^2/4
+  check: 0

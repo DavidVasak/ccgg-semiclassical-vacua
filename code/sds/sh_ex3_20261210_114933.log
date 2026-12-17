@@ -1,0 +1,12 @@
+ex3 g3=0.3000  x = 0.3332895 -0.0000000i  ok  depth 4.6e-10  (3 s)
+ex3 g3=0.3100  x = 0.2828092 -0.0000001i  ok  depth 1.8e-05  (9 s)
+ex3 g3=0.3200  x = 0.2298846 -0.0000000i  ok  depth 3.3e-07  (14 s)
+ex3 g3=0.3300  x = 0.1716337 -0.0000000i  ok  depth 1.3e-06  (21 s)
+ex3 g3=0.3400  x = 0.1050035 -0.0000000i  ok  depth 4.7e-05  (31 s)
+ex3 g3=0.3500  x = 0.0400684 +0.0000000i  ok  depth 2.7e-06  (49 s)
+/home/vasak/Projects/CCGG_semiclassical_vacua/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/home/vasak/Projects/CCGG_semiclassical_vacua/.venv/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+ex3 g3=0.3600  x = -0.0713093 +0.0000000i  ok  depth nan  (71 s)
+ex3: stopped (decaying or lost)

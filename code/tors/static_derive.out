@@ -1,0 +1,25 @@
+Warning, (in anonymous procedure within FieldStrengths) `j` is implicitly
+declared local |../_maple/ccgg_core.mpl:27|
+Warning, (in anonymous procedure within FieldStrengths) `k` is implicitly
+declared local |../_maple/ccgg_core.mpl:29|
+Warning, (in Invariants) `i` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `j` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `m` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `nu` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `al` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `be` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+reduced density free of theta: true
+written static_el_maple.txt
+torsion vanishes for the Levi-Civita values: true
+Warning, (in Rud) `nn` is implicitly declared local |static_derive.mpl:49|
+Warning, (in Rud) `mm` is implicitly declared local |static_derive.mpl:49|
+R1 - (G F'' - F' G')/(F G^3) = 0
+R2 - F'/(r F G^2) = 0
+R3 + G'/(r G^3) = 0
+R4 - (1 - G^2)/(r^2 G^2) = 0

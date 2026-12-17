@@ -1,0 +1,98 @@
+Warning, (in anonymous procedure) `kk` is implicitly declared local
+|nogo_spin2.mpl:42|
+gauge vectors null for all k: true
+
+=== (A) spin-2 blocks depend only on g1, g_t ===
+  a(2+) = [[w^2*gt, I*(2*Mp^2-gt)*w], [-I*(2*Mp^2-gt)*w, -4*g1*w^2-2*Mp^2+gt]]
+  a(2-) = [[4*g1*w^2+2*Mp^2-gt]]
+  independent of c1, c3 at fixed g_t: 2+ true, 2- true
+
+=== (C) kinetic coefficients (w^2 terms) ===
+  2+: metric gt, boost part of the connection -4*g1;  2-: rotation part 4*g1
+  derivatives of the connection in the torsion terms: 0 (must be 0)
+
+=== helicity-2 block for general k = (k0, 0, 0, kz) ===
+  helicity +2 subspace: 3 components (vierbein e_+ e_+, connection (e_+ ^ e_t) e_+, (e_+ ^ e_z) e_+)
+  O_2 Hermitian: true; independent of c1, c3 at fixed g_t: true
+  O_2 = [[1/2*gt*(k0-kz)*(k0+kz), 1/2*I*(2*Mp^2-gt)*k0, 1/2*I*(2*Mp^2-gt)*kz], [-1/2*I*(2*Mp^2-gt)*k0, 1/2*gt-2*k0^2*g1+2*kz^2*g1-Mp^2, 0], [-1/2*I*(2*Mp^2-gt)*kz, 0, -1/2*gt+2*k0^2*g1-2*kz^2*g1+Mp^2]]
+  det O_2 = -1/4*(2*Mp^4+2*K2*g1*gt-Mp^2*gt)*K2*(4*K2*g1+2*Mp^2-gt)   (K2 = k^2)
+
+=== (B) gauge vectors have no spin-2 component ===
+  sum of |projections| onto helicity 2: 0, onto the rest-frame 2+ and 2- blocks: 0
+  an accidental gauge symmetry with a helicity-2 component needs det O_2 = 0 for all k. In det O_2 above the
+  factor (4 g1 K2 + 2 Mp^2 - g_t) has the K2-coefficient 4 g1 <> 0, and (2 g1 g_t K2 + Mp^2 (2 Mp^2 - g_t)) vanishes
+  identically only if g_t = 0 and g_t = 2 Mp^2 at once: det O_2 is not identically zero for any g1 <> 0.
+  det O_2 at g_t = 0: -(k0-kz)*(k0+kz)*(2*g1*k0^2-2*g1*kz^2+Mp^2)*Mp^4;  on the line g_t = 2 Mp^2: -4*(k0-kz)^3*(k0+kz)^3*g1^2*Mp^2
+
+=== (D) masses and residues (healthy scalar: residue +1) ===
+  det a(2-) = 4*g1*w^2+2*Mp^2-gt,  m_2a^2 = -1/4*(2*Mp^2-gt)/g1
+  det a(2+) = -2*w^2*(2*Mp^4+2*g1*gt*w^2-Mp^2*gt),  m_2b^2 = -1/2*Mp^2*(2*Mp^2-gt)/g1/gt
+  m_2b^2 - 2 Mp^2 m_2a^2/g_t = 0
+  residue 2a = 1/4/g1
+  residue 2b = 1/4*(4*Mp^2*g1-Mp^2*gt-2*g1*gt)/Mp^2/g1/gt
+  residue 2b + (Mp^4 + 4 g1^2 m_2b^2)/(4 g1 Mp^4) = 0
+  rank of the 2b residue matrix: 1
+  det O_2(k0 = E + p, kz = E - p) = -E*p*(16*E*g1*p+2*Mp^2-gt)*(8*E*g1*gt*p+2*Mp^4-Mp^2*gt)
+  helicity-2 residue at the 2a pole (trace, general E): -1/64*(256*E^4*g1^2+4*Mp^4-4*Mp^2*gt+gt^2)/(2*Mp^2-gt)/E^2/g1^2
+     rank of the residue matrix: 1
+  helicity-2 residue at the 2b pole (trace, general E): 1/32*(64*E^4*g1^2*gt^2+128*E^2*Mp^4*g1^2+4*Mp^8-128*E^2*Mp^2*g1^2*gt-4*Mp^6*gt+32*E^2*g1^2*gt^2+Mp^4*gt^2)/E^2/gt/(2*Mp^2-gt)/Mp^2/g1^2
+     rank of the residue matrix: 1
+  massless pole off the line: residue matrix rank 1, characteristic polynomial -z^2*(-Mp^2*z+2*E^2+1)/Mp^2
+
+=== (E) the line g_t = 2 Mp^2, general light-like momentum ===
+  O_2 on the line = [[Mp^2*(k0-kz)*(k0+kz), 0, 0], [0, -2*g1*(k0-kz)*(k0+kz), 0], [0, 0, 2*g1*(k0-kz)*(k0+kz)]]
+  O_2 = k^2 N with N polynomial in k: true;  N = [[Mp^2, 0, 0], [0, -2*g1, 0], [0, 0, 2*g1]]
+  det N on the light cone (k0 = kz) = -4*Mp^2*g1^2
+  residue matrix R = N^-1 at k^2 = 0: [[1/Mp^2, 0, 0], [0, -1/2/g1, 0], [0, 0, 1/2/g1]]
+  characteristic polynomial of R: 1/4*(2*g1*z-1)*(2*g1*z+1)*(Mp^2*z-1)/Mp^2/g1^2
+  det R = -1/4/g1^2/Mp^2, trace R = 1/Mp^2
+  2 x 2 principal minors: [-1/2/g1/Mp^2, 1/2/g1/Mp^2, -1/4/g1^2]
+  g1 > 0: negative eigenvalue -1/2/g1a of R, source J = [0, 1, 0] (helicity 2, conserved since no gauge vector has
+     helicity 2), J^+ R J = -1/2/g1a < 0: W(k) = -1/2/g1a/k^2 near k^2 = 0, a massless ghost
+  g1 < 0: negative eigenvalue -1/2/g1a of R, source J = [0, 0, 1] (helicity 2, conserved since no gauge vector has
+     helicity 2), J^+ R J = -1/2/g1a < 0: W(k) = -1/2/g1a/k^2 near k^2 = 0, a massless ghost
+
+=== case analysis (g1 <> 0, all c1, c2, c3) ===
+  residue 2a = 1/(4 g1); residue 2b = -(Mp^4 + 4 g1^2 m_2b^2)/(4 g1 Mp^4), sign -sign(g1) wherever m_2b^2 > 0;
+  m_2a^2 = (g_t - 2 Mp^2)/(4 g1), m_2b^2 = 2 Mp^2 m_2a^2/g_t.
+  g1 > 0, g_t < 2 Mp^2: 2a tachyon.   g1 > 0, g_t > 2 Mp^2: m_2a^2, m_2b^2 > 0, 2b ghost.
+  g1 < 0, g_t < 2 Mp^2: 2a ghost.     g1 < 0, g_t > 2 Mp^2: 2a tachyon.
+  g_t = 2 Mp^2: massless helicity-2 ghost (above). g_t = 0 is covered by 2a (no 2b pole there).
+   g1 =  1, g_t =  1: m_2a^2 = -0.250 residue  0.250; m_2b^2 = -.5000 residue .2500
+   g1 =  1, g_t =  3: m_2a^2 =  0.250 residue  0.250; m_2b^2 = .1667 residue -.4167
+   g1 = -1, g_t =  1: m_2a^2 =  0.250 residue -0.250; m_2b^2 = .5000 residue .7500
+   g1 = -1, g_t =  3: m_2a^2 = -0.250 residue -0.250; m_2b^2 = -.1667 residue .8333e-1
+   g1 =  1, g_t =  0: m_2a^2 = -0.500 residue  0.250; m_2b^2 = "none" residue "-"
+   g1 = -1, g_t =  0: m_2a^2 =  0.500 residue -0.250; m_2b^2 = "none" residue "-"
+   g1 =  1, g_t = -1: m_2a^2 = -0.750 residue  0.250; m_2b^2 = 1.500 residue -1.750
+   g1 = -1, g_t = -1: m_2a^2 =  0.750 residue -0.250; m_2b^2 = -1.500 residue -1.250
+
+=== (F) map to the parity-even PGT couplings of Lin, Hobson & Lasenby (2019), eq. (49) ===
+  r1..r5 = [-1/2*g1, -1/2*g1, -1/4*g1, 0, 0]
+  lambda = Mp^2/2; t1 - (g_t - 2Mp^2)/4 = 0, t2 - (g_a + Mp^2)/2 = 0, t3 - (g_v + 4Mp^2)/8 = 0
+  0-: their m^2 - eq. (spectrummod) = 0
+  0+: their m^2 - eq. (spectrummod) = 0
+  1-: their m^2 - eq. (spectrummod) = 0
+  1+: their m^2 - eq. (spectrummod) = 0
+  2-: their m^2 - eq. (spectrummod) = 0
+  2+: their m^2 - eq. (spectrummod) = 0
+  their no-ghost expressions (> 0 healthy) on the map:
+     0-: 2/g1
+     0+: -(4*Mp^2*c1+2*Mp^2*c2+6*Mp^2*c3-4*Mp^2*g1-2*c1*g1-c2*g1-3*c3*g1)/g1/Mp^2/(2*c1+c2+3*c3)
+     1-: 2*(8*Mp^4+8*Mp^2*c3+4*c1^2+4*c1*c2+4*c1*c3+c2^2+2*c2*c3+3*c3^2)/g1/(2*c1+c2+c3)^2
+     1+: -(4*Mp^4+8*Mp^2*c1-12*Mp^2*c2+12*c1^2-20*c1*c2+11*c2^2)/g1/(-c2+2*c1)^2
+     2-: 2/g1
+     2+: -2*(2*Mp^2*c1+Mp^2*c2-2*Mp^2*g1+2*c1*g1+c2*g1)/g1/Mp^2/(2*c1+c2)
+  random couplings: 2400 (pole, coupling) pairs, 1207 with m^2 > 0, signs of their no-ghost expression and our residue
+     agree in 1207 of them
+  their critical conditions on the map (where their root-theory analysis does not apply):
+     t1 = 0  <=>  -1/2*Mp^2+1/2*c1+1/4*c2 = 0
+     t2 = 0  <=>  1/2*Mp^2+c1-c2 = 0
+     t3 = 0  <=>  1/2*Mp^2+3/8*c3+1/4*c1+1/8*c2 = 0
+     t1 + t2 = 0  <=>  3/2*c1-3/4*c2 = 0
+     t1 + t3 = 0  <=>  3/4*c1+3/8*c2+3/8*c3 = 0
+     t1 + lambda = 0  <=>  1/2*c1+1/4*c2 = 0
+     t3 - lambda = 0  <=>  3/8*c3+1/4*c1+1/8*c2 = 0
+  r-conditions (2r1-2r3+r4, r1-r3+2r4, r1+r4+r5, 2r3+r5, r1, r2): [-1/2*g1, -1/4*g1, -1/2*g1, -1/2*g1, -1/2*g1, -1/2*g1], all nonzero for g1 <> 0
+
+total time 1 s

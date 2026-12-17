@@ -1,0 +1,243 @@
+%=====================================================================
+\section{Which state is the vacuum?}
+\label{sec:energy}
+
+We can now return to the classes of Sec.~\ref{sec:vacuumgeneric} and ask which
+of their members is the vacuum. The ground state of empty spacetime was defined
+in Refs.~\cite{AN,Overview} by vanishing momenta, $q = 0$ and $k = 0$. This is the
+class (i), the torsion-free de Sitter space with $H^2 = g_2$, which exists only
+for $\lambda = \lambda_0$. The class (ii) of torsion-free Einstein spaces with
+$R_{\mu\nu} = -\lambda g_{\mu\nu}$ contains Minkowski spacetime for $\lambda = 0$, de
+Sitter space for $\lambda > 0$ and the Schwarzschild-de Sitter metrics. The state of class (i) is
+the member of class (ii) at $\lambda = \lambda_0$, but since it was proposed as
+the vacuum on its own grounds we keep it as a separate class. Minkowski spacetime has $R = 0$ and hence the constant momentum
+$q = -g_1\bar R \neq 0$. The vacua A and B and the axial vacuum belong to the
+class (iii). Fig.~\ref{fig:decay} places all these states in their classes and
+shows how the unstable ones decay. The torsion-free vacua that are not Einstein
+spaces, the Einstein static universe and the radiation-like expansion
+(\ref{eq:lamrad}) at $\lambda = \lambda_0/2$ and the products of two-dimensional
+spaces at $\lambda_0/6$, exist only at these values of $\lambda$ and are not shown.
+Their stability has not been analysed. The classes thus organise the states that we
+have found, and they do not exclude further vacua outside the symmetric ans\"atze
+of Secs.~\ref{sec:cosmo} and \ref{sec:static}.
+
+\begin{figure}[t]
+\centering
+\input{fig_decay_tikz}
+\caption{Vacuum states of CCGG for $g_1 > 0$, sorted by the classes of
+Sec.~\ref{sec:vacuumgeneric}, and their decays. The state of class (i), with
+vanishing momenta, is the member of class (ii) at $\lambda = \lambda_0$ (dotted
+line). Green, stable against all homogeneous perturbations in the range given,
+but with ghosts in spin 1 and spin 2 (Sec.~\ref{sec:ghosts}). Red, unstable for all
+couplings. Grey, not analysed. Arrows show the growing modes and where they lead.
+The solid arrow is a computed nonlinear evolution (Fig.~\ref{fig:evolution}). The
+dashed arrows follow from the linear instabilities, with end states that are
+either suggested by the exchange of stability at $\lambda_c$ or not yet known.}
+\label{fig:decay}
+\end{figure}
+
+\paragraph{The analogy with mechanics points to flat spacetime.} The definition
+by vanishing momenta copies $p = 0$ from point mechanics. For a Hamiltonian with
+a linear term, $H = p^2/2m + \alpha p$, the minimum lies at $p = -m\alpha$, where
+the velocity vanishes, and not at $p = 0$. In CCGG the velocity corresponds to
+the curvature, since $\partial\mathcal{H}_{\mathrm{Gr}}/\partial q \propto R$. The
+stationary point of $\mathcal{H}_{\mathrm{Gr}}$ with respect to $q$ is therefore
+$R = 0$, not $q = 0$. This argument concerns the Hamiltonian density at a point.
+It does not take into account the dynamics, and the dynamics will overrule it.
+
+\paragraph{The metric energy-momentum tensor of spacetime cannot decide.} The vierbein equation in the
+momentum form (\ref{eq:Vq}) is the zero-energy condition
+$\Theta_k{}^\rho + T_k{}^\rho = 0$ \cite{Overview}. On every vacuum solution the
+metric energy-momentum tensor is therefore $\Theta_k{}^\rho =
+-\theta_{\mathrm{vac}}e_k{}^\rho$, on de Sitter spacetime, on the
+Schwarzschild-de Sitter metrics and on the torsionful vacua alike. It takes the
+same value on all candidates and cannot rank them. Off the solutions it is not
+bounded below, for two reasons. Firstly, the term $-2g_2q_{kj}{}^{\rho\nu}e^j{}_\nu$
+of \eq{eq:Vq} is linear in $q$, so that $q = 0$ is not an extremum of
+$\Theta_k{}^\rho$. Secondly, the terms quadratic in $q$ and $k$ have the form of the
+energy-momentum tensor of a Yang-Mills field, but for a gauge group that is not
+compact. In the energy-momentum tensor of a Yang-Mills field with a compact group
+such as $SU(2)$, the energy density is a sum of squares of the field strengths,
+$\frac12(\boldsymbol{E}^2 + \boldsymbol{B}^2)$, and is positive. For the Lorentz
+group the curvature components that belong to boosts and those that belong to
+rotations enter with opposite signs, because the invariant metric on the Lie
+algebra of the Lorentz group is indefinite. The quadratic part of the energy
+density is then a difference of two positive quantities.
+
+The static case makes this explicit. In \eq{eq:Ett}, the time component of the
+vierbein equation, the quadratic term is
+\begin{equation}
+  g_1\left(\mathcal{R}_1^2 + 2\mathcal{R}_2^2 - 2\mathcal{R}_3^2 - \mathcal{R}_4^2\right) .
+\end{equation}
+$\mathcal{R}_1$ and $\mathcal{R}_2$ are the curvatures of the planes that contain
+the time direction, i.e.\ the tidal accelerations felt by a static observer in
+the radial and in the tangential direction. They belong to the boost generators.
+$\mathcal{R}_3$ and $\mathcal{R}_4$ are the curvatures of purely spatial planes
+and belong to the rotation generators. The factors two count the two tangential
+directions. The two groups enter with opposite signs. For the Schwarzschild
+metric with $r_s = 2M$ one has $\mathcal{R}_1 = \mathcal{R}_4 = -2M/r^3$ and
+$\mathcal{R}_2 = \mathcal{R}_3 = M/r^3$, and the quadratic term is
+$g_1(4 + 2 - 2 - 4)M^2/r^6 = 0$. It vanishes not because the curvature is small
+but because the boost and the rotation parts cancel exactly. A configuration with
+larger spatial curvature at the same tidal acceleration has a negative quadratic
+energy density, and one with smaller spatial curvature a positive one. Energy
+arguments of the kind used in General Relativity, which rely on positive energy
+densities, are therefore not available.
+
+\paragraph{The criterion is dynamical.} In a covariant theory a negative energy of spacetime
+is not a defect in itself, since geometry carries minus the energy of
+matter. What distinguishes a vacuum is its stability. Its perturbations must not
+grow, they should have kinetic terms of the right sign, and the conserved charge
+defined at infinity should be bounded below. The first of these conditions is
+what Sec.~\ref{sec:stability} tests for homogeneous perturbations. The second
+fails. Sec.~\ref{sec:ghosts} showed that every state that passes the first test
+has kinetic terms of the wrong sign in spin 1 and spin 2, and that the spin-1
+multiplet concerned oscillates with negative energy except near $\lambda_c$. The
+expansion damps these modes, and in the homogeneous sector the stable states are
+stable also beyond the linear level. An indefinite
+quadratic form of the kind found here is known to lead to ghost or tachyon modes
+in quadratic Poincar\'e gauge theories unless the couplings are restricted
+\cite{Sezgin1980,YoNester1999}. In CCGG, flat spacetime keeps at least one
+tachyon for every choice of the couplings, \eq{eq:spectrum} and
+Fig.~\ref{fig:masses}.
+
+\paragraph{The answer.} By the criterion of linear stability against homogeneous
+perturbations, and for $g_1 > 0$ and $\Mp^2/2 \le g_3 \le 8\Mp^2$, the vacuum of CCGG is
+\begin{itemize}
+\item vacuum B, a de Sitter space with vector torsion and a torsional dark energy
+  $\Lambda_T > 0$, for $\lambda < \lambda_c$,
+\item torsion-free de Sitter space with $H^2 = \lambda/3$ for
+  $\lambda_c < \lambda < \lambda_{\mathrm{ax}}$,
+\end{itemize}
+and no stable homogeneous state exists for $\lambda > \lambda_{\mathrm{ax}}$. Outside
+this range of $g_3$ the boundaries move slightly, as described in
+Sec.~\ref{sec:dSstab}. Minkowski spacetime is never the vacuum. For empty spacetime, $\lambda = \lambda_0$,
+the vacuum is the $q = 0$ state of Refs.~\cite{AN,Overview} if
+$\Mp^2 < g_3 < 4\Mp^2$, and vacuum B if $g_3 > 4\Mp^2$. The definition of the
+ground state by vanishing momenta is thus confirmed in a window of the torsion
+coupling, by a dynamical argument rather than by an energy argument. The ghost
+does not change this verdict for homogeneous perturbations. Vacuum B is an
+attractor of the full nonlinear homogeneous equations, and perturbations that
+change its Hubble rate or its torsion by amounts comparable to their own values
+decay back to it (Sec.~\ref{sec:ghosts}). Small perturbations that vary in space,
+plane waves of the vierbein and the connection, do not grow either at the points
+computed (Sec.~\ref{sec:late}). Whether a ghost of short wavelength
+destabilises the state once it couples to ordinary modes and to matter is the
+question of Sec.~\ref{sec:limits}.
+
+\paragraph{What vacuum B is.} Since vacuum B is the stable state over a wide
+range of $\lambda$, we recall its physical content. Its metric is that of de
+Sitter space, a homogeneous and isotropic universe that expands exponentially
+with the Hubble rate $H$. Unlike the torsion-free de Sitter space of the same
+$\lambda$, it carries a torsion that is the same at every point and in every
+direction of space. This torsion is a pure vector torsion along the cosmic time
+direction, $v_t = \frac32(\Hw - H)$, \eq{eq:vsflrw}.
+Physically it means that the connection of CCGG transports frames as if space
+expanded at the rate $\Hw$ instead of $H$, with $0 < \Hw < H$ for
+$\lambda < \lambda_c$. Observers comoving with the expansion see no direction
+singled out and no rotation, only a mismatch between the expansion of the metric
+and that of the connection. The torsion contributes to the expansion as a
+cosmological constant of its own, the torsional dark energy $\Lambda_T$ of
+\eq{eq:LambdaT}, so that $3H^2 = \lambda + \Lambda_T$ with $\Lambda_T > 0$. A
+universe in vacuum B thus expands faster than the bare cosmological constant
+$\lambda$ would allow. Matter that couples only to the metric sees an ordinary
+de Sitter space with a larger effective cosmological constant. Since the spin
+density of a Dirac field couples only to the axial torsion, Dirac fields at
+minimal coupling do not feel the torsion of B either (Sec.~\ref{sec:AB}). For
+ordinary matter, vacuum B is a de Sitter universe whose dark energy comes from the
+geometry.
+
+\subsection{The observed cosmological constant}
+\label{sec:observed}
+
+So far $\lambda$ was a free parameter, and the numerical examples used values of
+order $\Mp^2/g_1$. The universe we observe has a small effective cosmological
+constant. With the Hubble rate $H_0 = 67.4\,\mathrm{km\,s^{-1}Mpc^{-1}}$ and the
+fraction $\Omega_\Lambda = 0.685$ of dark energy \cite{Planck2018},
+\begin{equation}
+  \Lambda_{\mathrm{obs}} = 3\Omega_\Lambda H_0^2 \approx 7.2\times10^{-121}\,\Mp^2 .
+\end{equation}
+If the present universe is close to one of the stable homogeneous states, its
+expansion rate must be that of the state, $3H^2 = \Lambda_{\mathrm{obs}}$. What
+does this require of the couplings?
+
+\paragraph{The bound on $g_1$.} The three kinds of stable states give, for
+$g_1, g_3 > 0$, the following.
+\begin{itemize}
+\item \emph{Vacuum B.} By \eq{eq:LambdaT},
+  $3H^2 = \lambda_c + (4\Mp^2/g_3)(\lambda_c - \lambda)$, and B is stable only for
+  $\lambda < \lambda_c$. The second term is then positive, so that
+  $3H^2 > \lambda_c = 3(4\Mp^2 + g_3)/16g_1$.
+\item \emph{Torsion-free de Sitter space} is stable only for $\lambda > \lambda_c$,
+  and $3H^2 = \lambda > \lambda_c$.
+\item \emph{The $q = 0$ state} has $3H^2 = \lambda_0 = 3\Mp^2/2g_1$, which lies in the
+  window above $\lambda_c$.
+\end{itemize}
+In every case $3H^2 > \lambda_c$, whatever the vacuum energy of matter. With
+$3H^2 = \Lambda_{\mathrm{obs}}$ this gives
+\begin{equation}
+  g_1 > \frac{3\left(4\Mp^2 + g_3\right)}{16\,\Lambda_{\mathrm{obs}}}
+  \approx 1.0\times10^{120}\left(1 + \frac{g_3}{4\Mp^2}\right) .
+  \label{eq:g1lower}
+\end{equation}
+The curvature-squared coupling is thus a very large number, and the cosmological
+constant problem reappears in a new form. Instead of a cosmological term
+$10^{120}$ times smaller than the Planck scale, the theory needs a dimensionless
+coupling $10^{120}$ times larger than one. The self-accelerating solution of
+Ref.~\cite{NRR2017} makes the same trade, since its small effective cosmological
+constant requires a large hierarchy between the dimensionless couplings of its
+quadratic terms. The tuning of the vacuum energy of matter is not removed. On B, $3H^2 = \Lambda_{\mathrm{obs}}$ requires
+$\lambda_c - \lambda = g_3(\Lambda_{\mathrm{obs}} - \lambda_c)/4\Mp^2$, so that
+$\lambda = \lambda_0 + \theta_{\mathrm{vac}}/\Mp^2$ must itself be of the size of
+$\Lambda_{\mathrm{obs}}$, as in General Relativity. For larger positive $\lambda$
+no stable homogeneous state exists, and a large negative $\lambda$ makes the
+expansion of B too fast.
+
+\paragraph{Consequences.} The bound (\ref{eq:g1lower}) changes the meaning of
+the scales of this paper.
+\begin{enumerate}
+\item \emph{The natural length is at least of the order of the Hubble radius.} With
+  $\Lambda_{\mathrm{obs}} = 3\Omega_\Lambda H_0^2$ the bound (\ref{eq:g1lower}) reads
+  $L > R_H\sqrt{(4\Mp^2 + g_3)/(16\,\Omega_\Lambda\Mp^2)}$ for the unit of length
+  $L = \sqrt{g_1}/\Mp$ of the scaling symmetry, where $R_H = 1/H_0 \approx 10^{26}\,$m
+  is the Hubble radius. For $g_3 = \frac57\Mp^2$ this is $L > 0.66\,R_H$. This
+  lower bound is nearly reached in the window of torsion-free de
+  Sitter space, where $\lambda_c < \lambda < \lambda_{\mathrm{ax}}$ and
+  $\lambda_{\mathrm{ax}} < 4\lambda_c$, in the $q = 0$ state, where
+  $\lambda_0 = 8\lambda_c/(4 + g_3/\Mp^2)$, and on vacuum B close to $\lambda_c$. There,
+  for $g_3$ of order $\Mp^2$, $L$ is of the order of the Hubble radius. On B far below
+  $\lambda_c$, or for $g_3 \gg \Mp^2$, $L$ is larger. The masses of the torsion
+  modes, $m \sim \Mp/\sqrt{g_1}$, are thus at most of the order of the present Hubble
+  rate, $10^{-33}\,$eV. All numerical results of Secs.~\ref{sec:cosmo} and
+  \ref{sec:stability} were obtained at $g_1\lambda$ of order one, and by the
+  scaling symmetry they describe this physical regime directly. The relaxation of
+  the homogeneous states, which takes a few Planck times at $g_1 = 7/3$
+  (Fig.~\ref{fig:evolution}), takes a few Hubble times, i.e.\ a few times the
+  present age of the universe.
+\item \emph{Every black hole is small.} A black hole of the mass of the Sun has
+  $r_h \approx 3\,$km, Sgr A$^*$ about $10^{10}\,$m and M87$^*$ about $2\times10^{13}\,$m.
+  All astrophysical black holes, and all black holes down to the Planck mass, have
+  $r_h/L$ below $10^{-13}$. Their stability is therefore decided
+  by the limit $r_h \ll L$ of Sec.~\ref{sec:hairy}. There, small Schwarzschild-de
+  Sitter black holes are unstable at every $g_3$ computed,
+  $0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$, with growth rates of at least
+  $0.7\,\kappa_h$, i.e.\ with linear e-folding times below a millisecond for a stellar black
+  hole. How long the linear growth lasts depends on the size of the initial
+  perturbation, and the end state is not known. If CCGG is
+  to describe the observed black holes, they must be other solutions, which are not
+  known.
+\item \emph{The torsional dark energy.} If the universe is in vacuum B, the
+  observed dark energy is the torsional term $\Lambda_T$ of \eq{eq:LambdaT}
+  together with $\lambda$. For $g_3 > 4\Mp^2$ empty spacetime, $\lambda = \lambda_0$,
+  lies below $\lambda_c$ and its stable state is B. This makes vacuum B a
+  candidate for the present state of the universe, with $g_1 \gtrsim 10^{120}$ and
+  $g_3 > 4\Mp^2$. Black holes do not select this range, since the small
+  Schwarzschild-de Sitter black holes are unstable at every $g_3$ computed (item 2).
+\item \emph{The early universe.} Any epoch with a Hubble rate far above $H_0$, such
+  as inflation or the radiation era, has $\lambda \gg \lambda_{\mathrm{ax}}$ if it is
+  described by a de Sitter state. There the axial mass (\ref{eq:dSmasses}) is
+  $m_{\mathrm{ax}}^2 \approx -4H^2$, and the axial torsion grows with the exponent
+  $\sigma = -\frac32H + \frac52H = H$, i.e.\ like the scale factor. Whether this is
+  a physical instability of the early universe in CCGG, or is tamed by matter and
+  by the nonlinear terms, is an open question.
+\end{enumerate}

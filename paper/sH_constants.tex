@@ -1,0 +1,59 @@
+%---------------------------------------------------------------------
+\section{Constants and thresholds}
+\label{sec:constants}
+
+Table~\ref{tab:constants} collects the constants that appear in this paper, with
+their formulas, their values at the sample couplings (\ref{eq:sample}) and the
+place where they are introduced. All values of $\lambda$ that delimit stable
+states are thresholds at which a squared mass of Sec.~\ref{sec:dSstab} changes
+sign. By the scaling symmetry (\ref{eq:scaling}) every threshold has the form
+$\lambda = f(g_3/\Mp^2)\,\Mp^2/g_1$, and every length the form
+$\ell = f(g_3/\Mp^2)\sqrt{g_1}/\Mp$.
+
+\begin{table}[p]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright}p{1.5cm}>{\raggedright}p{4.9cm}>{\raggedright}p{2.0cm}>{\raggedright\arraybackslash}p{6.0cm}}
+\toprule
+symbol & formula & sample value & meaning \\
+\midrule
+\multicolumn{4}{l}{\emph{Couplings and cosmological term}} \\
+$\Mp$ & $(8\pi G)^{-1/2}$ & $1$ & reduced Planck mass, unit of mass \\
+$g_1$, $g_3$ & & $\frac73$, $\frac57\Mp^2$ & couplings of $R^2$ and $S^2$, \eq{eq:L} \\
+$L$ & $\sqrt{g_1}/\Mp$ & $1.53\,\Mp^{-1}$ & unit of length of the scaling symmetry, \eq{eq:Lunit}, small black holes have $r_h \ll L$ \\
+$g_2$ & $\Mp^2/2g_1$ & $0.214\,\Mp^2$ & curvature of the ground state of \cite{Overview} \\
+$\lambda$ & $\lambda_0 + \theta_{\mathrm{vac}}/\Mp^2$ & free & effective cosmological term, \eq{eq:lambdaeff} \\
+$\lambda_0$ & $3\Mp^2/2g_1$ & $0.643\,\Mp^2$ & empty spacetime, $q = 0$ state \\
+\midrule
+\multicolumn{4}{l}{\emph{Homogeneous vacua (Secs.~\ref{sec:cosmo} and \ref{sec:stability})}} \\
+$\kappa$ & $\frac{3(4\Mp^2 + g_3)^2 - 64\Mp^2g_1\lambda}{48g_1g_3}$ & $0.833\,\Mp^2$ ($\lambda = 0$) & $H^2$ of vacua A and B, \eq{eq:kappa} \\
+$\lambda_\kappa$ & $3(4\Mp^2 + g_3)^2/64\Mp^2g_1$ & $0.447\,\Mp^2$ & A and B exist for $\lambda < \lambda_\kappa$ \\
+$\lambda_c$ & $3(4\Mp^2 + g_3)/16g_1$ & $0.379\,\Mp^2$ & $0^+$ (vector torsion) threshold, exchange of stability of B and de Sitter \\
+$\lambda_{\mathrm{ax}}$ & $3(\Mp^2 + g_3)/4g_1$ & $0.551\,\Mp^2$ & $0^-$ (axial torsion) threshold, upper end of the window \\
+$\lambda_2$ & $3(2\Mp^2 - g_3)/8g_1$ & $0.207\,\Mp^2$ & both spin-2 multiplets of de Sitter stable above \\
+$\lambda_{1b}$ & $\frac{3(4\Mp^2 + g_3)(2\Mp^2 - g_3)}{8g_1(4\Mp^2 - g_3)}$ & $0.296\,\Mp^2$ & $1b$ multiplet of de Sitter stable above ($g_3 < 4\Mp^2$) or below ($g_3 > 4\Mp^2$) \\
+$\lambda_{1a}$ & $(1 + g_3/\Mp^2)\lambda_2$ & $0.354\,\Mp^2$ & $1a$ multiplet of de Sitter stable above \\
+$\lambda_{1B}$ & from $W/H = r^*$, Sec.~\ref{sec:dSstab} & none ($g_3 > \Mp^2/2$) & spin-1 threshold of B for $g_3 < \Mp^2/2$ \\
+$\Lambda_T$ & $(4\Mp^2 + g_3)(\lambda_c - \lambda)/g_3$ & & torsional dark energy of B, \eq{eq:LambdaT} \\
+\midrule
+\multicolumn{4}{l}{\emph{Black holes in CCGG (Sec.~\ref{sec:hairy})}} \\
+$\lambda_b(r_h)$ & numerical & $0.367\,\Mp^2$ ($r_h = 0.3$) & bifurcation of the hairy branch \\
+$r_h^*$ & $\lambda_b(r_h^*) = \lambda_c$ & $0.245\,\Mp^{-1}$ & hair inside the de Sitter window for $r_h < r_h^*$ \\
+$r_{\mathrm N}$ & $1/\sqrt{\lambda}$ & $1.58\,\Mp^{-1}$ ($\lambda = 0.4$) & Nariai limit, largest black hole \\
+$\chi$ & $\Delta a_2(r_h)$ & $-0.04$ to $0.19\,\Mp$ & hair parameter, boost contortion at the horizon \\
+$\kappa_h$ & $h'(r_h)/2\sigma(r_h)$, $1/2r_h$ for Schwarzschild & & surface gravity, unit of the radial growth rates $\Omega$ \\
+$g_3^*$ & numerical & $3.8316\,\Mp^2$ & slow mode of small black holes becomes static, \eq{eq:g3star} \\
+ & $4\Mp^2/((n+2)^2 - 2)$ & $2$, $\frac47$, $\frac27\,\Mp^2$, \dots & exact static modes of small black holes, \eq{eq:g3tower} \\
+\midrule
+\multicolumn{4}{l}{\emph{Modified theory, example point $g_1 = 1$, $g_3 = 3\Mp^2$, $\alpha_3 = -2\Mp^2$ (Sec.~\ref{sec:modified})}} \\
+$g_{\mathrm v}$ & $g_3 + 3\alpha_3$ & $-3\Mp^2$ & weight of the vector torsion \\
+$\lambda_c$, $\lambda_\kappa$ & $3(4\Mp^2 + g_{\mathrm v})/16g_1$, $3(4\Mp^2 + g_{\mathrm v})^2/64\Mp^2g_1$ & $0.1875$, $0.047\,\Mp^2$ & thresholds with $g_3 \to g_{\mathrm v}$ \\
+$r_b$, $M_b$ & numerical, $4\pi\Mp^2r_b$ & $0.804\,\Mp^{-1}$, $10.1\,\Mp$ & hair appears ($\lambda = 0$) \\
+$r_*$, $M_*$ & numerical, $4\pi\Mp^2r_*$ & $3.31\,\Mp^{-1}$, $41.5\,\Mp$ & Schwarzschild without growing radial mode found above \\
+\bottomrule
+\end{tabular}
+\caption{Constants and thresholds. Numerical values are at the sample couplings
+(\ref{eq:sample}) of CCGG unless stated, in units of $\Mp = 1$. All thresholds of the
+homogeneous spectrum are derived in closed form (Appendix~\ref{app:flrw}).}
+\label{tab:constants}
+\end{table}

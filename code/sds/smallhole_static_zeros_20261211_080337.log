@@ -1,0 +1,11 @@
+sign change of c_a/c_b in [0.15562, 0.15754]: g3 = 0.1574233422  pole (c_b = 0), no mode
+sign change of c_a/c_b in [0.21145, 0.21406]: g3 = 0.2138309936  zero of c_a: ZERO MODE
+sign change of c_a/c_b in [0.23904, 0.24199]: g3 = 0.2410470791  pole (c_b = 0), no mode
+sign change of c_a/c_b in [0.35827, 0.36269]: g3 = 0.3583596621  zero of c_a: ZERO MODE
+sign change of c_a/c_b in [0.42019, 0.42538]: g3 = 0.4215261527  pole (c_b = 0), no mode
+sign change of c_a/c_b in [0.74774, 0.75697]: g3 = 0.7501316571  zero of c_a: ZERO MODE
+sign change of c_a/c_b in [0.96737, 0.97930]: g3 = 0.9757850130  pole (c_b = 0), no mode
+sign change of c_a/c_b in [3.82002, 3.86715]: g3 = 3.8316457340  zero of c_a: ZERO MODE
+minimum of the 2nd principal angle at g3 ~ 0.17378 (sin 3.8e-05): candidate two-dimensional event
+minimum of the 2nd principal angle at g3 ~ 0.57094 (sin 4.2e-05): candidate two-dimensional event
+done (180 s)

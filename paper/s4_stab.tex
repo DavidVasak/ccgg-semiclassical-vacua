@@ -1,0 +1,1327 @@
+%=====================================================================
+\section{Modes, masses and stability}
+\label{sec:stability}
+
+A vacuum must be stable. In this section we test the homogeneous vacua of
+Sec.~\ref{sec:cosmo} against small perturbations. The section is written for
+readers who have not met this kind of analysis before. Sec.~\ref{sec:modes}
+explains what is perturbed, what a mode is, how it is labelled by its spin, how
+its mass and its energy arise from the Lagrangian, and what they tell us about
+stability. Fig.~\ref{fig:method} summarises the procedure. The following
+subsections apply it to flat spacetime, to the de Sitter states and to the sign of
+the energy of the modes. Appendix~\ref{sec:constants} collects the
+constants and thresholds used in the rest of the paper.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  bx/.style={draw,rounded corners=2pt,align=center,text width=2.55cm,inner sep=3pt,minimum height=1.25cm,fill=gray!6},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+\node[bx] (a) at (0,0) {\textbf{background}\\ vacuum $(\bar e,\bar\omega)$\\ e.g.\ de Sitter, B};
+\node[bx] (b) at (3.05,0) {\textbf{perturbation}\\ $h^i{}_k(t)$, $w_{ijk}(t)$\\ 40 components};
+\node[bx] (c) at (6.1,0) {\textbf{quadratic action}\\ $L_2 = a^3\big(\tfrac12\dot X^{\mathrm T}\!A\dot X$\\ $+\dot X^{\mathrm T}\!BX + \tfrac12 X^{\mathrm T}CX\big)$};
+\node[bx] (d) at (9.15,0) {\textbf{modes}\\ $X = X_0\,\mathrm{e}^{\sigma t}$\\ $\det M(\sigma) = 0$};
+\node[bx,fill=cTF!8] (e) at (12.2,0) {\textbf{labels}\\ spin and parity,\\ mass $m^2$, energy sign};
+\foreach \u/\v in {a/b,b/c,c/d,d/e} \draw[arr] (\u) -- (\v);
+\node[align=center,font=\scriptsize,gray] at (3.05,-1.05) {gauge fixed, 30 left};
+\node[align=center,font=\scriptsize,gray] at (9.15,-1.05) {$\mathrm{Re}\,\sigma > 0$: unstable};
+\node[align=center,font=\scriptsize,gray] at (12.2,-1.05) {$m^2<0$: tachyon\\ energy $<0$: ghost};
+\end{tikzpicture}
+\caption{How the stability of a vacuum is tested. The background is perturbed,
+the action is expanded to second order in the perturbation, and the resulting
+linear equations are solved by exponentials. Each solution, a mode, is labelled by
+its behaviour under rotations, by its effective squared mass and by the sign of
+its energy.}
+\label{fig:method}
+\end{figure}
+
+\subsection{Perturbations, modes and masses}
+\label{sec:modes}
+
+\paragraph{The perturbation.} Let $(\bar e, \bar\omega)$ be a homogeneous vacuum
+of Sec.~\ref{sec:cosmo}. We write the perturbed fields in the frame of the
+background,
+\begin{equation}
+  e^i{}_\mu = \left(\delta^i_k + h^i{}_k\right)\bar e^k{}_\mu , \qquad
+  \omega_{ij\mu} = \left(\bar\omega_{ijk} + w_{ijk}\right)\bar e^k{}_\mu ,
+  \label{eq:pertansatz}
+\end{equation}
+with sixteen frame components $h^i{}_k(t)$ of the vierbein perturbation and
+twenty-four frame components $w_{ijk}(t) = -w_{jik}(t)$ of the connection
+perturbation. The perturbations are measured in the frame of the background,
+i.e.\ relative to $\bar e$. The coordinate components of the perturbation,
+$\delta e^b{}_c = h^b{}_d\,\bar e^d{}_c = a\,h^b{}_c$, grow with the scale factor
+even if the deformation itself does not, while the frame components $h$ measure
+the relative deformation of space, e.g.\ $h^1{}_1 = 0.01$ means that the
+$x^1$-direction is stretched by one per cent, whatever the value of $a$. In these
+variables the scale factor drops out of the field strengths. On de Sitter space,
+where $H$ and $\Hw$ are constant, the frame components of the background fields
+are then constant, and so are the coefficients of the equations for $h$ and $w$.
+Only the volume factor $a^3$ of the action remains, which produces the friction
+term below. We restrict the perturbations to depend on time only. Such
+\emph{homogeneous perturbations} are the long-wavelength limit of general
+perturbations. They are the most important ones for a cosmological background,
+since in an expanding universe every perturbation is eventually stretched to
+large wavelength (Sec.~\ref{sec:late}).
+
+Ten of the forty components can be changed by the gauge freedom of the theory,
+six by local Lorentz transformations and four by changes of the coordinates. We
+fix this freedom by keeping only the symmetric spatial part $h_{ab} = h_{ba}$ of
+the vierbein perturbation and all components of $w$. This leaves the thirty
+variables $X = (h_{ab}, w_{ijk})$. The remaining zero exponents, which belong to
+constant linear coordinate transformations of space, are recognised and
+discarded.
+
+\paragraph{Volume and shear.} The six components $h_{ab}$ describe how space is
+deformed, and two combinations of them have a direct meaning. The volume of a
+small region changes by the factor $\det(1 + h) = 1 + h_{aa} + \dots$, so that the
+trace $h_{aa}$ is the relative change of volume. The traceless part
+$h_{ab} - \frac13\delta_{ab}h_{cc}$ changes the shape at fixed volume, stretching
+space in some directions and compressing it in others. The corresponding rates
+are those of the comoving observers, whose four-velocity $u$ is normal to the
+slices of constant time. In General Relativity the motion of such a family of
+observers is described by the expansion tensor
+$K^a{}_b = \frac12\gamma^{ac}\dot\gamma_{cb}$, where $\gamma_{ab}$ is the metric of
+the slices. Its trace $\theta = K^a{}_a$ is the rate of change of volume,
+$\dot V/V = \theta$, which is $3H$ for an isotropic expansion. Its traceless part
+$\sigma^a{}_b = K^a{}_b - \frac13\delta^a_b\theta$ is the \emph{shear}, the rate of
+change of shape, and we measure its size by
+$\sigma_{\mathrm{sh}} = (\sigma^a{}_b\sigma^b{}_a)^{1/2}$. For the perturbed slices,
+$\gamma_{ab} = a^2(\delta + h)^2_{ab}$, to linear order
+\begin{equation}
+  \theta = 3H + \dot h_{aa} , \qquad
+  \sigma_{ab} = \dot h_{ab} - \tfrac13\delta_{ab}\dot h_{cc} .
+  \label{eq:thetasigma}
+\end{equation}
+The two quantities enter the Raychaudhuri equation of General Relativity,
+$\dot\theta = -\frac13\theta^2 - \sigma_{\mathrm{sh}}^2 - R_{\mu\nu}u^\mu u^\nu$
+\cite{MTW}, which shows that shear always decelerates the expansion of volume.
+The spin-0 part of $h_{ab}$ thus changes the expansion rate, the spin-2 part the
+shear.
+
+\paragraph{Quadratic action and linearised equations.} Inserting
+\eq{eq:pertansatz} into the action (\ref{eq:L}) and keeping the terms of second
+order in the perturbation gives the quadratic Lagrangian (Appendix~\ref{app:flrw})
+\begin{equation}
+  L_2 = a^3\left(\tfrac12\dot X^{\mathrm T}A\dot X + \dot X^{\mathrm T}BX
+  + \tfrac12 X^{\mathrm T}CX\right) ,
+  \label{eq:L2}
+\end{equation}
+with constant $30\times30$ matrices $A$, $B$ and $C$ that depend on $H$, $\Hw$
+and the couplings. The factor $a^3$ is the volume of space. $A$ is the kinetic
+matrix, $C$ the potential, and $B$ couples velocities and displacements. The
+Euler-Lagrange equations of $L_2$ are the linearised field equations,
+\begin{equation}
+  A\ddot X + \left(B - B^{\mathrm T} + 3HA\right)\dot X + \left(3HB - C\right)X = 0 ,
+  \label{eq:lineq}
+\end{equation}
+where the terms with $3H$ come from the time derivative of $a^3$.
+
+\paragraph{Modes.} Since the coefficients are constant, \eq{eq:lineq} is solved by
+exponentials. A \emph{mode} is a solution
+\begin{equation}
+  X(t) = X_0\,\mathrm{e}^{\sigma t} , \qquad
+  M(\sigma)\,X_0 = 0 , \qquad
+  M(\sigma) = \sigma^2A + \sigma\left(B - B^{\mathrm T} + 3HA\right) + 3HB - C ,
+  \label{eq:mode}
+\end{equation}
+with a complex exponent $\sigma$ and a fixed pattern $X_0$ of components. The
+exponents are the roots of $\det M(\sigma) = 0$, and the vector $X_0$ tells which
+fields the mode moves. A background is \emph{linearly stable} if no exponent has
+a positive real part, apart from exponents that belong to coordinate or Lorentz
+transformations, which do not change the geometry.
+
+\paragraph{Spin.} The homogeneous vacua are isotropic, and so are their
+linearised equations. The thirty variables can therefore be sorted by their
+behaviour under spatial rotations, as a field is decomposed into states of
+definite angular momentum. Table~\ref{tab:spincontent} shows the decomposition.
+A spatial tensor with two indices splits into a trace (spin 0), an antisymmetric
+part, which is equivalent to a vector (spin 1), and a symmetric traceless part
+(spin 2). For example, the symmetric $h_{ab}$ has the trace (spin 0, the volume)
+and a symmetric traceless part (spin 2, the shear), and no spin-1 part. Components
+that contain the Levi-Civita symbol $\epsilon_{abc}$ change sign under spatial
+reflection. A mode of spin $j$ comes in a multiplet of
+$2j + 1$ modes with the same exponent. Spin 0 is a single mode, which is even
+($0^+$) or odd ($0^-$) under spatial reflection. Spin 1 is a triplet, spin 2 a
+quintuplet. The multiplicity of a root of $\det M$ thus identifies the spin, and
+$M$ splits into blocks of definite spin and parity that do not couple. We label
+the two massive spin-1 and the two massive spin-2 multiplets by $a$ and $b$. The
+time components $w_{0b0}$ and $w_{bc0}$ of the connection carry no time
+derivative in the action. They are Lagrange multipliers, whose equations are
+constraints, as in Sec.~\ref{sec:evolution}. After the constraints have been
+solved, the counting of Table~\ref{tab:spincontent} leaves two spin-0
+multiplets, two spin-1 multiplets and two massive spin-2 multiplets, together
+with one more spin-2 multiplet, the massless graviton. It is the traceless part
+of $h_{ab}$, a shear of space, together with the change of the boost part of the
+connection, $w_{0(ab)} = \dot h_{ab} + Hh_{ab}$, that the Levi-Civita connection of the
+sheared metric would have. It therefore carries no torsion and is the
+gravitational wave of General Relativity, here in its homogeneous limit
+(Appendix~\ref{app:flrw}). Its two exponents are $0$ and $-3H$, as for a
+homogeneous gravitational wave, whose shear obeys $\ddot h_{ab} + 3H\dot h_{ab} = 0$. The exponent $0$ describes a
+constant deformation $h_{ab}$, which can be undone by a constant linear change of
+the coordinates, and the exponent $-3H$ a shear rate $\dot h_{ab}$ that the
+expansion dilutes as $a^{-3}$.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{>{\raggedright}p{3.1cm}>{\raggedright}p{1.6cm}>{\raggedright}p{2.2cm}>{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+variables & number & spin content & meaning \\
+\midrule
+$h_{ab}$ (symmetric) & 6 & $0^+ \oplus 2$ & volume (trace) and shear of space \\
+$w_{0ab}$ & 9 & $0^+ \oplus 1 \oplus 2$ & boost part of the connection, i.e.\ change of velocities by parallel transport \\
+$w_{bca} = \epsilon_{bcd}\Pi_{da}$ & 9 & $0^- \oplus 1 \oplus 2$ & rotation part of the connection, i.e.\ twist of frames by parallel transport \\
+$w_{0b0}$, $w_{bc0}$ & 3 + 3 & $1 \oplus 1$ & time components, Lagrange multipliers \\
+\midrule
+massive modes & & \multicolumn{2}{l}{$0^+$, $0^-$, $1a$, $1b$, $2a$, $2b$, i.e.\ $1+1+3+3+5+5 = 18$ modes} \\
+massless graviton & 5 & $2$ & \raggedright traceless part of $h_{ab}$ together with $w_{0(ab)} = \dot h_{ab} + Hh_{ab}$, the Levi-Civita connection of the sheared metric, no torsion \tabularnewline
+\bottomrule
+\end{tabular}
+\caption{Spin content of the thirty homogeneous perturbation variables after
+gauge fixing. Spatial frame indices $a, b, c, d$ run over $1, 2, 3$. A tensor with
+two spatial indices splits into trace, antisymmetric part and symmetric traceless
+part, i.e.\ into spin 0, 1 and 2. The components built with $\epsilon_{bcd}$ have
+the opposite parity. The six massive multiplets of Sec.~\ref{sec:flat} are
+combinations of these components. The graviton is the spin-2 shear of space with
+the connection that the metric alone would give, so that it carries no torsion
+(Appendix~\ref{app:flrw}).}
+\label{tab:spincontent}
+\end{table}
+
+\paragraph{Mass.} On flat spacetime the equations are invariant under time
+reversal, so that the exponents come in pairs $\pm\sigma$ and depend on
+$\sigma^2$ only. We define the squared mass of a mode by
+\begin{equation}
+  m^2 = -\sigma^2 .
+\end{equation}
+For $m^2 > 0$ the mode oscillates as $\mathrm{e}^{\pm\mathrm{i}mt}$. In a
+quantum description it describes a particle of mass $m$ at rest, since a
+perturbation with wave vector $\boldsymbol{k}$ has the frequency
+$\sqrt{\boldsymbol{k}^2 + m^2}$. For $m^2 < 0$ the two exponents are real,
+$\sigma = \pm|m|$, and the mode is a combination of $\mathrm{e}^{|m|t}$, which grows,
+and $\mathrm{e}^{-|m|t}$, which decays. A generic perturbation contains the growing
+part, which then dominates. Such a mode is called a \emph{tachyon}. A tachyon does not
+signal an inconsistency of the theory. It signals that the background is not a
+minimum but a saddle of the dynamics, like a scalar field placed on the maximum
+of its potential.
+
+On de Sitter space the equation of a mode acquires the friction term of the
+expansion, $\ddot X + 3H\dot X + m^2X = 0$, as for a pendulum in a viscous medium.
+Its exponents obey
+\begin{equation}
+  \sigma^2 + 3H\sigma + m^2 = \left(\sigma - \sigma_+\right)\left(\sigma - \sigma_-\right) = 0 ,
+  \label{eq:dSexp}
+\end{equation}
+which defines the effective squared mass $m^2$ of the mode on de Sitter space.
+Comparing coefficients gives $\sigma_+ + \sigma_- = -3H$ and $\sigma_+\sigma_- = m^2$.
+The two exponents are therefore centred at $-\frac32H$,
+\begin{equation}
+  \sigma_\pm = -\tfrac32H \pm \mathrm{i}\mu , \qquad
+  \mu^2 = m^2 - \tfrac94H^2 ,
+  \label{eq:mu}
+\end{equation}
+as one checks by inserting $\sigma_\pm$ into \eq{eq:dSexp}. Three cases follow
+(Fig.~\ref{fig:sigmaplane}).
+\begin{itemize}
+\item $m^2 > \frac94H^2$. Then $\mu$ is real, and the mode oscillates with the
+  frequency $\mu$ while its amplitude decays as $\mathrm{e}^{-3Ht/2}$.
+\item $0 < m^2 < \frac94H^2$. Then $\mu$ is imaginary, $\mu = \mathrm{i}\nu$ with
+  $0 < \nu < \frac32H$, and both exponents $-\frac32H \mp \nu$ are real and
+  negative. The mode decays without oscillating, like an overdamped pendulum.
+\item $m^2 < 0$. Then $\nu > \frac32H$, and the exponent $-\frac32H + \nu$ is
+  positive. The mode grows.
+\end{itemize}
+A mode is therefore stable if and only if $m^2 > 0$, on de Sitter space as on
+flat spacetime. The value $\frac94H^2$ does not separate stable from unstable
+modes. It separates modes that oscillate while they decay from modes that decay
+without oscillating, which matters for the energy of a mode in
+Sec.~\ref{sec:ghosts}. For $H \to 0$, $\mu \to m$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=2mm]}]
+\begin{scope}
+\node at (1.0,2.6) {\textbf{(a)} flat spacetime};
+\draw[->,gray] (-1.9,0) -- (2.4,0) node[below]{$\mathrm{Re}\,\sigma$};
+\draw[->,gray] (0,-2.1) -- (0,2.3) node[left]{$\mathrm{Im}\,\sigma$};
+\fill[cOk] (0,1.4) circle (0.07) node[right,black]{$+\mathrm{i}m$};
+\fill[cOk] (0,-1.4) circle (0.07) node[right,black]{$-\mathrm{i}m$};
+\fill[cUn] (1.3,0) circle (0.07) node[above,black]{$+\lvert m\rvert$};
+\fill[cUn!50] (-1.3,0) circle (0.07) node[above,black]{$-\lvert m\rvert$};
+\node[align=left,cOk!70!black] at (1.25,1.85) {$m^2>0$, oscillates};
+\node[align=left,cUn] at (1.3,-0.65) {$m^2<0$, tachyon};
+\end{scope}
+\begin{scope}[xshift=6.8cm]
+\node at (-0.6,2.6) {\textbf{(b)} de Sitter space};
+\draw[->,gray] (-3.6,0) -- (1.4,0) node[below]{$\mathrm{Re}\,\sigma$};
+\draw[->,gray] (0,-2.1) -- (0,2.3) node[left]{$\mathrm{Im}\,\sigma$};
+\draw[dashed,gray] (-1.5,-2.0) -- (-1.5,2.1); \node[gray] at (-1.5,-2.25) {$-\tfrac32H$};
+\fill[cOk] (-1.5,1.3) circle (0.07); \fill[cOk] (-1.5,-1.3) circle (0.07);
+\node[black,anchor=east] at (-1.55,1.3) {$-\tfrac32H+\mathrm{i}\mu$};
+\node[black,anchor=east] at (-1.55,-1.3) {$-\tfrac32H-\mathrm{i}\mu$};
+\node[align=left,cOk!70!black,anchor=west] at (-1.4,1.55) {$m^2>\tfrac94H^2$, $\mu$ real: oscillates and decays};
+\fill[cTF] (-2.4,0) circle (0.07); \fill[cTF] (-0.6,0) circle (0.07);
+\node[cTF,align=center] at (-1.55,0.42) {$0<m^2<\tfrac94H^2$};
+\fill[cUn] (0.6,0) circle (0.07); \fill[cUn!50] (-3.6+0.0,0) circle (0.07);
+\node[cUn,align=left,anchor=west] at (0.15,-0.55) {$m^2<0$, grows};
+\fill (-3.0,0) circle (0.05) node[below]{$-3H$};
+\end{scope}
+\end{tikzpicture}
+\caption{Where the exponents of a mode lie in the complex plane. (a) On flat
+spacetime they come in pairs $\pm\sigma$ with $\sigma^2 = -m^2$, on the imaginary
+axis for $m^2 > 0$ and on the real axis for a tachyon. (b) On de Sitter space the
+pairs are centred at $-\frac32H$, $\sigma_\pm = -\frac32H \pm \mathrm{i}\mu$ with
+$\mu^2 = m^2 - \frac94H^2$, since the expansion damps every mode. For
+$0 < m^2 < \frac94H^2$ both exponents lie on the negative real axis (blue). A mode
+is unstable only if one exponent crosses into the right half-plane, i.e.\ for
+$m^2 < 0$ (red).}
+\label{fig:sigmaplane}
+\end{figure}
+
+\paragraph{How the masses arise.} The simplest example is the axial torsion $y$ of
+Sec.~\ref{sec:cosmo} around flat spacetime. In Table~\ref{tab:spincontent} the
+rotation part of the connection perturbation is written as
+$w_{bca} = \epsilon_{bcd}\Pi_{da}$ with a $3\times3$ matrix $\Pi_{da}$. Its trace
+part, $\Pi_{da} \propto \delta_{da}$, gives $w_{bca} \propto \epsilon_{bca}$, which has the
+form $\omega_{bcd} = W\epsilon_{bcd}$ of the homogeneous ansatz (\ref{eq:flrw}). The
+trace of $\Pi_{da}$ is thus a perturbation $\delta y$ of the axial rate $y = W/a$, and
+since it contains $\epsilon$ it is the $0^-$ component. Linearising \eq{eq:Q} at
+$H = \Hw = y = 0$ (Appendix~\ref{app:flrw}) gives
+\begin{equation}
+  g_1\,\delta\ddot y + \left(\Mp^2 + g_3\right)\delta y = 0
+  \quad\Longrightarrow\quad
+  m_{0^-}^2 = -\sigma^2 = \frac{\Mp^2 + g_3}{g_1} ,
+\end{equation}
+where the second equation follows with $\delta y \propto \mathrm{e}^{\sigma t}$.
+The inertia $g_1$ comes from the quadratic curvature term, which contains the
+square of the time derivative of the connection. The restoring force
+$\Mp^2 + g_3$ comes from the algebraic terms of the connection equation, i.e.\
+from the Einstein-Cartan and the torsion term. It is the weight of the axial part
+in \eq{eq:weights}. The mass is the ratio of the two. The other masses arise in
+the same way, with the weights $4\Mp^2 + g_3$ and $2\Mp^2 - g_3$ of the vector
+and the tensor part. When a torsion mode is coupled to the metric, the
+coupling modifies the ratio. For the vector torsion, the $0^+$ component of
+$w_{0ab}$, the linearised \eq{eq:a} gives
+$(4\Mp^2 + g_3)\,\delta\dot H_\omega = g_3\,\delta\dot H$, i.e.\ the
+expansion follows the connection, and the linearised \eq{eq:P} then gives
+\begin{equation}
+  m_{0^+}^2 = -\frac{\Mp^2\left(4\Mp^2 + g_3\right)}{g_1g_3} .
+  \label{eq:flatmodes}
+\end{equation}
+The metric coupling changes the sign. For $g_1 g_3 > 0$ the vector mode is a
+tachyon. For the anisotropic multiplets the same computation involves several
+components of one spin block, and the masses follow from the determinant of that
+block.
+
+\paragraph{Energy and ghosts.} The mass decides whether a mode grows. A second,
+independent property is the sign of its energy. By energy we mean the quantity
+that is conserved because the equations do not change in time, the analogue of
+$\frac12\dot x^2 + \frac12\omega^2x^2$ for an oscillator. On flat spacetime,
+$H = 0$, the scale factor does not change and can be normalised to $a = 1$ at
+all times. The quadratic Lagrangian (\ref{eq:L2}) then has constant coefficients,
+and its energy is
+$E = \dot X^{\mathrm T}\partial L_2/\partial\dot X - L_2
+= \frac12\dot X^{\mathrm T}A\dot X - \frac12X^{\mathrm T}CX$. On de Sitter space the
+factor $a^3$ makes $L_2$ depend on time, and $E$ is not conserved. The rescaled
+variable $Y = a^{3/2}X$ removes this dependence and has a conserved energy of
+the same form (Sec.~\ref{sec:ghosts}). A mode whose kinetic term, and with it the energy of
+its oscillations, is negative is called a \emph{ghost}, as explained in
+Sec.~\ref{sec:vacuumgeneric}. Tachyons are found from the exponents, ghosts from the
+energy of the mode and, where a mode does not oscillate, from the sign of its kinetic
+term.
+
+\subsection{Flat spacetime}
+\label{sec:flat}
+
+Flat spacetime, i.e.\ Minkowski spacetime with $e^i{}_\mu = \delta^i_\mu$ and
+$\omega = 0$, so that $R = 0$ and $S = 0$, is a vacuum for $\lambda = 0$. We have
+linearised the field
+equations around it for perturbations of all 40 components of the vierbein and
+the connection that depend on time only. The gauge was fixed by
+$h_{[i\mu]} = 0$ and $h^i{}_0 = 0$, with $e^i{}_\mu = \delta^i_\mu +
+h^i{}_\mu$, which removes the local Lorentz transformations and the shifts of
+time and space, and all linearised equations, constraints included, were kept.
+Two kinds of solutions carry no new physics. Firstly, gauge modes. These are
+perturbations that a change of the coordinates produces from the background
+itself, so that the geometry does not change. The gauge conditions above remove
+most of this freedom, but not the constant linear changes of the spatial
+coordinates, $x^b \to x^b + M^b{}_cx^c$ with a constant symmetric matrix $M$. They
+appear as constant $h_{ab} = M_{ab}$, i.e.\ with the exponent $\sigma = 0$.
+Secondly, the massless graviton of Sec.~\ref{sec:modes}, whose homogeneous limit
+on flat spacetime has $\sigma^2 = 0$. Besides these, the spectrum consists of six
+massive multiplets,
+\begin{align}
+  m_{0^-}^2 &= \frac{\Mp^2 + g_3}{g_1} , &
+  m_{0^+}^2 &= -\frac{\Mp^2\left(4\Mp^2 + g_3\right)}{g_1g_3} , \nonumber\\
+  m_{1a}^2 &= \frac{\left(g_3 - 2\Mp^2\right)\left(g_3 + \Mp^2\right)}{2g_1g_3} , &
+  m_{1b}^2 &= \frac{\left(g_3 + 4\Mp^2\right)\left(g_3 - 2\Mp^2\right)}{4g_1g_3} ,
+  \nonumber\\
+  m_{2a}^2 &= \frac{g_3 - 2\Mp^2}{4g_1} , &
+  m_{2b}^2 &= \frac{\Mp^2\left(g_3 - 2\Mp^2\right)}{2g_1g_3} .
+  \label{eq:spectrum}
+\end{align}
+The first two masses are derived in closed form in Appendix~\ref{app:flrw}, the
+anisotropic ones from the block determinants of the complete homogeneous
+spectrum described there. The spins follow from the multiplicities one, three
+and five. The count $2\cdot1 + 2\cdot3 + 2\cdot5 + 2 = 20$ agrees with the bound
+of Sec.~\ref{sec:evolution}, and the masses contain the three weights of
+\eq{eq:weights}.
+
+\paragraph{The limit of a weak torsion term.} As $g_3 \to 0$, four of the six
+squared masses grow like $1/g_3$, and only $m_{0^-}^2$ and $m_{2a}^2$ stay finite.
+The reason is the loss of the vierbein dynamics. For $g_3 = 0$ the vierbein
+equation contains no derivative of the vierbein (Sec.~\ref{sec:evolution}), as
+in Einstein-Cartan theory, so that the parts of the torsion that involve
+velocities of the vierbein are no longer free to oscillate but are fixed by
+constraints. A mode that needs them has an inertia proportional to $g_3$, and its
+squared mass diverges as the inertia goes to zero. A mode with a positive squared
+mass then oscillates ever faster and can no longer be excited at finite energy. It
+freezes and drops out of the spectrum. A mode with a negative squared mass instead
+grows ever faster. For $g_1 > 0$ all four diverging squared masses are negative, so
+that the limit $g_3 \to 0$ does not remove these modes but speeds up their growth. The $0^+$ and $2b$ modes need them through the volume and the
+shear of the metric. The spin-1 modes change no metric component, but they
+contain the time components $w_{0b0}$, $w_{bc0}$ of the connection, the Lagrange
+multipliers of Table~\ref{tab:spincontent}, whose constraint is the Gauss law
+(\ref{eq:Gauss}) with its torsion term proportional to $g_3$. The $0^-$ and $2a$ modes are pure connection modes, which change
+neither the metric nor the vierbein (Fig.~\ref{fig:content}). Their inertia is
+$g_1$, from the curvature-squared term, and their masses stay finite. This is an
+interpretation of the formulas (\ref{eq:spectrum}), not a separate computation.
+
+\paragraph{What the modes are made of.} The eigenvectors $X_0$ show which fields
+each mode moves (Fig.~\ref{fig:content}). We describe the change of the metric
+by the volume $h_{aa}$ and the shear $h_{ab} - \frac13\delta_{ab}h_{cc}$ of
+Sec.~\ref{sec:modes}, and the torsion by its three irreducible parts
+(\ref{eq:decomp}). The $0^-$ mode is pure axial torsion. The
+$0^+$ mode is vector torsion together with a change of the spatial volume, i.e.\
+an expansion or contraction. The two spin-1 modes are torsion only, with an axial
+($1a$) or vector ($1b$) admixture to a tensor part. The $2a$ mode is pure tensor
+torsion and leaves the metric unchanged. The $2b$ mode is tensor torsion together
+with a traceless shear of the spatial metric, which stretches space in some
+directions and compresses it in others at constant volume.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small]
+\def\dx{2.0}\def\dy{0.62}
+\foreach \lab [count=\c] in {volume,shear,vector,axial,tensor}
+  \node[align=center] at (\c*\dx,0.75) {\lab};
+\node[align=center,font=\footnotesize] at (1.5*\dx,1.35) {metric};
+\node[align=center,font=\footnotesize] at (4*\dx,1.35) {torsion};
+\draw[gray] (0.55*\dx,1.1)--(2.45*\dx,1.1); \draw[gray] (2.55*\dx,1.1)--(5.45*\dx,1.1);
+\foreach \m [count=\r] in {$0^-$,$0^+$,$1a$,$1b$,$2a$,$2b$}
+  \node at (0.2,-\r*\dy) {\m};
+\foreach \r in {1,...,6} \foreach \c in {1,...,5}
+  \draw[gray!40] (\c*\dx,-\r*\dy) circle (0.09);
+\fill[cB] (4*\dx,-1*\dy) circle (0.15);
+\fill[cTF] (1*\dx,-2*\dy) circle (0.15); \fill[cB] (3*\dx,-2*\dy) circle (0.15);
+\fill[cB] (4*\dx,-3*\dy) circle (0.11); \fill[cB] (5*\dx,-3*\dy) circle (0.14);
+\fill[cB] (3*\dx,-4*\dy) circle (0.10); \fill[cB] (5*\dx,-4*\dy) circle (0.14);
+\fill[cB] (5*\dx,-5*\dy) circle (0.15);
+\fill[cTF] (2*\dx,-6*\dy) circle (0.15); \fill[cB] (5*\dx,-6*\dy) circle (0.15);
+\end{tikzpicture}
+\caption{Content of the six massive modes of flat spacetime, from the
+eigenvectors of the linearised equations at the sample couplings
+(\ref{eq:sample}). A filled circle marks a component that the mode changes at
+linear order, blue for the metric and orange for the torsion. Spatial volume and
+shear are the trace and the traceless part of the spatial metric perturbation.
+Vector, axial and tensor refer to the irreducible parts (\ref{eq:decomp}) of the
+torsion. For $1a$ and $1b$ the circle size indicates the share of the torsion,
+about one third in the axial or vector part and two thirds in the tensor part.}
+\label{fig:content}
+\end{figure}
+
+\paragraph{No coupling frees flat spacetime of all tachyons.} All six squared
+masses are proportional to $1/g_1$. Fig.~\ref{fig:masses} shows their signs as
+functions of $g_3$ for $g_1 > 0$. For $g_1 < 0$ all signs are reversed. At every
+value of $g_3$ at least one mode is a tachyon. For $g_1 > 0$, $m_{2a}^2 > 0$
+requires $g_3 > 2\Mp^2$, whereas $m_{0^+}^2 > 0$ requires $-4\Mp^2 < g_3 < 0$.
+For $g_1 < 0$, $m_{2a}^2 > 0$ and $m_{2b}^2 > 0$ require $0 < g_3 < 2\Mp^2$,
+whereas $m_{0^-}^2 > 0$ requires $g_3 < -\Mp^2$. Some tachyons can always be
+removed by a choice of the couplings, but never all of them. \emph{Flat spacetime
+is linearly unstable for all couplings with $g_1 g_3 \neq 0$.} Its isotropic
+modes alone are stable only in the window
+\begin{equation}
+  -\Mp^2 < g_3 < 0 \qquad (g_1 > 0) ,
+  \label{eq:window}
+\end{equation}
+which we call the isotropic window. In it the only tachyon is the $2a$ mode.
+
+\paragraph{The Einstein-Cartan limit.} For $g_1 = g_3 = 0$ the action (\ref{eq:L})
+is that of the Einstein-Cartan theory with a cosmological term. The connection
+equation then contains no derivative of the connection and fixes the torsion
+algebraically by the spin density of matter, so that in vacuum the torsion vanishes
+and the theory is General Relativity with $\Lambda = \lambda$ \cite{Hehl1976}. Our
+equations reproduce this. At $g_1 = 0$ and without torsion term the propagator of
+flat spacetime contains exactly the graviton (Appendix~\ref{app:checks}). The limit
+is nevertheless singular, in three respects. Firstly, the canonical form of CCGG
+does not exist there, since its Hamiltonian (\ref{eq:H}) contains $1/g_1$ and
+$1/g_3$. Secondly, the torsionful vacua move to infinite curvature. By
+\eq{eq:kappa} the Hubble rate of vacuum B grows like $(g_1g_3)^{-1/2}$, so that these
+vacua, which the Einstein-Cartan theory does not have, are not connected to it
+continuously. Thirdly, the modes of flat spacetime do not decouple. All six squared
+masses (\ref{eq:spectrum}) diverge, like $1/g_1$ or $1/(g_1g_3)$, but for
+$g_1, g_3 > 0$ five of them are negative, so that the instability of flat spacetime
+becomes faster instead of disappearing, and as shown above no choice of the signs
+avoids a tachyon. In terms of the scaling symmetry of Sec.~\ref{sec:where}, $g_1 \to 0$
+shrinks the unit of length $L = \sqrt{g_1}/\Mp$, and the torsion dynamics moves to
+ever shorter times instead of switching off. The Einstein-Cartan theory is thus a
+singular point of the family. Its vacuum solutions are recovered, but small
+couplings do not make CCGG close to General Relativity in its dynamics.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_masses.pdf}
+\caption{Signs of the squared masses (\ref{eq:spectrum}) of the six massive modes
+of flat spacetime as functions of the torsion coupling $g_3$, for $g_1 > 0$.
+Green, $m^2 > 0$ (oscillation). Red, $m^2 < 0$ (tachyon, exponential growth). For
+$g_1 < 0$ all colours are exchanged. No value of $g_3$ makes all six modes green.
+The isotropic window (\ref{eq:window}) is the interval $-1 < g_3/\Mp^2 < 0$, in
+which only the $2a$ mode is a tachyon.}
+\label{fig:masses}
+\end{figure}
+
+\paragraph{What grows when flat spacetime decays.} The answer depends on the
+couplings, and Fig.~\ref{fig:content} tells what each growing mode does to
+spacetime. Outside the isotropic window, e.g.\ at the sample couplings, the $0^+$
+mode grows. It changes the volume, so that space starts to expand, and it drives
+the vector torsion. We have integrated the full nonlinear homogeneous equations
+of Sec.~\ref{sec:cosmo}, without axial torsion, from nearly flat initial data on the constraint surface.
+The solution ends in vacuum B (Fig.~\ref{fig:evolution}). Within the isotropic
+sector flat spacetime thus decays into vacuum B. The transition is fast. The rates
+reach their final values after $t \approx 8\,\Mp^{-1}$, about seven Hubble times
+$1/H_{\mathrm B}$ of the final state, and at $g_1 = 7/3$ this is a few Planck times.
+By the scaling symmetry (\ref{eq:scaling}) all times scale with $\sqrt{g_1}/\Mp$,
+while the number of Hubble times does not change. The decay therefore always takes
+a few Hubble times of vacuum B. Whether this is a few Planck times or a few times
+the age of the universe depends on $g_1$, a point to which we return in
+Sec.~\ref{sec:energy}. Inside the isotropic window the
+only growing mode is $2a$. It is pure tensor torsion, and at linear order the
+metric does not change at all. Space neither expands nor deforms. What grows is
+the connection. Parallel transport departs more and more from the Levi-Civita
+rule, with a quadrupolar pattern, so that small parallelograms fail to close by
+an amount that depends on their orientation. This torsion is invisible at linear
+order to spinless matter and to Dirac fields, which couple only to the axial
+part. The metric responds at second order, since the terms quadratic in the
+torsion in the vierbein equation (\ref{eq:V}) act as a source. Their anisotropic
+part drives a shear of space at the doubled rate $\mathrm{e}^{2|m_{2a}|t}$, and
+their energy density changes the expansion. The end state of this anisotropic evolution has
+not been computed. The growth rates $|m|$ of all tachyons are of order
+$\Mp/\sqrt{g_1}$, the same scale as the Hubble rate of vacuum B.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_evolution.pdf}
+\caption{Nonlinear evolution of the homogeneous equations
+(\ref{eq:n})--(\ref{eq:Q}) at the sample couplings (\ref{eq:sample}), starting
+from nearly flat spacetime, $H = 2.6\times10^{-3}\Mp$ and $\Hw = 10^{-3}\Mp$, on
+the constraint surface. The expansion rate of the metric (blue) and of the
+connection (orange) settle at the values of vacuum B within
+$t \approx 8\,\Mp^{-1}$, i.e.\ about seven Hubble times $1/H_{\mathrm B}$. In units of
+$\sqrt{g_1}/\Mp$, the natural unit of time, the curve is the same for every $g_1$.
+The constraint (\ref{eq:n}) is preserved to $4\times10^{-11}$.}
+\label{fig:evolution}
+\end{figure}
+
+\subsection{De Sitter states}
+\label{sec:dSstab}
+
+\paragraph{Isotropic perturbations.} For perturbations that keep isotropy, the
+perturbed rates $H + \delta H$, $\Hw + \delta\Hw$ and $\delta y$ obey the
+linearised Eqs.~(\ref{eq:n})--(\ref{eq:Q}), which are derived and solved in
+closed form in Appendix~\ref{app:flrw}. Since \eq{eq:Q} is odd in $y$ and the other
+equations are even, the axial perturbation decouples from the vector perturbation
+and from the metric. On torsion-free de Sitter space, $\Hw = H$ with
+$H^2 = \lambda/3$, the vector and the axial perturbation obey \eq{eq:dSexp} with
+\begin{equation}
+  m_{\mathrm{v}}^2 = \frac{\Mp^2\left(16g_1H^2 - 4\Mp^2 - g_3\right)}{g_1g_3} , \qquad
+  m_{\mathrm{ax}}^2 = \frac{\Mp^2 + g_3}{g_1} - 4H^2 .
+  \label{eq:dSmasses}
+\end{equation}
+For $H = 0$ they reduce to $m_{0^+}^2$ and $m_{0^-}^2$ of flat spacetime. The
+vector mass grows with the expansion and the axial mass falls. For
+$g_1, g_3 > 0$, $m_{\mathrm{v}}^2 > 0$ requires $16g_1H^2 > 4\Mp^2 + g_3$, i.e.\
+$\lambda = 3H^2 > \lambda_c$ with $\lambda_c$ from \eq{eq:LambdaT}, and
+$m_{\mathrm{ax}}^2 > 0$ requires $4g_1H^2 < \Mp^2 + g_3$, i.e.
+\begin{equation}
+  \lambda < \lambda_{\mathrm{ax}} = \frac{3\left(\Mp^2 + g_3\right)}{4\,g_1} .
+\end{equation}
+On a torsionful vacuum the vector perturbation and the metric perturbation are
+coupled. Their $2\times2$ system has a determinant that factorises
+(Appendix~\ref{app:flrw}) and gives the two exponents
+\begin{equation}
+  \sigma_1 = 2\left(\Hw - H\right) , \qquad
+  \sigma_2 = -\left(H + 2\Hw\right) ,
+  \label{eq:sigmavec}
+\end{equation}
+and the axial perturbation obeys $\sigma^2 + 3H\sigma + m^2 = 0$ with
+\begin{equation}
+  m^2 = m_{\mathrm{ax}}^2 = 2H^2 - 6\Hw^2 + \frac{\Mp^2 + g_3}{g_1} .
+  \label{eq:sigmaax}
+\end{equation}
+These expressions hold for arbitrary couplings. A torsionful vacuum is stable
+against isotropic perturbations if and only if $\sigma_1 < 0$, $\sigma_2 < 0$ and
+$m_{\mathrm{ax}}^2 > 0$, i.e.\ if $-H/2 < \Hw < H$ and $m_{\mathrm{ax}}^2 > 0$.
+By \eq{eq:Hwroots}, vacuum A has $\Hw < -H/2$, since the square root exceeds
+$H/2$, and hence $\sigma_2 > 0$ for all couplings. \emph{Vacuum A is always
+unstable.} Vacuum B has $\Hw > 0 > -H/2$, and $\Hw < H$ holds exactly for
+$\lambda < \lambda_c$, as shown below \eq{eq:LambdaT}. The axial mass of B
+increases with $H$ along the branch, and at its smallest value, at $\lambda_c$,
+it is $m_{\mathrm{ax}}^2 = 3g_3/4g_1$ (Appendix~\ref{app:flrw}). For
+$g_1, g_3 > 0$ vacuum B is therefore stable against all isotropic perturbations
+for every $\lambda < \lambda_c$.
+
+\paragraph{The branch with vector and axial torsion.} The axial mass explains the
+branch of Sec.~\ref{sec:vacua} that carries both kinds of torsion. It starts at
+the two places where an axial mass passes through zero, on torsion-free de Sitter
+space at $\lambda_{\mathrm{ax}}$ and on vacuum B at the larger $\lambda$ where
+\eq{eq:sigmaax} vanishes ($0.406\,\Mp^2$ at the sample couplings, above
+$\lambda_c = 0.379\,\Mp^2$, where B is already unstable). At such a point a
+static axial perturbation costs no restoring force, and a new family of vacua
+with axial torsion branches off. Every vacuum of this branch that we computed
+has one growing isotropic mode (Appendix~\ref{app:flrw}). It is a saddle of the
+dynamics and not a candidate for the vacuum. Just below $\lambda_{\mathrm{ax}}$
+it lies close to the stable torsion-free de Sitter space, and we expect its stable
+directions to form part of the boundary of the set of homogeneous states that
+return to de Sitter space. This has not been computed.
+
+\paragraph{The exchange of stability.} The isotropic results already show the
+central structure. For $\lambda < \lambda_c$ vacuum B is stable against isotropic
+perturbations and torsion-free de Sitter space is unstable against vector
+torsion. For $\lambda > \lambda_c$ it is the other way round. At $\lambda_c$ the
+two states coincide. This is a transcritical bifurcation, the generic way in
+which two branches of equilibria cross and exchange their stability. When $\lambda$ is
+lowered through $\lambda_c$, the torsion-free state becomes unstable, and the
+growing vector torsion carries the system to vacuum B, which branches off with
+torsion of the opposite sign.
+
+Fig.~\ref{fig:bif} summarises the homogeneous vacua as functions of $\lambda$, at
+couplings for which all special values of $\lambda$ are visible. The upper panel
+shows the Hubble rates, the lower panel the torsion $H - \Hw$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_bif_ccgg.pdf}
+\caption{Homogeneous vacua of CCGG against the cosmological term $\lambda$, at
+$g_1 = 7/3$ and $g_3 = 3\Mp^2$. Upper panel, the Hubble rate $H$. Lower panel, the
+torsion $H - \Hw$, which is zero for torsion-free states. Blue, torsion-free de
+Sitter space, $H^2 = \lambda/3$. Orange, vacuum B. Grey, vacuum A, which has the
+same $H$ as B. Purple dotted, the unstable branch with vector and axial torsion,
+which joins B and torsion-free de Sitter space at the zeros of their axial
+masses. Red dot, Minkowski spacetime. Solid lines, stable against all
+homogeneous perturbations. Dashed lines, unstable. Filled symbols, complete
+spectrum computed and stable. Open symbols, computed and unstable. Special values
+of $\lambda$. At $\lambda_c$ vacuum B and torsion-free de Sitter space meet and
+exchange their stability. At $\lambda_0$ (empty spacetime) torsion-free de Sitter
+space is the $q = 0$ state. Above $\lambda_\kappa$ no torsionful vacuum exists.
+Above $\lambda_{\mathrm{ax}}$ torsion-free de Sitter space is unstable against
+axial torsion.}
+\label{fig:bif}
+\end{figure}
+
+
+\paragraph{Complete homogeneous spectrum.} To include the anisotropic spin-1 and
+spin-2 modes, we have expanded the action to second order in all 40 components of
+the vierbein and connection perturbations around the de Sitter background with
+general $H$ and $\Hw$. The perturbations are $e = (1 + h)\,\bar e$ and
+$\omega_{ij\mu} = (\bar\omega_{ijk} + w_{ijk})\,\bar e^k{}_\mu$, with frame
+components $h^i{}_k(t)$ and $w_{ijk}(t)$. In these variables the quadratic
+Lagrangian, divided by $a^3$, has constant coefficients. We fix the gauge by
+keeping only the symmetric spatial part of $h$ and all components of $w$. The
+remaining zero exponents belong to the six constant linear coordinate
+transformations of space. The determinant of the linearised equations splits
+into blocks of definite spin. Since blocks of different spin, and different
+components of one multiplet, do not couple, each block can be computed for a
+single component of each multiplet, e.g.\ the $xy$ component of the spin-2
+variables. The determinants of these small blocks factorise in closed form
+(Appendix~\ref{app:flrw}). As checks, they reproduce at $H = \Hw = 0$ all six masses
+(\ref{eq:spectrum}), and a numerical computation of the complete spectrum at 15
+points of the couplings agrees with them.
+
+\paragraph{Torsion-free de Sitter space.} On $\Hw = H$, $\lambda = 3H^2$, every
+massive multiplet obeys \eq{eq:dSexp} with a squared mass that is linear in $H^2$,
+\begin{align}
+  m^2(H) &= m^2(0) + \beta\,H^2 , \qquad
+  \beta_{0^+} = \frac{16\Mp^2}{g_3} , \quad \beta_{0^-} = -4 , \nonumber\\
+  \beta_{1a} &= \beta_{2b} = \frac{4\Mp^2}{g_3} , \quad
+  \beta_{1b} = \frac{8\Mp^2}{g_3} - 2 , \quad \beta_{2a} = 2 ,
+  \label{eq:dSlines}
+\end{align}
+where $m^2(0)$ is the flat value (\ref{eq:spectrum}) (Fig.~\ref{fig:dsmasses}). The
+oscillation frequency (\ref{eq:mu}) of a multiplet is then
+$\mu^2 = m^2(0) + (\beta - \frac94)H^2$. Stability is decided by the sign of $m^2$,
+not of $\mu^2$. A multiplet that is a tachyon in flat spacetime and has a positive
+slope becomes stable above the value of $\lambda$ at which its mass vanishes. Both
+spin-2 multiplets do so at the same value, and the spin-1 multiplets follow,
+\begin{equation}
+  \lambda_2 = \frac{3\left(2\Mp^2 - g_3\right)}{8g_1} , \qquad
+  \lambda_{1a} = \left(1 + \frac{g_3}{\Mp^2}\right)\lambda_2 , \qquad
+  \lambda_{1b} = \frac{3\left(4\Mp^2 + g_3\right)\left(2\Mp^2 - g_3\right)}{8g_1\left(4\Mp^2 - g_3\right)} ,
+  \label{eq:anisothr}
+\end{equation}
+at the sample couplings $0.207$, $0.354$ and $0.296\,\Mp^2$, followed by the vector
+torsion at $\lambda_c = 0.379\,\Mp^2$. Below $\lambda_c$ the number of growing
+multiplets rises from one to five as $\lambda$ decreases to zero, where the five
+tachyons of flat spacetime are recovered. Two features of
+\eq{eq:dSlines} change the window of stability for some couplings. Firstly,
+$\lambda_{1a} - \lambda_c = 3g_3(\Mp^2 - 2g_3)/16g_1\Mp^2$, which is positive for
+$0 < g_3 < \Mp^2/2$. There the $1a$ multiplet is still unstable just above
+$\lambda_c$, and the window begins at $\lambda_{1a}$. Secondly, the slope
+$\beta_{1b}$ is negative for $g_3 > 4\Mp^2$, where $m_{1b}^2(0) > 0$. The $1b$
+multiplet is then stable at small $H$ and becomes unstable at $\lambda_{1b}$ of
+\eq{eq:anisothr}, which lies below $\lambda_{\mathrm{ax}}$ for $g_3 > 8\Mp^2$, since
+$\lambda_{1b} - \lambda_{\mathrm{ax}} = -3g_3(8\Mp^2 - g_3)/8g_1(4\Mp^2 - g_3)$. For
+$\Mp^2/2 \le g_3 \le 8\Mp^2$, which includes both couplings used in this paper,
+the window is bounded by the two isotropic modes alone.
+
+\paragraph{Vacua A and B.} With the rates $H$ of the metric and $\Hw$ of the connection, the
+anisotropic multiplets of a torsionful vacuum have the squared masses
+\begin{align}
+  m_{1}^2 &= 2H^2 , \qquad
+  m_{1'}^2 = \frac{\left(8H^2 + 6H\Hw - 18\Hw^2\right)\Mp^2 + 2g_3H\left(H + 3\Hw\right)}{4\Mp^2 + g_3} ,
+  \nonumber\\
+  m_{2}^2 &= \frac{\left(8H^2 + 2H\Hw + 2\Hw^2\right)\Mp^2 + g_3\left(H - \Hw\right)\left(2H + \Hw\right)}{4\Mp^2 + g_3} ,
+  \nonumber\\
+  m_{2'}^2 &= \frac{4\left(2H^2 - H\Hw - \Hw^2\right)\Mp^2 + 2g_3\left(H^2 + H\Hw + \Hw^2\right)}{4\Mp^2 + g_3} ,
+  \label{eq:ABaniso}
+\end{align}
+where we have used the background relations $H^2 = \kappa$ and \eq{eq:Hc} to
+eliminate $\lambda$ and $g_1$ (Appendix~\ref{app:flrw}). One spin-1 multiplet has
+the universal mass $2H^2$, with the exponents $-H$ and $-2H$, independent of the
+couplings and the same on A and B. Table~\ref{tab:Bspec} lists the exponents on
+vacuum B at the sample couplings. On B, where $0 < \Hw < H$ for
+$\lambda < \lambda_c$, the two spin-2 masses are positive term by term. The mass
+$m_{1'}^2$ is a concave function of $r = \Hw/H$ on $0 \le r \le 1$, positive at
+$r = 0$ and equal to $H^2(8g_3 - 4\Mp^2)/(4\Mp^2 + g_3)$ at $r = 1$. It is therefore
+positive on the whole branch if $g_3 \ge \Mp^2/2$. For $g_3 < \Mp^2/2$ it vanishes at
+$r^* = [\Mp^2 + g_3 + (17\Mp^4 + 6\Mp^2g_3 + g_3^2)^{1/2}]/6\Mp^2 < 1$, i.e.\ slightly
+below $\lambda_c$, at a value $\lambda_{1B}$ that follows from \eq{eq:Hc} and
+$H^2 = \kappa$, and B is unstable between $\lambda_{1B}$ and $\lambda_c$. On vacuum A,
+$\Hw < -H/2$, the masses $m_{1'}^2$ and the isotropic ones are negative, and A has
+five growing modes in total.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lccc}
+\toprule
+multiplet & exponents $\sigma_\pm\;[\Mp]$ & $m^2 = \sigma_+\sigma_-\;[\Mp^2]$ & vacuum A \\
+\midrule
+$0^+$ & $-1.381$, $-1.358$ & $1.875$ & $-5.56$ \\
+$0^-$ & $-1.369 \pm 0.479\,\mathrm{i}$ & $2.105$ & $-5.33$ \\
+spin 1 & $-1.369 \pm 0.214\,\mathrm{i}$ & $1.921$ & $-5.52$ \\
+spin 1 & $-1.826$, $-0.913$ & $1.667$ & $1.667$ \\
+spin 2 & $-1.743$, $-0.996$ & $1.736$ & $1.736$ \\
+spin 2 & $-1.958$, $-0.781$ & $1.529$ & $1.529$ \\
+\bottomrule
+\end{tabular}
+\caption{Homogeneous perturbations of vacuum B at the sample couplings
+(\ref{eq:sample}), $H = 0.9129\,\Mp$. Each pair of exponents sums to
+$-3H = -2.739\,\Mp$. All effective squared masses are positive, so that all
+perturbations decay. The values follow from the closed forms
+(\ref{eq:ABaniso}) and the isotropic results of this section. The last column
+gives the effective squared masses of the corresponding multiplets of vacuum A.
+The massless graviton and the gauge modes,
+with exponents $0$ and $-3H$ (Sec.~\ref{sec:modes}), are not listed.}
+\label{tab:Bspec}
+\end{table}
+
+\paragraph{Results.} For $g_1, g_3 > 0$ the stability of the homogeneous states
+is now known in closed form for all couplings (Fig.~\ref{fig:chart}). The
+threshold values of $\lambda$ are collected in Appendix~\ref{sec:constants}.
+\begin{itemize}
+\item \emph{Vacuum B} is stable against all homogeneous perturbations for
+  $\lambda < \lambda_c$ if $g_3 \ge \Mp^2/2$, and for $\lambda < \lambda_{1B}$ if
+  $g_3 < \Mp^2/2$.
+\item \emph{Torsion-free de Sitter space} is stable against all homogeneous
+  perturbations for $\lambda_c < \lambda < \lambda_{\mathrm{ax}}$ if
+  $\Mp^2/2 \le g_3 \le 8\Mp^2$. Below the window the vector torsion grows, above
+  it the axial torsion. For $g_3 < \Mp^2/2$ the window begins at $\lambda_{1a}$,
+  for $g_3 > 8\Mp^2$ it ends at $\lambda_{1b}$.
+\item For $0 < g_3 < \Mp^2/2$ there is a narrow interval around $\lambda_c$, of
+  relative width one to three per cent, in which neither state is stable.
+\item \emph{Vacuum A} is unstable everywhere.
+\item \emph{The $q = 0$ state}, $\lambda = \lambda_0 = 3\Mp^2/2g_1$, is stable if
+  $\lambda_c < \lambda_0 < \lambda_{\mathrm{ax}}$, i.e.\ for
+  \begin{equation}
+    \Mp^2 < g_3 < 4\Mp^2 .
+    \label{eq:q0window}
+  \end{equation}
+  For $g_3 > 4\Mp^2$ vacuum B is the stable state at $\lambda_0$. For
+  $g_3 < \Mp^2$, which includes the sample couplings, the $q = 0$ state decays
+  through the axial torsion, and no stable homogeneous state exists there.
+\item Above the window of de Sitter space no stable homogeneous state exists.
+\end{itemize}
+
+\paragraph{Other signs of the couplings.} The closed forms hold for all couplings,
+and Fig.~\ref{fig:chartall} shows the stable states for both signs of $g_1$ and
+$g_3$. Two features are new. For $g_1 > 0$ and $g_3 < 0$ a torsionful vacuum is the
+stable state at large $\lambda$, above the line where the torsionful vacua begin
+to exist, the reverse of the order for $g_3 > 0$. This anticipates the modified
+theory of Sec.~\ref{sec:modified}, where the vector coupling is negative. For
+$g_1 < 0$ a torsionful vacuum is stable in most of the quadrant $g_3 < 0$,
+$g_1\lambda < 0$, and in a narrow region for $g_3 > 0$. Torsion-free de Sitter space
+is never stable for $g_1 < 0$. At one point in each new region the closed forms were
+compared with the numerical spectrum of all 40 components, with identical counts
+of growing modes. Torsion-free anti-de Sitter space, $\lambda < 0$ without torsion,
+has no spatially flat slicing with a real Hubble rate and is not covered by this
+analysis.
+
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_dsmasses.pdf}
+\caption{Squared masses of the six massive multiplets on torsion-free de Sitter
+space, $H^2 = \lambda/3$, at the sample couplings. Dots are the numerically computed
+spectrum, lines the closed forms (\ref{eq:dSlines}). A multiplet grows where $m^2 < 0$. Circles mark
+the thresholds $\lambda_2$ (both spin-2 multiplets), $\lambda_{1b}$,
+$\lambda_{1a}$, $\lambda_c$ ($0^+$, vector torsion) and $\lambda_{\mathrm{ax}}$
+($0^-$, axial torsion). Torsion-free de Sitter space is stable only in the shaded
+window between $\lambda_c$ and $\lambda_{\mathrm{ax}}$.}
+\label{fig:dsmasses}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_chart.pdf}
+\caption{Stable homogeneous state of CCGG for $g_1 > 0$ in the plane of the torsion
+coupling $g_3$ and the cosmological term $\lambda$, scaled by $g_1$ so that the
+picture holds for every $g_1 > 0$. Orange, vacuum B is stable against all
+homogeneous perturbations, for $\lambda < \lambda_c$. Blue, torsion-free de Sitter
+space is stable, for $\lambda_c < \lambda < \lambda_{\mathrm{ax}}$ and, for
+$g_3 > 8\Mp^2$, below the blue dash-dotted line $\lambda_{1b}$. Grey, no stable
+homogeneous state exists. The inset shows the narrow strip around $\lambda_c$ for
+$g_3 < \Mp^2/2$ in which neither state is stable. The dashed line $\lambda_\kappa$ is the upper end of the existence of
+the torsionful vacua. The black dash-dotted line is empty spacetime,
+$\lambda = \lambda_0$, and the solid line $\lambda = 0$ is the line on which flat
+spacetime is a solution. Symbols mark points at which the complete homogeneous
+spectrum was computed. Squares, vacuum B stable. Circles, torsion-free de Sitter
+space stable. Crosses, neither is stable. All boundaries follow from the closed
+forms of the complete homogeneous spectrum, Eqs.~(\ref{eq:dSlines}),
+(\ref{eq:ABaniso}) and the isotropic results, and the computed points agree with
+them.}
+\label{fig:chart}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_chart_all.pdf}
+\caption{Stable homogeneous states of CCGG for all signs of the couplings, from the
+closed-form spectrum, (a) for $g_1 > 0$, (b) for $g_1 < 0$. By the scaling symmetry
+the picture is the same for every $|g_1|$. Orange, a torsionful vacuum is stable.
+Blue, torsion-free de Sitter space is stable. Grey, no stable homogeneous state.
+The dash-dotted line is empty spacetime, $\lambda = \lambda_0$.}
+\label{fig:chartall}
+\end{figure}
+
+\subsection{Energies of the modes and ghosts}
+\label{sec:ghosts}
+
+\paragraph{What a ghost is.} Every mode of Sec.~\ref{sec:modes} carries energy. For an
+ordinary mode the energy is positive, like the energy
+$\frac12\dot x^2 + \frac12\omega^2x^2$ of a harmonic oscillator. A ghost is a mode
+whose whole quadratic Lagrangian has the opposite sign,
+$L = -\frac12\dot y^2 + \frac12\omega^2y^2$, so that its energy
+$-\frac12\dot y^2 - \frac12\omega^2y^2$ is negative (Sec.~\ref{sec:vacuumgeneric}).
+Both the kinetic and the potential term change sign. On its own a ghost is
+harmless. It obeys the same equation of motion, $\ddot y = -\omega^2y$, as an
+ordinary oscillator and simply oscillates. The danger arises when a ghost interacts with ordinary modes. The total
+energy is still conserved, but it no longer limits the amplitudes, because the
+ghost can give energy to an ordinary mode by becoming more negative itself, and both
+amplitudes then grow together. Fig.~\ref{fig:ghosttoy}a shows this for the simplest
+example, an ordinary oscillator $x$ of frequency $\omega$ and a ghost $y$ of
+frequency $2\omega$, coupled by a term $g\,x^2y$ in the Lagrangian. Starting from
+small amplitudes, both grow and run away in a finite time, although the total
+energy stays constant. Whether such a runaway happens in a given theory depends on
+its interactions, and there are systems with ghosts in which it does not
+\cite{Deffayet2022,Deffayet2023}. A ghost is therefore not a linear instability. It
+can only become an instability through the interaction of modes, i.e.\ beyond the
+linear level.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_ghost_toy.pdf}
+\caption{A toy model of a ghost. An ordinary oscillator $x$ of frequency $\omega$ and
+a ghost $y$ of frequency $2\omega$, coupled by $g\,x^2y$ with $g = 0.2\,\omega^2$,
+start with small amplitudes. (a) Without expansion, energy flows between them and
+both amplitudes grow together until they run away, although the total energy is
+conserved. (b) With the friction term $3H\dot x$, $3H\dot y$ of an expanding
+universe, both amplitudes decay as $\mathrm{e}^{-3Ht/2}$ before the coupling can act.}
+\label{fig:ghosttoy}
+\end{figure}
+
+\paragraph{The expansion acts as friction.} On de Sitter space every homogeneous
+mode behaves like a damped oscillator. Its exponent obeys \eq{eq:dSexp},
+$\sigma^2 + 3H\sigma + m^2 = 0$, which is the exponent of the equation
+$\ddot X + 3H\dot X + m^2X = 0$, in which the expansion appears as a friction term
+$3H\dot X$. This friction does not
+depend on the sign of the energy. It damps ordinary modes and ghosts alike, by the
+factor $\mathrm{e}^{-3Ht/2}$ for an oscillating mode. Fig.~\ref{fig:ghosttoy}b shows
+the toy model with this friction. The amplitudes now decay before the coupling can
+transfer energy, and the runaway does not occur. Whether the same holds for the
+full field equations of CCGG is tested at the end of this subsection.
+
+\paragraph{How the sign of the energy is found.} The previous two subsections
+answered the first question about each mode, whether it grows. To find the ghosts
+among the modes we need the second, the sign of its energy. Because of the
+friction, the energy of the perturbations $X$ is not conserved. The rescaled
+variable $Y = a^{3/2}X$ removes the friction term, just as
+$\ddot X + 3H\dot X + m^2X = 0$ becomes $\ddot Y + \mu^2Y = 0$ for a single mode.
+Up to total derivatives the quadratic Lagrangian (\ref{eq:L2}) becomes
+(Appendix~\ref{app:flrw})
+\begin{equation}
+  L_2 = \tfrac12\dot Y^{\mathrm T}A\dot Y + \dot Y^{\mathrm T}B_aY + \tfrac12 Y^{\mathrm T}KY ,
+  \qquad
+  K = C + \tfrac94H^2A - 3HB_s ,
+  \label{eq:LY}
+\end{equation}
+where $B_s$ and $B_a$ are the symmetric and the antisymmetric part of $B$. This
+Lagrangian has constant coefficients, so that its energy
+$E = \dot Y^{\mathrm T}\partial L_2/\partial\dot Y - L_2
+= \frac12\dot Y^{\mathrm T}A\dot Y - \frac12 Y^{\mathrm T}KY$ is conserved, by the
+same argument as for an oscillator. An oscillating mode,
+$\sigma = -\frac32H \pm \mathrm{i}\mu$ with real $\mu$ from \eq{eq:mu}, becomes the
+undamped oscillation $Y = \mathrm{Re}(Y_0\,\mathrm{e}^{\mathrm{i}\mu t})$, with a
+complex vector $Y_0$ that describes the amplitudes and phases of the components.
+Its energy is constant in time. Evaluating it is simplest as an average over one
+period, in which the terms that oscillate as $\mathrm{e}^{\pm2\mathrm{i}\mu t}$ drop
+out, and with the equation of motion
+$\mu^2AY_0 = 2\mathrm{i}\mu B_aY_0 - KY_0$ to eliminate $K$
+(Appendix~\ref{app:flrw}),
+\begin{equation}
+  E = \tfrac12\,\mu\left(\mu\,Y_0^\dagger AY_0 - \mathrm{i}\,Y_0^\dagger B_aY_0\right) .
+  \label{eq:Ekrein}
+\end{equation}
+For a single ordinary oscillator, $A = 1$ and $B_a = 0$, this is
+$\frac12\mu^2|Y_0|^2 > 0$, and for a ghost, $A = -1$, it is negative. In general
+$E$ can have either sign, and its sign is a property of the mode, independent of
+how $Y_0$ is normalised. In the mathematical literature it is called the Krein
+signature of the mode \cite{Krein}. The time components of the connection, which
+are Lagrange multipliers (Table~\ref{tab:spincontent}), have no velocities and
+hence no row in $A$. Eliminating them by their constraints changes $A$ and $K$ for
+the remaining components but not the energy of a solution, so the sign is the
+same with and without them. The energy has a definite sign only for oscillating
+modes, $m^2 > \frac94H^2$. A mode with $0 < m^2 < \frac94H^2$ decays without
+oscillating, and its energy has no definite sign.
+
+\paragraph{Results.} We recall the logic. Whether a mode grows is decided by its
+squared mass, and on the stable states of Sec.~\ref{sec:dSstab} every mode has
+$m^2 > 0$ and decays, whatever the sign of its energy. A positive energy does not
+by itself make a mode stable, since a tachyon grows although its energy has no
+definite sign, and a negative energy does not by itself make it unstable. The
+sign of the energy matters only once the modes interact, through the runaway of
+Fig.~\ref{fig:ghosttoy}a. Table~\ref{tab:ghosts} lists the signs on the three kinds of
+stable states of CCGG. At each of these points one spin-1 multiplet oscillates
+with negative energy. On torsion-free de Sitter space inside the stability window
+it is the $1b$ multiplet, on vacuum B the multiplet $1'$ (the other spin-1
+multiplet of B, with $m_1^2 = 2H^2$, does not oscillate), and on the
+$q = 0$ state at $g_3 = 3\Mp^2$ the $1a$ multiplet. All other oscillating
+multiplets have positive energy.
+
+\paragraph{Ghosts that do not oscillate.} The energy test fails where the
+multiplet in question does not oscillate. By the closed forms (\ref{eq:dSlines})
+and (\ref{eq:ABaniso}) this happens near $\lambda_c$ on both sides. At the sample
+couplings the spin-1 multiplet of negative energy is overdamped on vacuum B for
+$0.2145\,\Mp^2 < \lambda < \lambda_c = 0.3788\,\Mp^2$, and on de Sitter space the
+$1b$ multiplet oscillates only above $\lambda = 0.3925\,\Mp^2$. In this band no
+multiplet oscillates with negative energy. A test that does not need oscillations
+is the sign of the kinetic term itself. A ghost is, in the usual sense, a degree
+of freedom whose kinetic term has the wrong sign. For the homogeneous
+perturbations the kinetic term is the matrix $A$ of \eq{eq:LY}, after the Lagrange
+multipliers have been eliminated by their own equations. These equations are
+algebraic, $\mu = -D^{-1}(E\dot X + FX)$ for multipliers $\mu$ that enter as
+$\mu^{\mathrm T}(E\dot X + FX) + \frac12\mu^{\mathrm T}D\mu$, and inserting the
+solution replaces $A$ by $A_r = A - E^{\mathrm T}D^{-1}E$. The number of negative
+eigenvalues of $A_r$ does not change under linear redefinitions of the variables,
+also time-dependent ones, and it can change only where $A_r$ or its inverse becomes
+singular. We computed $A_r$ in closed form for one component of each spin
+(Appendix~\ref{app:flrw}). On torsion-free de Sitter space it is diagonal, with the
+entries
+\begin{align}
+  \text{spin 2:}\quad & g_3 , \quad -4g_1 , \quad 4g_1 , \nonumber\\
+  \text{spin 1:}\quad & \frac{4g_1g_3}{4g_1H^2 - g_3} , \quad
+  -\frac{4g_1g_3}{8g_1H^2 - g_3} , \nonumber\\
+  \text{spin 0:}\quad & \frac{6g_1g_3}{4g_1H^2 - g_3} , \quad 6g_1 ,
+  \label{eq:kindS}
+\end{align}
+for the variables $h_{12}$, $w_{0(12)}$, $W_{(12)}$ (spin 2), $w_{0[12]}$,
+$W_{[12]}$ (spin 1), and the perturbations of $\Hw$ and $y$ (spin 0). Here
+$w_{0bc}$ are the boost components of the connection perturbation and $W_{bc}$ its
+rotation components, $w_{bcd} = \epsilon_{bce}W_{ed}$. On the vacua A and B, with
+$r = \Hw/H$, spin 2 has the same entries, and
+\begin{equation}
+  \text{spin 1:}\quad \frac{8g_1g_3(1 + r)}{(4\Mp^2 - g_3)r - 2g_3} , \quad
+  -\frac{4g_1g_3(1 + r)}{4\Mp^2r - g_3} , \qquad
+  \text{spin 0:}\quad \frac{12g_1g_3(1 + r)}{(4\Mp^2 - g_3)r - 2g_3} , \quad 6g_1 .
+  \label{eq:kinB}
+\end{equation}
+For $g_1, g_3 > 0$ the two spin-1 entries are never both positive. On de Sitter
+space the first needs $4g_1H^2 > g_3$ and the second $8g_1H^2 < g_3$, and on B the
+first needs $(4\Mp^2 - g_3)r > 2g_3$ and the second $4\Mp^2r < g_3$, which
+contradict each other since $r > 0$. Every de Sitter state of CCGG with
+$g_1, g_3 > 0$, torsion-free or torsionful, stable or not, therefore has exactly one negative kinetic
+direction in spin 2 and, wherever the multiplier block $D$ is invertible, at least one in
+spin 1, and in parts of the branches one in spin 0. $D$ is singular on de Sitter space
+where $8g_1H^2 = g_3$ or $4g_1H^2 = g_3$, and on A and B where
+$(4\Mp^2 - g_3)r = 2g_3$ or $4\Mp^2r = g_3$. There the multiplier enters linearly, its
+equation becomes a constraint, and $A_r$ is not defined. At the sample couplings these
+points lie outside the stability window of de Sitter space ($\lambda = 0.115$ and
+$0.230\,\Mp^2$) but on the stable branch of B ($\lambda = 0.230$ and $-0.196\,\Mp^2$). At
+each of them only one spin-1 entry has a pole, while the other stays finite and
+negative, so that a negative direction is expected to persist, but we have not
+treated these isolated points directly. Spin 2 has no multiplier and is not affected. Their origin is the kinetic term of the connection, in which the boost
+components have the sign opposite to that of the rotation components
+(Sec.~\ref{sec:vacuumgeneric}). In spin 2, which has no multiplier, the negative
+direction is the boost part $w_{0(12)}$ itself. In spin 1 and spin 0 the eliminated
+multipliers mix boost and rotation parts, and which of them ends up negative depends
+on the background. At the sample couplings, on de Sitter space inside the stability
+window, it is the rotation part $W_{[12]}$ of spin 1. The constraints thus move the
+indefiniteness between the components, but they do not remove it.
+The negative energies of the spin-1 multiplets in Table~\ref{tab:ghosts} are the
+form these directions take where the multiplet oscillates. Where it is
+overdamped, the energy has no sign, but the negative kinetic direction remains,
+and it is this direction that makes a degree of freedom a ghost. At the
+points of Table~\ref{tab:ghosts} every oscillating spin-2 multiplet has positive
+energy, so that the energy test did not reveal the spin-2 direction.
+
+\medskip
+The stable states of CCGG are therefore linearly stable, but they carry ghosts,
+in spin 1 and in spin 2. The question is whether the friction of the expansion,
+which removed the runaway in the toy model of Fig.~\ref{fig:ghosttoy}b, also
+protects these states when the modes of CCGG interact. This needs the nonlinear
+equations.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{>{\raggedright}p{4.2cm}>{\raggedright\arraybackslash}p{9.2cm}}
+\toprule
+state & oscillating multiplets and the sign of their energy \\
+\midrule
+de Sitter, $\lambda = 0.40\,\Mp^2$ & $1b$ ($m^2 = 0.318$) negative, $2b$ ($0.361$) positive \\
+de Sitter, $\lambda = 0.45\,\Mp^2$ & $1b$ ($0.471$) negative, $2b$ ($0.454$) and $0^+$ ($0.531$) positive \\
+de Sitter, $\lambda = 0.50\,\Mp^2$ & $1b$ ($0.624$) negative, $2b$ ($0.548$) and $0^+$ ($0.905$) positive \\
+vacuum B, $\lambda = 0$ & $1'$ ($1.921$) negative, $0^-$ ($2.105$) positive \\
+vacuum B, $\lambda = 0.20\,\Mp^2$ & $1'$ ($1.043$) negative, spin 0 ($1.227$) positive \\
+$q = 0$ state, $g_3 = 3\Mp^2$ & $1a$ ($0.571$) negative, $2a$ ($0.536$) and $0^-$ ($0.857$) positive \\
+\bottomrule
+\end{tabular}
+\caption{Signs of the energies of the oscillating homogeneous modes on the stable
+states of CCGG, at $g_1 = 7/3$ and $g_3 = \frac57\Mp^2$ except for the last row.
+Effective squared masses in units of $\Mp^2$. The multiplets not listed have
+$0 < m^2 < \frac94H^2$ and decay without oscillating, so that their energy has no
+definite sign. On vacuum B at $\lambda = 0.35\,\Mp^2$ only one singlet oscillates,
+with positive energy, while the kinetic matrix (\ref{eq:kinB}) still has negative
+directions in spin 1 and spin 2.}
+\label{tab:ghosts}
+\end{table}
+
+\paragraph{Beyond the linear level.} To decide whether the friction protects the
+stable states also when the modes interact, we need the nonlinear equations. We
+wrote the homogeneous field equations of CCGG for a completely general tetrad
+$e^i{}_\mu(t)$ and connection $\omega_{ij\mu}(t)$, without any symmetry assumption
+beyond homogeneity. After fixing the gauge there are 30 dynamical variables, which
+obey second-order equations, and 10 constraints, among them the Friedmann
+equation, which restrict the initial data (App.~\ref{app:numerics}). The equations
+are obtained by letting the computer differentiate the Lagrangian exactly
+(automatic differentiation). Measured in units that grow with the background
+expansion, every de Sitter state is a point in the space of these variables that
+does not move, a fixed point, and a perturbed state is a trajectory near this point.
+Two questions decide its stability. Do all trajectories that start close to the
+fixed point return to it, and how far away may they start? Fig.~\ref{fig:attractor}
+sketches the answer for vacuum B.
+
+\begin{figure}[t]
+\centering
+\input{fig_attractor_tikz}
+\caption{Sketch of the nonlinear homogeneous dynamics near vacuum B. Constant
+rescalings of the spatial coordinates turn B into copies of itself, which form a
+line of fixed points (orange). Every other perturbation decays, so that solutions
+that start inside the basin (green) return to one of the copies. Only deformations
+of order one, outside the basin, leave B.}
+\label{fig:attractor}
+\end{figure}
+
+\paragraph{Small perturbations.} Close to the fixed point the equations may be
+linearised, and the rates at which the perturbations grow or decay are the
+eigenvalues of a matrix. For vacuum B they are of two kinds.
+\begin{itemize}
+\item Nine eigenvalues vanish. They belong to perturbations without physical
+  content, the constant rescalings of the spatial coordinates,
+  $x^a \to M^a{}_bx^b$. Such a perturbation turns B into the same state in other
+  coordinates. It neither grows nor decays, and the copies of B obtained in this way
+  form the orange line of Fig.~\ref{fig:attractor}.
+\item All other eigenvalues coincide with the exponents $\sigma$ of
+  Table~\ref{tab:Bspec}. This is an independent check of Sec.~\ref{sec:dSstab},
+  since the two computations use different variables and different gauges. All of
+  them have negative real parts, at most $-0.22\,\Mp$ at $\lambda = 0$,
+  $-0.27\,\Mp$ at $\lambda = 0.20\,\Mp^2$ and $-0.18\,\Mp$ at
+  $\lambda = 0.35\,\Mp^2$. Every perturbation with physical content therefore
+  decays.
+\end{itemize}
+A standard theorem of the theory of dynamical systems then guarantees that every
+homogeneous solution that starts close enough to B approaches one of its copies
+exponentially \cite{Aulbach1984}. In Fig.~\ref{fig:attractor} all trajectories
+near the orange line are drawn onto it. The sign of the energy of the modes plays no
+role in this argument. The ghost decays like every other mode.
+
+\paragraph{Large perturbations.} The theorem does not say how large ``close
+enough'' is. The set of initial states from which the solutions return is called the
+basin of B. We explored it by integrating the full nonlinear equations from B with
+perturbations of growing size, of three kinds, the ghost multiplet alone, the ghost
+together with the oscillating mode of positive energy, which is the combination that
+ran away in Fig.~\ref{fig:ghosttoy}a, and random combinations of all modes. We
+measure the size of a perturbation by three numbers at the initial time, the
+relative change of the mean Hubble rate, $|\delta H|/H$ with $H = \theta/3$, the
+shear $\sigma_{\mathrm{sh}}/H$ of the slices of constant time
+(Sec.~\ref{sec:modes}), which measures how much the expansion differs between
+directions, and the relative change of the torsion invariant,
+$|\delta(S\cdot S)|/|S\cdot S|$. The results are shown in Fig.~\ref{fig:ghost}.
+\begin{itemize}
+\item At $\lambda = 0$ every perturbation for which all three numbers were below
+  $1.1$ returned to B. With the ghost alone excited, B returned even when the Hubble
+  rate changed by $90$ per cent. The smallest perturbation that left B changed
+  $S\cdot S$ by $1.15$ times its value.
+\item At $\lambda = 0.20$ and $0.35\,\Mp^2$ the corresponding bounds are $3.1$ and
+  $2.4$. In absolute terms the basin shrinks as $\lambda$ approaches $\lambda_c$,
+  because the torsion of B decreases there, $S\cdot S = 0.012\,\Mp^2$ at
+  $\lambda = 0.35\,\Mp^2$, until B merges with torsion-free de Sitter space at
+  $\lambda_c$.
+\item The perturbations that left B were deformations of order one of the geometry
+  or of the torsion, and they left within at most four Hubble times. None of the
+  solutions started close to B, stayed there for a while and then ran away. Such a
+  delayed runaway, as in Fig.~\ref{fig:ghosttoy}a, is the signature of an
+  instability driven by a ghost, and it does not occur.
+\item The constraints were preserved to $10^{-10}$ along every solution.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_ghost.pdf}
+\caption{Nonlinear homogeneous evolution of vacuum B. (a) $\lambda = 0$, the spin-1
+ghost multiplet excited with amplitude $\varepsilon$, the largest change of a
+component of the tetrad (relative) or of the connection (in units of $\Mp$). Solid,
+deviation of the torsion invariant $|\delta(S\cdot S)|/|S\cdot S|$. Dashed, shear of
+the homogeneous slices, $\sigma_{\mathrm{sh}}/H$. All deviations decay
+exponentially, also for $\varepsilon = 2$, where the initial perturbation changes
+the torsion invariant by four times its value. Curves end where they reach the
+round-off level. (b) Initial size of every perturbation computed at $\lambda = 0$
+and $0.20\,\Mp^2$, filled if the solution returned to B and open if it left.
+Circles, ghost multiplet alone. Squares, ghost together with the oscillating mode
+of positive energy. Triangles, random combinations of all modes.}
+\label{fig:ghost}
+\end{figure}
+
+\paragraph{Other stable states.} Torsion-free de Sitter space in the window
+($\lambda = 0.40$, $0.45$ and $0.50\,\Mp^2$) and the $q = 0$ state ($g_3 = 2$ and
+$3\Mp^2$) behave in the same way. Apart from the nine coordinate rescalings, their
+slowest modes decay at rates between $0.06$ and $0.46\,\Mp$, and every perturbation
+computed with $|\delta H|/H < 0.3$ and $\sigma_{\mathrm{sh}} < 0.3\,H$ returned.
+
+\paragraph{Summary.} The expansion damps the ghost of CCGG together with all other
+homogeneous modes. Vacuum B, torsion-free de Sitter space in the window and the
+$q = 0$ state are therefore stable against homogeneous perturbations also beyond
+the linear level, for small perturbations by a theorem and for perturbations of
+moderate size by explicit integration. For perturbations of short wavelength the
+friction is weak compared with their oscillation. Their linear evolution is
+computed in Sec.~\ref{sec:late}, their nonlinear interaction remains open.
+
+\subsection{Late times and inhomogeneous perturbations}
+\label{sec:late}
+
+Perturbations that vary in space are computed at the end of this subsection. For
+de Sitter backgrounds there is a reason to expect that they do not change the
+conclusions.
+A perturbation with comoving wave vector $\boldsymbol{k}$ has the physical wave
+number $|\boldsymbol{k}|/a(t)$, which decreases as $\mathrm{e}^{-Ht}$. After a few
+Hubble times every perturbation has a wavelength larger than the Hubble radius,
+and its evolution is governed by the homogeneous equations. The exponents of
+Table~\ref{tab:Bspec} therefore decide the late-time fate of every perturbation.
+Perturbations of short wavelength behave as on flat spacetime with
+$\boldsymbol{k}^2 \gg |m^2|$ and oscillate. In between, a perturbation can grow
+for a limited time, which amplifies it by a finite factor but does not make the
+background unstable. This is a plausibility argument and not a proof. For ghosts
+the argument is weaker. They are present at all wavelengths
+(Sec.~\ref{sec:ghosts}), and while a perturbation is shorter than the Hubble radius,
+its damping by the expansion is slow compared with its oscillation. Whether a ghost
+of short wavelength can draw energy from ordinary modes faster than the expansion
+removes it is the open part of the stability question. For homogeneous
+perturbations Sec.~\ref{sec:ghosts} shows that it cannot.
+
+\medskip
+\paragraph{Plane waves.} A perturbation that varies in space is a superposition of
+plane waves. The plane waves considered here are small perturbations of the two
+gravitational fields of the theory, the vierbein and the spin connection, that
+depend on one spatial coordinate as $\mathrm{e}^{\mathrm{i}kz}$. They are the
+perturbations $h^i{}_k$ and $w_{ijk}$ of \eq{eq:pertansatz}, now functions of $t$
+and $z$, and no matter field is involved. In geometric terms a wave perturbs the
+metric, which is a gravitational wave in the usual sense, and the torsion, which is
+a torsion wave, in proportions that differ from wave to wave. Since the
+backgrounds are isotropic, a plane wave splits into parts of definite helicity, the
+angular momentum about its direction of propagation, and parts of different
+helicity evolve independently at linear order. A multiplet of spin $j$
+(Sec.~\ref{sec:modes}) contributes one wave to each helicity from $-j$ to $j$, with
+the exception of the massless graviton, which has only the helicities $\pm2$.
+\begin{itemize}
+\item Helicity $\pm2$ contains three waves, the gravitational wave of General
+  Relativity, a shear of space across the direction of propagation without
+  torsion, and the helicity-2 parts of the two massive spin-2 torsion multiplets,
+  which contain the spin-2 ghost direction.
+\item Helicity $\pm1$ contains four waves, the helicity-1 parts of the two spin-1
+  and the two spin-2 multiplets, with parts of both ghosts. Their metric part is
+  the shift, i.e.\ a tilt of the time direction across the direction of propagation.
+\item Helicity $0$ contains six waves, one of each massive multiplet. Their metric
+  part is the lapse and the volume of space, i.e.\ the scalar perturbations that
+  carry the Newtonian potential. The vector torsion belongs to the parity-even
+  part, the axial torsion to the parity-odd part.
+\end{itemize}
+In the sectors of helicity $\pm1$ and $0$ part of the field equations are
+constraints, relations among the fields at one instant, and the freedom of
+coordinates has to be fixed with care (Appendix~\ref{app:planewaves}). The physical wavenumber $p = k/a$ of a wave
+decreases as $\mathrm{e}^{-Ht}$, and $x = p/H$ runs from $x \gg 1$, a wavelength far
+inside the Hubble radius, to $x \ll 1$. The field equations are integrated with this
+time dependence kept exactly. Holding $p$ fixed instead, as one may for homogeneous
+modes, misses damping rates of order $H$, and in the sectors with constraints it
+even produces modes that do not exist (Appendix~\ref{app:planewaves}).
+
+\medskip
+Each wave was followed from $x_0 = 100$ and from $x_0 = 1000$ to $x = 0.01$, on
+torsion-free de Sitter space ($\lambda = 0.42$ and $0.48\,\Mp^2$) and on vacuum B
+($\lambda \approx 0$, $0.13$ and $0.35\,\Mp^2$), at the sample couplings.
+Figure~\ref{fig:planewaves} shows the amplitudes for $\lambda = 0.42\,\Mp^2$. No wave
+grows exponentially. Inside the Hubble radius all waves travel on the light cone. Their amplitudes
+decay, with one exception in helicity $\pm2$ whose amplitude stays constant instead
+of decaying like $1/a$ as a graviton of general relativity does. After a wave has
+left the Hubble radius its amplitude freezes or decays, as the homogeneous exponents
+of Sec.~\ref{sec:dSstab} require.
+
+\paragraph{A bound for all initial data.} Following single waves does not show that
+every perturbation stays bounded, since a perturbation is in general a
+superposition of waves, which can interfere. We therefore followed a complete set
+of initial data of each block and computed, at each later time, the largest factor
+$G$ by which any initial perturbation has grown. This is the largest singular value
+of the linear map from the initial to the evolved data. It needs a measure of the
+size of a perturbation, and the measure must count each component as it enters the
+energy of a short wave. A component that the wave differentiates along its
+direction of motion contributes its gradient, of order $p$ times its amplitude. This
+holds for the frame components and for the connection components $w_{ija}$ whose
+last index $a$ is transverse to the direction of motion. The components $w_{ij3}$,
+with the index along the direction of motion, and $w_{ij0}$, along time, enter only
+through their time derivatives and algebraically, and contribute their amplitude,
+as the longitudinal and temporal components of a massive vector field do. Time
+derivatives are counted relative to $p$. With this measure no initial perturbation
+grows by more than a factor three, on any of the five backgrounds and for initial
+wavenumbers $x_0 = 100$, $1000$, $3000$ and $10^4$ alike (Table~\ref{tab:planewavesvd}).
+After the first Hubble time all perturbations decay. In the variables of this
+measure the waves of high frequency are well separated at every wavenumber computed,
+up to $x = 10^6$, with exponents
+$\sigma = \pm\mathrm{i}p - aH \pm \mathrm{i}bH$, $0.6 \le a \le 2.5$ and $b \le 0.95$,
+i.e.\ they move on the light cone and are damped. At these points and wavenumbers
+the linear evolution of perturbations of the vierbein and the connection on vacuum B
+and on torsion-free de Sitter space therefore stays bounded, including the sectors of
+the ghosts. The high-frequency structure suggests that the bound holds at every
+wavenumber, but a uniform bound, and the strong hyperbolicity behind it, still need a
+proof.
+
+\medskip
+The measure matters. If all components are counted with equal weight, the
+transverse components of a short wave look smaller by a factor of order
+$(H/p)^{1/2}$ than they are. Two waves of helicity $\pm1$ or $0$ then look nearly
+parallel, because they differ mainly in these components, and their frequencies seem
+to differ by an amount of order $(Hp)^{1/2}$. A single such wave started from
+these variables beats against its partner and rises by about $0.13\,x_0^{1/2}$
+during the first Hubble time (Fig.~\ref{fig:planewaves}), and the largest growth
+of all initial data seems to rise like $x_0$. Both are properties of the measure,
+not of the waves (Appendix~\ref{app:planewaves}). Whether nonlinear interactions let
+the ghosts draw energy from ordinary waves remains open.
+
+\medskip
+The self-accelerating solution of the related theory of Sec.~\ref{sec:AB} behaves
+differently. Nikiforova and Damour \cite{NikiforovaDamour2018} found in its vector
+sector perturbations with an imaginary propagation speed, which grow the faster the
+shorter their wavelength, and no choice of the couplings removes them. Vacuum B shows
+nothing of this kind. All its waves travel on the light cone, and none grows by more
+than a factor three. The two backgrounds and theories differ in three respects. The
+torsion of B is a pure vector, without the axial part of the self-accelerating
+solution. The curvature-squared term of CCGG contains the full curvature and gives
+every component of the connection a kinetic term, while terms built from the Ricci
+part of the curvature leave some components without one, so that their propagation
+is set by terms of lower order and by the background torsion. And CCGG has no
+separate Einstein term for the metric. We have not examined which of these
+differences decides. The price CCGG pays is the indefinite kinetic matrix of
+Sec.~\ref{sec:ghosts}, which the related theory avoids around flat spacetime.
+
+\paragraph{Consistent propagation.} Fields of spin one and higher can lose
+constraints or propagate outside the light cone when they move through a background
+field, as Velo and Zwanziger showed for fields of spin 3/2 and spin 1 in an
+electromagnetic field \cite{VeloZwanziger1969a,VeloZwanziger1969b}. For torsion
+treated as a field of its own, Fabbri and Tecchiolli concluded on these grounds that
+only its vector and axial parts can propagate consistently, as massive vector fields
+\cite{FabbriTecchiolli2019}, and in Poincar\'e gauge theories that let only some
+torsion modes propagate, Yo and Nester found that the constraints change their
+character on nonlinear backgrounds, so that only the two spin-0 modes are safe
+\cite{YoNester1999,YoNester2002}. CCGG avoids the first of these problems by its
+structure. The square of the full curvature gives every spatial component of the
+connection a time derivative, as in a Yang-Mills field, and the torsion term does the
+same for every spatial component of the vierbein, as in a Maxwell field. The matrix
+of these kinetic terms has full rank for $g_1g_3 \neq 0$ on every background with a
+nondegenerate metric,
+so that the only constraints are those of the gauge symmetries, four
+diffeomorphisms and six local Lorentz transformations, and their number cannot change
+from one background to another. The 30 spatial components of vierbein and connection
+minus these 10 constraints leave 20 degrees of freedom on every background, the
+graviton and the six massive multiplets of flat spacetime,
+$2 + 5 + 5 + 3 + 3 + 1 + 1 = 20$. Causality is a separate question. The terms with
+the highest derivatives contain only the metric, but the components that a wave does
+not differentiate along its direction of motion propagate through constraints in
+which the background fields appear, and it is through such constraints that Velo and
+Zwanziger found propagation faster than light. On vacuum B and on torsion-free de
+Sitter space the plane waves support both points. All waves travel on the light cone,
+up to $p = 10^6H$ the high-frequency structure is that of a strongly hyperbolic system
+in the variables of the energy measure, and every helicity block has the same number of free initial data as in flat spacetime.
+Theories without ghosts give some components of the connection no kinetic term, and
+then the propagation of these components depends on the background, which is one way
+to read the gradient instability of the related theory. CCGG pays for its consistent
+propagation with ghosts. A full analysis of the constraints and characteristics on
+arbitrary backgrounds, such as black holes with hair, has not been done.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+block & variables & $x_0 = 100$ & $1000$ & $3000$ & $10^4$ & later \\
+\midrule
+helicity $\pm2$ & 3 & 1.24 & 1.22 & 1.22 & 1.22 & 1.06 \\
+helicity $\pm1$ & 7 & 1.01 & 1.00 & 1.00 & 1.00 & 0.55 \\
+helicity 0, odd & 4 & 1.26 & 1.26 & 1.26 & 1.26 & 1.09 \\
+helicity 0, even & 6 & 2.98 & 2.90 & 2.90 & 2.90 & 2.73 \\
+\bottomrule
+\end{tabular}
+\caption{Largest growth factor $G$ of all initial perturbations of a plane-wave
+block, measured with weights that count each component as it enters the energy of a
+short wave (text). Maximum over the five backgrounds (torsion-free de Sitter space
+at $\lambda = 0.42$ and $0.48\,\Mp^2$, vacuum B at $\lambda \approx 0$, $0.13$ and
+$0.35\,\Mp^2$, sample couplings), for initial wavenumbers $x_0 = p_0/H$, and the
+largest growth after the first Hubble time (last column). The parity-even block of
+helicity 0 uses the longitudinal gauge for $x \ge 0.3$. The flat gauge, used for $x \le 3$, gives $G \le 1.99$ from $x_0 = 3$.
+The values do not grow with $x_0$.}
+\label{tab:planewavesvd}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_planewaves.pdf}
+\caption{Plane waves on torsion-free de Sitter space ($\lambda = 0.42\,\Mp^2$,
+$g_1 = 7/3$, $g_3 = 5/7$). Each curve is the amplitude of one wave, relative to its
+start at $x = p/H = 1000$, followed with the exact time dependence until the wave
+is far outside the Hubble radius ($x = 0.01$, vertical line at horizon crossing).
+Time runs to the right. The labels give the exponent of the wave at the start. The
+dashed grey line is $1/a$, the decay of a wave of a massless field in general
+relativity. In the parity-even helicity-0 block the solid curves use the
+longitudinal gauge, the dotted curves the flat gauge started at $x = 3$ and scaled
+to the solid curves there (Appendix~\ref{app:planewaves}). The slight rise of the
+solid curves near horizon crossing is the lapse of the longitudinal gauge, which
+behaves like a Newtonian potential, and is absent in the flat gauge. The rise of
+some curves in the first Hubble time comes from the equal weighting of frame and
+connection components used here. Measured with the weights of the energy, no
+perturbation grows by more than a factor three (Table~\ref{tab:planewavesvd}).}
+\label{fig:planewaves}
+\end{figure}

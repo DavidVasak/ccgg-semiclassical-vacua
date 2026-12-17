@@ -1,0 +1,6 @@
+r_h=0.30 lam=0.3667 near 1.478: Omega=1.48203 sv=2.1e-10 (edges 1.0e-04 1.3e-04)  Omega/kappa_h=0.920
+r_h=0.30 lam=0.3800 near 3.100: Omega=3.10070 sv=2.1e-07 (edges 2.4e-05 2.7e-05)  Omega/kappa_h=1.926
+r_h=0.30 lam=0.4500 near 1.460: Omega=1.44727 sv=4.0e-10 (edges 1.0e-04 1.7e-04)  Omega/kappa_h=0.905
+r_h=0.50 lam=0.4000 near 1.720: Omega=1.72158 sv=8.8e-11 (edges 1.2e-04 2.0e-04)  Omega/kappa_h=1.913
+r_h=1.40 lam=0.4000 near 0.064: Omega=0.06461 sv=1.4e-05 (edges 8.0e-05 1.1e-04)  Omega/kappa_h=0.838
+r_h=0.15 lam=0.4000 near 3.050: Omega=3.05422 sv=4.4e-07 (edges 1.3e-05 4.1e-05)  Omega/kappa_h=0.925

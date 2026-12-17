@@ -1,0 +1,2 @@
+nonzero dof 36
+det = 0

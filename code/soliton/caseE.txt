@@ -1,0 +1,6 @@
+== g1=1 c1=3/2 c2=0 c3=-2
+block rows 1 cols 1 rank 1  gcd: (4*sigma**2 + 1)/4
+block rows 2 cols 1 rank 1  gcd: 1
+block rows 3 cols 3 rank 3  gcd: (sigma**2 + 4)*(4*sigma**2 + 1)**2/16
+block rows 5 cols 4 rank 4  gcd: sigma**2*(3*sigma**2 + 2)*(6*sigma**2 + 1)
+block rows 6 cols 6 rank 6  gcd: sigma**6*(3*sigma**2 + 1)*(6*sigma**2 + 1)**2/108

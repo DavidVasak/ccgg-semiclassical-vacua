@@ -1,0 +1,290 @@
+%=====================================================================
+\section{Parametrised black holes and observations}
+\label{sec:rz}
+
+Observations of black holes, the images of the Event Horizon Telescope (EHT) and
+the gravitational waves of merging black holes, are analysed without committing
+to a particular theory of gravity. The metric outside the horizon is written in a
+parametrised form, whose coefficients measure the deviation from the
+Schwarzschild or the Kerr metric, and the observations constrain these
+coefficients. A theory makes contact with the data through the coefficients of its
+black holes. For spherically symmetric black holes the most economical form is the
+parametrisation of Rezzolla and Zhidenko (RZ) \cite{RZ2014}, which Konoplya,
+Rezzolla and Zhidenko extended to rotating black holes \cite{KRZ2016}. In this
+section we compute the RZ coefficients of the hairy black holes of the modified
+theory, which are asymptotically flat (Sec.~\ref{sec:modbh}), compare their
+shadows with the bounds of the EHT, and ask what the scaling symmetry of
+Sec.~\ref{sec:where}, \eq{eq:scaling} implies for black holes of astrophysical mass.
+
+\subsection{The Rezzolla-Zhidenko parametrisation}
+
+A static, spherically symmetric metric can always be written as
+\begin{equation}
+  \mathrm{d}s^2 = N^2(r)\,\mathrm{d}t^2 - \frac{B^2(r)}{N^2(r)}\,\mathrm{d}r^2
+  - r^2\mathrm{d}\Omega^2 ,
+  \label{eq:RZmetric}
+\end{equation}
+with $N \to 1$ and $B \to 1$ at large $r$ and the horizon at $N(r_0) = 0$. RZ
+compactify the exterior with the coordinate $x = 1 - r_0/r$, which runs from
+$x = 0$ at the horizon to $x = 1$ at infinity, and set $N^2 = x\,A(x)$ with
+\begin{align}
+  A(x) &= 1 - \epsilon(1 - x) + (a_0 - \epsilon)(1 - x)^2 + \tilde A(x)(1 - x)^3 ,
+  \nonumber\\
+  B(x) &= 1 + b_0(1 - x) + \tilde B(x)(1 - x)^2 ,
+  \label{eq:RZAB}
+\end{align}
+where $\tilde A$ and $\tilde B$ are continued fractions, nested fractions in which
+each further coefficient adds finer detail, so that truncating them after a few
+terms gives a simple rational approximation,
+\begin{equation}
+  \tilde A(x) = \cfrac{a_1}{1 + \cfrac{a_2x}{1 + \cfrac{a_3x}{1 + \dots}}} , \qquad
+  \tilde B(x) = \cfrac{b_1}{1 + \cfrac{b_2x}{1 + \cfrac{b_3x}{1 + \dots}}} .
+  \label{eq:RZcf}
+\end{equation}
+The coefficients have a clear meaning.
+\begin{itemize}
+\item $\epsilon = 2M/r_0 - 1$ measures how far the horizon lies from the
+  Schwarzschild radius $2M$ of a black hole of the same mass $M$. Here and below
+  $M$ stands for $GM$.
+\item $a_0 = \frac12(\beta - \gamma)(1 + \epsilon)^2$ and
+  $b_0 = \frac12(\gamma - 1)(1 + \epsilon)$ fix the behaviour at large $r$ through
+  the post-Newtonian parameters $\beta$ and $\gamma$. They measure how much space is
+  curved by a unit mass and how nonlinear gravity is, and they are measured in the
+  Solar System to be one, the value of General Relativity, within $10^{-4}$.
+\item $a_1, a_2, \dots$ and $b_1, b_2, \dots$ describe the region near the horizon,
+  where the shadow and the inner edge of the accretion flow are formed.
+\end{itemize}
+All coefficients vanish for Schwarzschild. The continued fractions converge fast,
+and for the black holes of many theories two or three coefficients reproduce the
+metric to within a per cent \cite{RZ2014,KocherlakotaRezzolla2020}.
+
+\subsection{From the horizon-regular frame to the RZ form}
+
+We computed the black holes in the horizon-regular form (\ref{eq:EFframe}),
+$\mathrm{d}s^2 = h\,\mathrm{d}v^2 - 2\sigma\,\mathrm{d}v\,\mathrm{d}r -
+r^2\mathrm{d}\Omega^2$. With $\sigma_\infty = \lim_{r\to\infty}\sigma$ and the new
+time $t$ defined by $\mathrm{d}v = \mathrm{d}t/\sigma_\infty +
+(\sigma/h)\,\mathrm{d}r$, this becomes the form (\ref{eq:RZmetric}) with
+\begin{equation}
+  N^2 = \frac{h}{\sigma_\infty^2} , \qquad B = \frac{\sigma}{\sigma_\infty} ,
+  \qquad r_0 = r_h .
+  \label{eq:EFtoRZ}
+\end{equation}
+The frame (\ref{eq:EFframe}) is thus, up to the normalisation of time, the
+horizon-penetrating form of the RZ metric that Ma and Rezzolla introduced for
+simulations of accretion onto black holes \cite{MaRezzolla2024}. In this form the
+RZ metric is used in general-relativistic magnetohydrodynamics codes such as
+BHAC \cite{BHAC2017}, so that our numerical black holes can be handed to such a
+code without a change of coordinates.
+
+\paragraph{Large distances.} All deviations of the hairy black holes from
+Schwarzschild decay with the Yukawa tails $\mathrm{e}^{-mr}/r$ of the massive
+multiplets, faster than any power of $1/r$. Hence $\beta = \gamma = 1$ and
+\begin{equation}
+  a_0 = b_0 = 0 .
+\end{equation}
+The hair is invisible in Solar-System tests, and the functions $\tilde A$ and
+$\tilde B$ carry all of it.
+
+\paragraph{The coefficients.} The mass $M$ is read off from the $1/r$ part of
+$N^2$ after the Yukawa tails have been fitted, and $\epsilon$ follows from $M$ and
+$r_h$. The obvious way to obtain the remaining coefficients is to expand $\tilde A$
+and $\tilde B$ at the horizon, which gives $a_1 = \tilde A(0)$,
+$a_2 = -\tilde A'(0)/a_1$ and so on. The horizon values $a_1$ and $b_1$ are
+well defined and are shown in Fig.~\ref{fig:rz}a. Beyond them the expansion fails
+for our black holes. It gives $a_2 \approx -1.35$ along the whole branch, and the truncated continued
+fraction $a_1/(1 + a_2x)$ then has a pole at $x \approx 0.74$. The reason is the
+shape of $\tilde A$. It is largest at the horizon, falls off within the torsion
+aura, changes sign near $x \approx 0.93$, where the tails of different multiplets
+take over, and then decays. A continued fraction built from the derivatives at
+$x = 0$ alone cannot follow this. Following Ref.~\cite{KocherlakotaRezzolla2020}
+we therefore determine the coefficients by a least-squares fit of $N^2$ and $B$
+over the whole exterior, $0 \le x \le 0.999$, and require $a_2 \ge -0.95$ to keep
+the continued fraction free of poles. With one coefficient each, $a_1$ and $b_1$,
+the fitted metric deviates from the exact one by at most $7\times10^{-3}$ in $N^2$
+and $3\times10^{-3}$ in $B$ along the whole branch. With two coefficients each the
+deviation is below $1.5\times10^{-3}$ in both. The RZ form thus describes the
+hairy black holes as economically as the black holes of other theories, provided
+the coefficients are fitted rather than read off at the horizon. Short-range hair
+of the Yukawa type is the case in which this matters. Fig.~\ref{fig:rzprofile}
+shows both points for the most strongly haired black hole. The horizon expansion
+follows $\tilde A$ only near the horizon and then runs into its pole, while the
+fits follow it where it matters for the metric. The factor $(1 - x)^3$ in
+\eq{eq:RZAB} suppresses the region $x \gtrsim 0.8$, where the fits deviate from
+$\tilde A$, so that the metric itself is reproduced well everywhere
+(Fig.~\ref{fig:rzprofile}b).
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_rz.pdf}
+\caption{Hairy black holes of the modified theory in the RZ parametrisation, as
+functions of the hair parameter $\chi$ of \eq{eq:chi}. (a) Shift $\epsilon$ of the
+horizon and the leading near-horizon coefficients $a_1$ and $b_1$ obtained from the
+horizon expansion. The large-distance coefficients $a_0$ and $b_0$ vanish. (b)
+Fractional deviation $\delta$ of the shadow radius from the Schwarzschild value,
+\eq{eq:delta}, with the $1\sigma$ bounds for Sgr A$^*$ from the EHT with the two
+priors on its mass \cite{EHTSgrA6}. All black holes shown have masses between
+$0.989\,M_b$ and $1.0006\,M_b$.}
+\label{fig:rz}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{RZ coefficients of three hairy black holes of the modified theory, at
+the ends of the computed branch and at the mass maximum $\chi_f$. Coefficients
+with one and with two terms of the continued fractions, from a least-squares fit
+over the exterior, and the largest deviation of the fitted $N^2$ from the exact
+one. $\delta$ is the exact shadow deviation. The shadow computed
+from the fitted metric with one coefficient differs from it by at most
+$2\times10^{-4}$.}
+\label{tab:rz}
+\small
+\begin{tabular}{lccc}
+\hline
+$\chi/\Mp$ & $-0.256$ & $-0.040$ & $+0.080$ \\
+$M/M_b$ & $0.9888$ & $1.0006$ & $0.9949$ \\
+$r_h/2M$ & $0.924$ & $0.984$ & $1.039$ \\
+$\epsilon$ & $0.0824$ & $0.0160$ & $-0.0372$ \\
+\hline
+$a_1$, $b_1$ (one term) & $0.227$, $0.0506$ & $0.0409$, $0.0083$ & $-0.0901$, $-0.0172$ \\
+max.\ error of $N^2$ & $7\times10^{-3}$ & $1\times10^{-3}$ & $2\times10^{-3}$ \\
+\hline
+$a_1$, $a_2$ (two terms) & $0.158$, $-0.95$ & $0.0283$, $-0.95$ & $-0.0623$, $-0.95$ \\
+$b_1$, $b_2$ (two terms) & $0.0547$, $0.514$ & $0.0090$, $0.485$ & $-0.0185$, $0.473$ \\
+max.\ error of $N^2$ & $1.5\times10^{-3}$ & $2\times10^{-4}$ & $4\times10^{-4}$ \\
+\hline
+$\delta$ & $-0.065$ & $-0.013$ & $+0.031$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_rz_profile.pdf}
+\caption{The hair of the black hole with $\chi = -0.256\,\Mp$ in the
+Rezzolla-Zhidenko form. (a) The function $\tilde A(x)$ of \eq{eq:RZAB}, exact
+(black), from the expansion at the horizon truncated after two terms (dotted, with a
+pole at $x = 0.71$), and from least-squares fits with one (dashed) and two terms.
+(b) Deviation of $N^2$ from the Schwarzschild metric of the same mass. At the
+horizon it equals $\epsilon = 0.082$, and it falls off within a few horizon radii.
+The fit with two terms is indistinguishable from the exact curve at the photon
+sphere, which determines the shadow.}
+\label{fig:rzprofile}
+\end{figure}
+
+\subsection{Coefficients and shadow}
+
+Fig.~\ref{fig:rz}a shows $\epsilon$, $a_1$ and $b_1$ along the branch, and
+Table~\ref{tab:rz} lists the fitted coefficients of three black holes. All
+coefficients are proportional to $\chi$ for small hair. For $\chi < 0$ the horizon
+lies inside the Schwarzschild radius, $\epsilon > 0$, and for $\chi > 0$ outside,
+$\epsilon < 0$. The near-horizon coefficients $a_1$ and $b_1$ have the sign of
+$\epsilon$ and are of the same size. The hair of the modified theory is therefore
+a deformation of the near-horizon geometry at the level of a few per cent, which
+leaves the far field untouched.
+
+\paragraph{Shadow.} A distant observer sees a non-rotating black hole as a dark
+disc whose radius is the critical impact parameter of light,
+$b_c = \min_r r/N(r)$, attained at the photon sphere. The EHT expresses its
+measurements as the fractional deviation from the Schwarzschild value
+$3\sqrt3\,M$,
+\begin{equation}
+  \delta = \frac{b_c}{3\sqrt3\,M} - 1 ,
+  \label{eq:delta}
+\end{equation}
+where $M$ is the mass measured independently, from stellar orbits for Sgr A$^*$.
+The image of Sgr A$^*$ gives $\delta = -0.08 \pm 0.09$ with the mass from the VLTI
+and $\delta = -0.04^{+0.09}_{-0.10}$ with the mass from Keck \cite{EHTSgrA6}, and
+the image of M87$^*$ gives $\delta = -0.01 \pm 0.17$
+\cite{Psaltis2020,Kocherlakota2021}. Along the branch, $\delta$ runs from $-0.065$
+at $\chi = -0.256\,\Mp$ to $+0.031$ at $\chi = 0.080\,\Mp$ (Fig.~\ref{fig:rz}b). It
+follows the photon sphere, $\delta \approx r_{\mathrm{ph}}/3M - 1$. All computed
+hairy black holes lie within one standard deviation of the bound obtained with the
+Keck mass, $-0.14 \le \delta \le 0.05$. The bound obtained with the VLTI mass,
+$-0.17 \le \delta \le 0.01$, admits the branch except its end with $\chi > 0$, where
+$0.01 < \delta \le 0.031$. That part lies outside one standard deviation but within
+two. The size of the shadow alone could therefore not exclude this hair, if black
+holes of astrophysical mass carried it. The hair of CCGG changes the metric by
+less than $2\times10^{-3}$ (Sec.~\ref{sec:hairy}) and its shadow by a similar
+amount, far below the present accuracy.
+
+\paragraph{What the metric does not show.} A parametrised metric describes the
+geometry, not the field equations, and therefore says nothing about stability
+\cite{MaRezzolla2024}. The black holes of Table~\ref{tab:rz} are all lighter than
+$M_* = 4.11\,M_b$ and have growing modes (Sec.~\ref{sec:modbh}). A black hole
+with $\delta = +0.03$ passes the shadow test at the level of two standard
+deviations, but in the theory that produces it its perturbations grow with a linear
+e-folding time of the order of its light-crossing time. The theory adds the
+dynamical information that the parametrised metric cannot provide.
+
+\subsection{Black holes of astrophysical mass}
+
+At $g_1 = 1$ the black holes above have masses of about ten Planck masses. By the
+scaling symmetry of Sec.~\ref{sec:where}, \eq{eq:scaling}, all masses scale with $\sqrt{g_1}$,
+\begin{equation}
+  M_b = 10.1\,\sqrt{g_1}\,\Mp , \qquad M_* = 41.5\,\sqrt{g_1}\,\Mp ,
+  \label{eq:Mbscaling}
+\end{equation}
+at fixed $g_3/\Mp^2$ and $\alpha_3/\Mp^2$, while the RZ coefficients, $\delta$, and the
+growth rates in units of the surface gravity do not change. With
+$M_\odot \approx 4.6\times10^{38}\,\Mp$ the hair can therefore be placed at any
+mass. This has two consequences.
+\begin{enumerate}
+\item \emph{Hair at the mass of Sgr A$^*$.} For $M_b$ to equal the mass
+  $4\times10^6\,M_\odot$ of Sgr A$^*$ one needs $g_1 \approx 3\times10^{88}$.
+  Hairy black holes would then exist only in the narrow mass window
+  $0.989\,M_b < M < 1.0006\,M_b$. Moreover, every black hole lighter than
+  $M_* \approx 1.6\times10^7\,M_\odot$, the hairy ones included, would have growing
+  modes with rates of the order of the surface gravity, i.e.\ linear e-folding times of
+  about a minute for Sgr A$^*$ and below a millisecond for stellar black holes. Hair at
+  an astrophysical mass and the stability of the observed black holes thus exclude
+  each other.
+\item \emph{Stable stellar black holes.} The lightest black holes observed have
+  masses of a few $M_\odot$. If they are Schwarzschild black holes, they are free
+  of the growing modes of Sec.~\ref{sec:modbh} only if $M_* \lesssim 3\,M_\odot$,
+  i.e.\ for
+  \begin{equation}
+    g_1 \lesssim 10^{75} .
+    \label{eq:g1bound}
+  \end{equation}
+  This bound holds at the example couplings, where $M_*$ was computed, and it
+  rests on the absence of growing modes above $M_*$ in our search.
+  Then all observed black holes are heavier than $M_*$ and are described by
+  Schwarzschild, or by Kerr if they rotate, and no member of the computed hairy
+  branch has their mass. If $g_1$ lies well below the bound, the masses of
+  observed black holes exceed $M_b$ by many orders of magnitude. The torsion then
+  has a range $1/m \sim \sqrt{g_1}/\Mp$ that is tiny compared with the distance
+  $r_h/2$ between horizon and photon sphere, and any further hair, for instance on
+  the branch expected at $M_*$ (Sec.~\ref{sec:modbh}), would be invisible in the
+  shadow.
+\end{enumerate}
+The modified theory therefore predicts vanishing RZ coefficients for all
+astrophysical black holes, unless $g_1$ lies close to the bound
+(\ref{eq:g1bound}), in which case the lightest stellar black holes are the place
+to look for deviations.
+
+\paragraph{CCGG.} In CCGG the black holes live in de Sitter space, and the hair is
+too weak to be seen. The relevant question is stability. If the present
+universe is close to a stable state of CCGG, the observed cosmological constant
+requires $g_1 \gtrsim 10^{120}$ (Sec.~\ref{sec:observed}), so that the length $\sqrt{g_1}/\Mp$ is at least of the
+order of the Hubble radius and every astrophysical black hole is small compared with
+it. For such black holes the growing modes found in Sec.~\ref{sec:hairy} have rates
+of at least $0.7\,\kappa_h$, and they exist at every torsion coupling computed,
+$0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$, as real rates below $g_3 = 2.93\,\Mp^2$ and as
+a complex pair above. In every astrophysical black hole of Schwarzschild-de Sitter
+type a perturbation would therefore grow with a linear e-folding time of at most
+$1/0.7\kappa_h \approx 1.4$ light-crossing times, below a millisecond for a stellar
+black hole, in contradiction with observation, and
+so would the hairy black holes close to it and the black holes inside vacuum B found
+at $g_3 = 10\,\Mp^2$. If
+CCGG is to describe the observed black holes, they must be other solutions, which
+are not known, and their shadows cannot be predicted at present.
+
+\paragraph{Rotation.} Astrophysical black holes rotate, and the EHT constrains
+rotating metrics through the KRZ parametrisation \cite{KRZ2016}. A rotating
+version of the hairy black holes would require the stationary, axisymmetric
+equations, which we have not derived. Ma and Rezzolla also give the
+horizon-penetrating form of the KRZ metric \cite{MaRezzolla2024}, the natural
+coordinates for such a computation, which would extend the horizon-regular
+formulation of Sec.~\ref{sec:hairy} from spherical symmetry to rotation.

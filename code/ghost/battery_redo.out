@@ -1,0 +1,66 @@
+lam=0.35 H=0.4244 Hw=0.3333 oscillating sigma: [-0.6365+0.1519j -0.6365+0.1545j]
+eps=0.1   start: dH=-1.12e-03 sh2=-1.11e-16 dSS=-6.29e-02 dRR=-8.07e-02 cons=4e-16 | end t=60.0: dH=+1.1e-07 sh2=0.0e+00 dSS=+3.4e-08 dRR=+9.3e-08 cons=1e-13  -> back to B (3s)
+eps=0.3   start: dH=-2.62e-03 sh2=1.11e-16 dSS=-5.22e-01 dRR=-7.06e-01 cons=3e-17 | end t=1.4: dH=-1.9e+01 sh2=0.0e+00 dSS=+5.6e+02 dRR=+2.9e+02 cons=1e-11  -> LEAVES B (degenerate tetrad) (1s)
+eps=1     start: dH=-2.57e-03 sh2=-1.11e-16 dSS=-4.71e+00 dRR=-7.82e+00 cons=2e-15 | end t=0.3: dH=-2.9e+00 sh2=3.6e-15 dSS=+8.6e+00 dRR=-9.6e+00 cons=4e-11  -> LEAVES B (degenerate tetrad) (1s)
+lam=0.35 H=0.4244 Hw=0.3333 oscillating sigma: [-0.6365+0.1519j -0.6365+0.1545j]
+eps=0.1   start: dH=-3.53e-04 sh2=-1.11e-16 dSS=-6.05e-02 dRR=-7.25e-02 cons=2e-16 | end t=9.3: dH=-8.4e+00 sh2=5.7e-14 dSS=+1.1e+02 dRR=+5.9e+01 cons=5e-15  -> LEAVES B (degenerate tetrad) (3s)
+eps=0.3   start: dH=-7.70e-03 sh2=-1.11e-16 dSS=-6.57e-01 dRR=-1.52e+00 cons=5e-16 | end t=60.0: dH=+1.3e-06 sh2=-1.1e-16 dSS=+3.8e-07 dRR=+1.1e-06 cons=3e-13  -> back to B (1s)
+eps=1     start: dH=-2.60e-03 sh2=0.00e+00 dSS=-4.71e+00 dRR=-8.13e+00 cons=7e-15 | end t=0.3: dH=-2.8e+00 sh2=7.1e-15 dSS=+8.2e+00 dRR=-1.0e+01 cons=5e-11  -> LEAVES B (degenerate tetrad) (1s)
+lam=0.35 H=0.4244 Hw=0.3333 oscillating sigma: [-0.6365+0.1519j -0.6365+0.1545j]
+eps=0.1   start: dH=-2.32e-04 sh2=0.00e+00 dSS=-6.04e-02 dRR=-7.16e-02 cons=5e-17 | end t=60.0: dH=-3.9e-05 sh2=-1.1e-16 dSS=-1.2e-05 dRR=-3.3e-05 cons=5e-15  -> LEAVES B (ok) (4s)
+eps=0.3   start: dH=-1.54e-03 sh2=1.11e-16 dSS=-5.38e-01 dRR=-6.09e-01 cons=1e-16 | end t=1.5: dH=-1.5e+01 sh2=1.1e-13 dSS=+3.2e+02 dRR=+1.6e+02 cons=8e-12  -> LEAVES B (degenerate tetrad) (1s)
+eps=1     start: dH=-2.56e-03 sh2=-1.11e-16 dSS=-4.71e+00 dRR=-7.78e+00 cons=5e-15 | end t=0.3: dH=-2.9e+00 sh2=0.0e+00 dSS=+8.7e+00 dRR=-9.5e+00 cons=4e-11  -> LEAVES B (degenerate tetrad) (1s)
+lam=0.2 H=0.6783 Hw=0.2671 oscillating sigma: [-1.0174+0.0886j -1.0174+0.4376j]
+eps=0.1   start: dH=-7.21e-03 sh2=7.84e-05 dSS=+2.21e-03 dRR=-1.45e-03 cons=2e-16 | end t=60.0: dH=-1.9e-12 sh2=-2.2e-16 dSS=-1.6e-12 dRR=+8.4e-13 cons=1e-12  -> back to B (3s)
+eps=0.3   start: dH=-1.27e-01 sh2=2.37e-02 dSS=+1.95e-02 dRR=-2.40e-02 cons=2e-14 | end t=60.0: dH=+2.8e-14 sh2=2.2e-16 dSS=+2.6e-14 dRR=-9.8e-15 cons=2e-14  -> back to B (1s)
+eps=1     start: dH=-4.47e-01 sh2=2.97e-01 dSS=+9.26e-02 dRR=-1.14e-01 cons=7e-16 | end t=60.0: dH=+3.8e-14 sh2=2.2e-16 dSS=+3.5e-14 dRR=-1.4e-14 cons=3e-14  -> back to B (1s)
+eps=2     start: dH=-5.06e-01 sh2=6.18e-01 dSS=+8.00e-01 dRR=+8.63e-01 cons=9e-16 | end t=60.0: dH=-1.4e-13 sh2=0.0e+00 dSS=-1.1e-13 dRR=+6.2e-14 cons=1e-12  -> back to B (1s)
+eps=3     start: dH=-6.53e-01 sh2=6.08e-01 dSS=+9.69e-02 dRR=-1.23e-01 cons=2e-15 | end t=60.0: dH=-1.5e-13 sh2=-4.4e-16 dSS=-1.3e-13 dRR=+6.5e-14 cons=1e-13  -> back to B (1s)
+Traceback (most recent call last):
+  File "/home/claude/w/CCGG_semiclassical_vacua_V08/code/ghost/ghost_runs.py", line 27, in <module>
+    d0=R.diag(Z); t0=time.time(); sol=R.evolve(Z,T)
+                                      ~~~~~~~~^^^^^
+  File "/home/claude/w/CCGG_semiclassical_vacua_V08/code/ghost/evolve.py", line 40, in evolve
+    sol=solve_ivp(f,(0,T),Z,method='DOP853',rtol=1e-9,atol=1e-12,t_eval=np.linspace(0,T,npts),events=[blow,degen,clock])
+  File "/usr/local/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py", line 686, in solve_ivp
+    root_indices, roots, terminate = handle_events(
+                                     ~~~~~~~~~~~~~^
+        sol, events, active_events, event_count, max_events,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_old, t)
+        ^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py", line 111, in handle_events
+    roots = [solve_event_equation(events[event_index], sol, t_old, t)
+             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py", line 76, in solve_event_equation
+    return brentq(lambda t: event(t, sol(t)), t_old, t,
+                  xtol=4 * EPS, rtol=4 * EPS)
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_zeros_py.py", line 858, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+ValueError: f(a) and f(b) must have different signs
+lam=0.2 H=0.6783 Hw=0.2671 oscillating sigma: [-1.0174+0.0886j -1.0174+0.4376j]
+eps=0.1   start: dH=+3.51e-02 sh2=1.19e-02 dSS=+3.68e-02 dRR=+3.59e-02 cons=2e-16 | end t=60.0: dH=-1.3e-14 sh2=0.0e+00 dSS=-1.2e-14 dRR=+2.7e-15 cons=9e-15  -> back to B (3s)
+eps=0.3   start: dH=+4.32e-03 sh2=2.66e-02 dSS=+6.09e-02 dRR=+2.60e-02 cons=2e-16 | end t=60.0: dH=+9.5e-14 sh2=4.4e-16 dSS=+8.6e-14 dRR=-3.5e-14 cons=7e-14  -> back to B (1s)
+eps=1     start: dH=+1.36e-01 sh2=1.07e+00 dSS=+4.37e-01 dRR=+9.10e-01 cons=2e-15 | end t=60.0: dH=-1.7e-14 sh2=4.4e-16 dSS=-1.9e-14 dRR=+1.0e-14 cons=3e-13  -> back to B (1s)
+Traceback (most recent call last):
+  File "/home/claude/w/CCGG_semiclassical_vacua_V08/code/ghost/ghost_runs.py", line 27, in <module>
+    d0=R.diag(Z); t0=time.time(); sol=R.evolve(Z,T)
+                                      ~~~~~~~~^^^^^
+  File "/home/claude/w/CCGG_semiclassical_vacua_V08/code/ghost/evolve.py", line 40, in evolve
+    sol=solve_ivp(f,(0,T),Z,method='DOP853',rtol=1e-9,atol=1e-12,t_eval=np.linspace(0,T,npts),events=[blow,degen,clock])
+  File "/usr/local/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py", line 686, in solve_ivp
+    root_indices, roots, terminate = handle_events(
+                                     ~~~~~~~~~~~~~^
+        sol, events, active_events, event_count, max_events,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_old, t)
+        ^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py", line 111, in handle_events
+    roots = [solve_event_equation(events[event_index], sol, t_old, t)
+             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py", line 76, in solve_event_equation
+    return brentq(lambda t: event(t, sol(t)), t_old, t,
+                  xtol=4 * EPS, rtol=4 * EPS)
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_zeros_py.py", line 858, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+ValueError: f(a) and f(b) must have different signs

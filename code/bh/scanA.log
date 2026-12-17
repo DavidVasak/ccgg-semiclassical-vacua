@@ -1,0 +1,5 @@
+lambda=0.4000 |R0|=1.6e-12  smallest singular values: 1.29e-01 4.06e-03 9.32e-05
+lambda=0.4300 |R0|=9.2e-13  smallest singular values: 1.32e-01 3.72e-03 1.32e-04
+lambda=0.4700 |R0|=3.7e-12  smallest singular values: 1.35e-01 3.29e-03 1.57e-04
+lambda=0.5100 |R0|=1.9e-13  smallest singular values: 1.38e-01 2.90e-03 1.58e-04
+lambda=0.5450 |R0|=6.5e-13  smallest singular values: 1.41e-01 2.60e-03 1.47e-04

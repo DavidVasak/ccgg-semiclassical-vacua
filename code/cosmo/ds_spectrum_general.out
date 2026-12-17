@@ -1,0 +1,107 @@
+Warning, (in anonymous procedure within FieldStrengths) `j` is implicitly
+declared local |../_maple/ccgg_core.mpl:27|
+Warning, (in anonymous procedure within FieldStrengths) `k` is implicitly
+declared local |../_maple/ccgg_core.mpl:29|
+Warning, (in Invariants) `i` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `j` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `m` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `nu` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `al` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+Warning, (in Invariants) `be` is implicitly declared local
+|../_maple/ccgg_core.mpl:43|
+1. FLRW reduction
+LagGenX(c1 = g3/2, c2 = c3 = 0) - LagrangianDensity (CCGG)     OK (identically zero)
+det(e) L_gen - n a^3 L_(3.4)[g3 -> g_v, g_a]                   OK (identically zero)
+E_n /(3a^3)  - (3.8)[g3 -> g_v, g_a]                           OK (identically zero)
+E_a /(3a^2)  - (3.9)[g3 -> g_v, g_a]                           OK (identically zero)
+E_U /(6a^2)  - (3.10)[g3 -> g_v]                               OK (identically zero)
+E_W /(-6a^2) - (3.11)[g3 -> g_a]                               OK (identically zero)
+vector equation: (w - h)(4Mp^2 + g_v - 8 g1 w (w + h)) = 4 E_U OK (identically zero)
+   E_n(h = h(w)) / (h(w)^2 - kappa_gen) = -1/2*c1-1/4*c2-3/4*c3   (free of w: H^2 = kappa_gen on the branch)
+   E_n on the branch h = h(w): -1/768*(-192*Mp^4*g1*w^2+256*Mp^2*g1^2*lambda*w^2+384*c1*g1^2*w^4+192*c2*g1^2*w^4+576*c3*g1^2*w^4-576*Mp^2*c1*g1*w^2-288*Mp^2*c2*g1*w^2-864*Mp^2*c3*g1*w^2+96*Mp^4*c1+48*Mp^4*c2+144*Mp^4*c3-240*c1^2*g1*w^2-240*c1*c2*g1*w^2-720*c1*c3*g1*w^2-60*c2^2*g1*w^2-360*c2*c3*g1*w^2-540*c3^2*g1*w^2+96*Mp^2*c1^2+96*Mp^2*c1*c2+288*Mp^2*c1*c3+24*Mp^2*c2^2+144*Mp^2*c2*c3+216*Mp^2*c3^2+24*c1^3+36*c1^2*c2+108*c1^2*c3+18*c1*c2^2+108*c1*c2*c3+162*c1*c3^2+3*c2^3+27*c2^2*c3+81*c2*c3^2+81*c3^3)/g1^2/w^2
+   (h(w)^2 - kappa_gen) * 192 g1^2 g_v w^2 = -192*Mp^4*g1*w^2+256*Mp^2*g1^2*lambda*w^2+384*c1*g1^2*w^4+192*c2*g1^2*w^4+576*c3*g1^2*w^4-576*Mp^2*c1*g1*w^2-288*Mp^2*c2*g1*w^2-864*Mp^2*c3*g1*w^2+96*Mp^4*c1+48*Mp^4*c2+144*Mp^4*c3-240*c1^2*g1*w^2-240*c1*c2*g1*w^2-720*c1*c3*g1*w^2-60*c2^2*g1*w^2-360*c2*c3*g1*w^2-540*c3^2*g1*w^2+96*Mp^2*c1^2+96*Mp^2*c1*c2+288*Mp^2*c1*c3+24*Mp^2*c2^2+144*Mp^2*c2*c3+216*Mp^2*c3^2+24*c1^3+36*c1^2*c2+108*c1^2*c3+18*c1*c2^2+108*c1*c2*c3+162*c1*c3^2+3*c2^3+27*c2^2*c3+81*c2*c3^2+81*c3^3
+
+2. Isotropic perturbations
+   axial: m_ax^2 = (2*(H0^2-3*W0^2)*g1+Mp^2+2*c1-2*c2)/g1
+   on torsion-free de Sitter: m_ax^2 = -(4*H0^2*g1-Mp^2-2*c1+2*c2)/g1
+   torsion-free de Sitter, det[(3.8),(3.10)] = -1/2*H0*(16*H0^2*Mp^2*g1+6*H0*c1*g1*sigma+3*H0*c2*g1*sigma+9*H0*c3*g1*sigma-4*Mp^4+2*c1*g1*sigma^2+c2*g1*sigma^2+3*c3*g1*sigma^2-2*Mp^2*c1-Mp^2*c2-3*Mp^2*c3)
+   det ~ sigma^2 + 3 H sigma + m_v^2, m_v^2 = Mp^2(16 g1 H^2 - 4Mp^2 - g_v)/(g1 g_v) OK (identically zero)
+
+3. Spin 2 and spin 1 on torsion-free de Sitter space (lambda = 3H^2)
+   linear term (must vanish on the background): 0
+   spin 2: det M = 2*sigma*(3*H+sigma)*(8*H^2*Mp^2*g1+12*H*c1*g1*sigma+6*H*c2*g1*sigma-2*Mp^4+4*c1*g1*sigma^2+2*c2*g1*sigma^2+2*Mp^2*c1+Mp^2*c2)*(8*H^2*g1+12*H*g1*sigma+4*g1*sigma^2-2*Mp^2+2*c1+c2)
+   masses: [[Mp^2*(8*H^2*g1-2*Mp^2+2*c1+c2)/(4*c1+2*c2)/g1, 1], [H+1/3*sigma, 1], [1/4*(8*H^2*g1-2*Mp^2+2*c1+c2)/g1, 1], [sigma, 1]]
+   linear term (must vanish on the background): 0
+   spin 1: det M = (8*H^2*Mp^2*g1-8*H^2*c2*g1+12*H*c1*g1*sigma-6*H*c2*g1*sigma-2*Mp^4+4*c1*g1*sigma^2-2*c2*g1*sigma^2-2*Mp^2*c1+5*Mp^2*c2+4*c1^2-2*c1*c2-2*c2^2)*(32*H^2*Mp^2*g1-16*H^2*c1*g1-8*H^2*c2*g1+8*H^2*c3*g1+24*H*c1*g1*sigma+12*H*c2*g1*sigma+12*H*c3*g1*sigma-8*Mp^4+8*c1*g1*sigma^2+4*c2*g1*sigma^2+4*c3*g1*sigma^2+4*Mp^2*c1+2*Mp^2*c2-6*Mp^2*c3+4*c1^2+4*c1*c2+6*c1*c3+c2^2+3*c2*c3)
+   masses: [[1/2*(-2*c2^2+(-8*H^2*g1+5*Mp^2-2*c1)*c2-2*Mp^4+(8*H^2*g1-2*c1)*Mp^2+4*c1^2)/g1/(2*c1-c2), 1], [1/4*(4*c1^2+(-16*H^2*g1+4*Mp^2+4*c2+6*c3)*c1+c2^2+(-8*H^2*g1+2*Mp^2+3*c3)*c2-8*Mp^4+(32*H^2*g1-6*c3)*Mp^2+8*H^2*c3*g1)/g1/(2*c1+c2+c3), 1]]
+   at H = 0: [1/3*sigma, -1/4*(2*Mp^2-2*c1-c2)/g1, sigma, -1/2*Mp^2*(2*Mp^2-2*c1-c2)/g1/(2*c1+c2), -1/2*(Mp^2+2*c1-2*c2)*(2*Mp^2-2*c1-c2)/g1/(2*c1-c2), -1/4*(2*Mp^2-2*c1-c2)*(4*Mp^2+2*c1+c2+3*c3)/g1/(2*c1+c2+c3)]
+   eq. spectrummod (2a, 2b, 1a, 1b): [-1/4*(2*Mp^2-2*c1-c2)/g1, -1/2*Mp^2*(2*Mp^2-2*c1-c2)/g1/(2*c1+c2), -1/2*(Mp^2+2*c1-2*c2)*(2*Mp^2-2*c1-c2)/g1/(2*c1-c2), -1/4*(2*Mp^2-2*c1-c2)*(4*Mp^2+2*c1+c2+3*c3)/g1/(2*c1+c2+c3)]
+   CCGG limit (c1 = g3/2): [H+1/3*sigma, 1/4*(8*H^2*g1-2*Mp^2+g3)/g1, sigma, 1/2*Mp^2*(8*H^2*g1-2*Mp^2+g3)/g1/g3, 1/2*(8*H^2*Mp^2*g1-2*Mp^4-Mp^2*g3+g3^2)/g1/g3, 1/4*(32*H^2*Mp^2*g1-8*H^2*g1*g3-8*Mp^4+2*Mp^2*g3+g3^2)/g1/g3]
+   ds_aniso_masses.mpl:      [1/4*(8*H^2*g1-2*Mp^2+g3)/g1, 1/2*Mp^2*(8*H^2*g1-2*Mp^2+g3)/g1/g3, 1/2*(8*H^2*Mp^2*g1-2*Mp^4-Mp^2*g3+g3^2)/g1/g3, 1/4*(32*H^2*Mp^2*g1-8*H^2*g1*g3-8*Mp^4+2*Mp^2*g3+g3^2)/g1/g3]
+
+4. Torsionful vacua (rates H, W; lambda from H^2 = kappa_gen, g1 from 8 g1 W (W + H) = 4Mp^2 + g_v)
+   linear term (must vanish on the background): 0
+   spin 2 on A/B: masses [[(4*(Mp^2-c1-1/2*c2)*(c1+1/2*c2+3/2*c3)*W^2+4*(Mp^2-c1-1/2*c2)*H*(c1+1/2*c2+3/2*c3)*W+16*(Mp^2+1/2*c1+1/4*c2+3/4*c3)*H^2*(c1+1/2*c2))/(2*c1+c2)/(4*Mp^2+2*c1+c2+3*c3), 1], [H+1/3*sigma, 1], [sigma, 1], [((8*Mp^2+4*c1+2*c2+6*c3)*H^2-4*H*(Mp^2-c1-1/2*c2)*W-4*(Mp^2-c1-1/2*c2)*W^2)/(4*Mp^2+2*c1+c2+3*c3), 1]]
+   linear term (must vanish on the background): 0
+   spin 1 on A/B: masses [[H+1/2*sigma, 1], [H+sigma, 1], [(16*(Mp^2+1/2*c1+1/4*c2+3/4*c3)*(c1-1/2*c2)*H^2+12*W*(c1-3/2*c2-1/2*c3)*(Mp^2+2*c1+c2+3/2*c3)*H-36*W^2*(c1-3/2*c2-1/2*c3)*(Mp^2+1/2*c3))/(2*c1-c2)/(4*Mp^2+2*c1+c2+3*c3), 1]]
+   axial on A/B: m_ax^2 = 2*(4*H0^2*Mp^2+4*H0*Mp^2*W0-8*Mp^2*W0^2+2*H0^2*c1+H0^2*c2+3*H0^2*c3+8*H0*W0*c1-8*H0*W0*c2+2*W0^2*c1-11*W0^2*c2-9*W0^2*c3)/(4*Mp^2+2*c1+c2+3*c3)
+
+5. CCGG plus the teleparallel term: c1 = g3/2 + Ups, c2 = 2 Ups, c3 = -4 Ups (Mp = 1, g1 = 1)
+   g_t = g3+4*Ups, g_s = g3, g_a = g3-2*Ups, g_v = g3-8*Ups, g_t + c3 = g3
+   closed forms 2a, 2b, 1a, 1b = the factors of the determinants (as a set) OK (identically zero)
+   de Sitter, slopes d m^2/d H^2 (2a, 2b, 1a, 1b): [2, 4*Mp^2/(g3+4*Ups), 4*(Mp^2-2*Ups)/g3, 2*(4*Mp^2-8*Ups-g3)/g3]
+
+   g3 = 3, Ups = 1/2: lambda_kappa = 0.4219, lambda_c = 0.5625, lambda_ax = 2.2500
+   de Sitter: lambda at which m^2 (2a, 2b, 1a, 1b) would cross zero (if any in 0..300): [1.125000000]
+   lambda = 0.0000, de Sitter H = 0.0000: m_v^2 = 3.0000, m_ax^2 = 3.0000, m^2 (2a, 2b, 1a, 1b) = [.7500000000, .3000000000, 1.500000000, .7500000000]
+   lambda = 0.2812, de Sitter H = 0.3062: m_v^2 = 1.5000, m_ax^2 = 2.6250, m^2 (2a, 2b, 1a, 1b) = [.9374999999, .3750000000, 1.500000000, .5625000001]
+   lambda = 0.5062, de Sitter H = 0.4108: m_v^2 = 0.3000, m_ax^2 = 2.3250, m^2 (2a, 2b, 1a, 1b) = [1.087500000, .4350000000, 1.500000000, .4125000000]
+   lambda = 0.6188, vacuum B H = 0.5123, Hw = 0.4076: isotropic exponents [-1.327591783, -.2094508278], m_ax^2 = 2.5281
+   linear term (must vanish on the background): 0
+      spin 2: exponents [-1.537042620, -.7685213083-.8272696060*I, -.7685213083+.8272696060*I, -.7685213041-.9682459199e-1*I, -.7685213041+.9682459199e-1*I, -.1063071976e-9]
+   linear term (must vanish on the background): 0
+      spin 1: exponents [-1.024695075, -.7685213084-1.089697288*I, -.7685213084+1.089697288*I, -.5123475379]
+   lambda = 1.1250, vacuum B H = 0.9682, Hw = 0.2965: isotropic exponents [-1.561249495, -1.343488012], m_ax^2 = 4.3475
+   linear term (must vanish on the background): 0
+      spin 2: exponents [-2.904737515, -1.851586770, -1.452368746-.7180703430*I, -1.452368746+.7180703430*I, -1.053150755, .8406964256e-10]
+   linear term (must vanish on the background): 0
+      spin 1: exponents [-1.936491671, -1.452368756-1.219895480*I, -1.452368756+1.219895480*I, -.9682458367]
+   lambda = 2.2500, vacuum B H = 1.5612, Hw = 0.2115: isotropic exponents [-2.699435024, -1.984313474], m_ax^2 = 7.6065
+   linear term (must vanish on the background): 0
+      spin 2: exponents [-4.683748504, -3.072883615, -2.341874318-.3749997520*I, -2.341874318+.3749997520*I, -1.610864745, .2089513654e-9]
+   linear term (must vanish on the background): 0
+      spin 1: exponents [-3.122499032, -2.341874239-1.171388203*I, -2.341874239+1.171388203*I, -1.561249489]
+
+   g3 = 5/7, Ups = 9/20: lambda_kappa = 0.0582, lambda_c = 0.2089, lambda_ax = 0.6107
+   de Sitter: lambda at which m^2 (2a, 2b, 1a, 1b) would cross zero (if any in 0..300): [.6837662337]
+   lambda = 0.0000, de Sitter H = 0.0000: m_v^2 = 0.3861, m_ax^2 = 0.8143, m^2 (2a, 2b, 1a, 1b) = [.1285714286, .1022727273, .2931428571, .2005714286]
+   lambda = 0.1045, de Sitter H = 0.1866: m_v^2 = 0.1931, m_ax^2 = 0.6750, m^2 (2a, 2b, 1a, 1b) = [.1982142857, .1576704545, .3126428571, .1699285715]
+   lambda = 0.1880, de Sitter H = 0.2504: m_v^2 = 0.0386, m_ax^2 = 0.5636, m^2 (2a, 2b, 1a, 1b) = [.2539285714, .2019886364, .3282428571, .1454142858]
+   lambda = 0.2298, vacuum B H = 0.2816, Hw = 0.2581: isotropic exponents [-.7977713829, -.4701669866e-1], m_ax^2 = 0.5732
+   linear term (must vanish on the background): 0
+      spin 2: exponents [-.8447880870, -.4223940446-.2322894397*I, -.4223940446+.2322894397*I, -.4223940335-.3297686341*I, -.4223940335+.3297686341*I, .3527669415e-9]
+   linear term (must vanish on the background): 0
+      spin 1: exponents [-.5631920593, -.4223940397-.4373039098*I, -.4223940397+.4373039098*I, -.2815960230]
+   lambda = 0.4179, vacuum B H = 0.4076, Hw = 0.2214: isotropic exponents [-.8504824353, -.3724638420], m_ax^2 = 0.8525
+   linear term (must vanish on the background): 0
+      spin 2: exponents [-1.222946288, -.6114731376-.1795496785*I, -.6114731376+.1795496785*I, -.6114731336-.2950034866*I, -.6114731336+.2950034866*I, -.2605940779e-9]
+   linear term (must vanish on the background): 0
+      spin 1: exponents [-.8152975308, -.6114731343-.5244210300*I, -.6114731343+.5244210300*I, -.4076487537]
+   lambda = 0.8357, vacuum B H = 0.5994, Hw = 0.1790: isotropic exponents [-.9572824724, -.8408335853], m_ax^2 = 1.3406
+   linear term (must vanish on the background): 0
+      spin 2: exponents [-1.798115994, -1.025665848, -.8990577235-.1968753158*I, -.8990577235+.1968753158*I, -.7724508828, -.1606752358e-9]
+   linear term (must vanish on the background): 0
+      spin 1: exponents [-1.198744055, -.8990580237-.5733696702*I, -.8990580237+.5733696702*I, -.5993720141]
+
+6. Whole window of CCGG plus the teleparallel term
+   lambda_ax - lambda_c = 9/16*g3/g1
+   lambda_1a / lambda_c = 2*(2*Mp^2-4*Ups-g3)*(Mp^2-2*Ups+g3)/(Mp^2-2*Ups)/(4*Mp^2-8*Ups+g3)
+   lambda_1b / lambda_c = 2*(2*Mp^2-4*Ups-g3)/(4*Mp^2-8*Ups-g3)
+   1a, with Ups = (1 + u)/2: lambda_1a/lambda_c - 1 = g3*(2*g3+u)/u/(-4*u+g3)
+   1b, Ups free: lambda_1b/lambda_c - 1 = g3/(8*Ups+g3-4)
+   grid of 81 points inside the window: all masses positive for 0 <= lambda < lambda_c at 81 of them

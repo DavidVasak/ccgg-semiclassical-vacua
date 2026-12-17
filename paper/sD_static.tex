@@ -1,0 +1,182 @@
+\section{Static, spherically symmetric reduction}
+\label{app:static}
+
+\subsection{Field strengths}
+
+For the ansatz (\ref{eq:ansatz}), (\ref{eq:ansatzomega}) the field strengths
+are independent of $t$ and $\phi$, and their $\theta$ dependence is that of the
+volume element, so that the reduced Lagrangian $FG\rho^2\mathcal{L}$ is
+independent of $\theta$ after the factor $\sin\theta$ has been removed. The
+variation is carried out with general $N$ and $\rho$. For $N = 0$ and $\rho = r$
+the non-vanishing torsion components, with the Lorentz index first and the
+coordinate indices last, are, with a prime denoting the derivative with respect
+to $r$, $F' = \mathrm{d}F/\mathrm{d}r$,
+\begin{align*}
+S^{0}{}_{tr} &= \frac{F' - G w_{1}}{2} , & S^{0}{}_{\theta\phi} &= r w_{4} \sin\theta , \\
+S^{1}{}_{tr} &= \frac{F w_{2}}{2} , & S^{1}{}_{\theta\phi} &= - r w_{6} \sin\theta , \\
+S^{2}{}_{t\theta} &= \frac{F w_{3}}{2} , & S^{2}{}_{t\phi} &= \frac{\left(F w_{4} + r w_{7}\right) \sin\theta}{2} , \\
+S^{2}{}_{r\theta} &= \frac{G w_{5} - 1}{2} , & S^{2}{}_{r\phi} &= \frac{\left(G w_{6} + r w_{8}\right) \sin\theta}{2} , \\
+S^{3}{}_{t\theta} &= - \frac{F w_{4} + r w_{7}}{2} , & S^{3}{}_{t\phi} &= \frac{F w_{3} \sin\theta}{2} , \\
+S^{3}{}_{r\theta} &= - \frac{G w_{6} + r w_{8}}{2} , & S^{3}{}_{r\phi} &= \frac{\left(G w_{5} - 1\right) \sin\theta}{2} .
+\end{align*}
+and the curvature components $R^i{}_{j\mu\nu}$ with $i < j$ and $\mu < \nu$ are
+\begin{align*}
+R^{0}{}_{1tr} &= - w_{1}' , & R^{0}{}_{1\theta\phi} &= 2 \left(w_{3} w_{6} - w_{4} w_{5}\right) \sin\theta , \\
+R^{0}{}_{2t\theta} &= - w_{1} w_{5} + w_{4} w_{7} , & R^{0}{}_{2t\phi} &= - \left(w_{1} w_{6} + w_{3} w_{7}\right) \sin\theta , \\
+R^{0}{}_{2r\theta} &= - w_{2} w_{5} + w_{3}' + w_{4} w_{8} , & R^{0}{}_{2r\phi} &= - \left(w_{2} w_{6} + w_{3} w_{8} - w_{4}'\right) \sin\theta , \\
+R^{0}{}_{3t\theta} &= w_{1} w_{6} + w_{3} w_{7} , & R^{0}{}_{3t\phi} &= - \left(w_{1} w_{5} - w_{4} w_{7}\right) \sin\theta , \\
+R^{0}{}_{3r\theta} &= w_{2} w_{6} + w_{3} w_{8} - w_{4}' , & R^{0}{}_{3r\phi} &= - \left(w_{2} w_{5} - w_{3}' - w_{4} w_{8}\right) \sin\theta , \\
+R^{1}{}_{2t\theta} &= w_{1} w_{3} - w_{6} w_{7} , & R^{1}{}_{2t\phi} &= \left(w_{1} w_{4} + w_{5} w_{7}\right) \sin\theta , \\
+R^{1}{}_{2r\theta} &= w_{2} w_{3} - w_{5}' - w_{6} w_{8} , & R^{1}{}_{2r\phi} &= \left(w_{2} w_{4} + w_{5} w_{8} - w_{6}'\right) \sin\theta , \\
+R^{1}{}_{3t\theta} &= - w_{1} w_{4} - w_{5} w_{7} , & R^{1}{}_{3t\phi} &= \left(w_{1} w_{3} - w_{6} w_{7}\right) \sin\theta , \\
+R^{1}{}_{3r\theta} &= - w_{2} w_{4} - w_{5} w_{8} + w_{6}' , & R^{1}{}_{3r\phi} &= \left(w_{2} w_{3} - w_{5}' - w_{6} w_{8}\right) \sin\theta , \\
+R^{2}{}_{3tr} &= w_{7}' , & R^{2}{}_{3\theta\phi} &= \left(w_{3}^{2} + w_{4}^{2} - w_{5}^{2} - w_{6}^{2} + 1\right) \sin\theta .
+\end{align*}
+With the diagonal metric $g_{\mu\nu} = \mathrm{diag}(F^2, -G^2, -r^2, -r^2\sin^2\theta)$
+the invariants follow as
+\begin{equation*}
+  R_{ij\mu\nu}R^{ij\mu\nu} = 4\sum_{i<j}\sum_{\mu<\nu}\eta_{ii}\eta_{jj}\,g^{\mu\mu}g^{\nu\nu}
+  \left(R^i{}_{j\mu\nu}\right)^2 ,
+\end{equation*}
+\begin{dmath*}
+R = - \frac{2 w_{3}^{2}}{r^{2}} - \frac{2 w_{4}^{2}}{r^{2}} + \frac{2 w_{5}^{2}}{r^{2}} + \frac{2 w_{6}^{2}}{r^{2}} - \frac{2}{r^{2}} - \frac{4 w_{2} w_{3}}{G r} + \frac{4 w_{5}'}{G r} + \frac{4 w_{6} w_{8}}{G r} + \frac{4 w_{1} w_{5}}{F r} - \frac{4 w_{4} w_{7}}{F r} + \frac{2 w_{1}'}{F G} ,
+\end{dmath*}
+\begin{dmath*}
+S_{ikl}S^{ikl} = \frac{w_{3}^{2}}{r^{2}} + \frac{3 w_{4}^{2}}{r^{2}} - \frac{w_{5}^{2}}{r^{2}} - \frac{3 w_{6}^{2}}{r^{2}} - \frac{2 w_{6} w_{8}}{G r} + \frac{2 w_{5}}{G r^{2}} + \frac{w_{2}^{2}}{2 G^{2}} - \frac{w_{8}^{2}}{G^{2}} - \frac{1}{G^{2} r^{2}} + \frac{2 w_{4} w_{7}}{F r} - \frac{F^{\prime 2}}{2 F^{2} G^{2}} + \frac{F' w_{1}}{F^{2} G} - \frac{w_{1}^{2}}{2 F^{2}} + \frac{w_{7}^{2}}{F^{2}} .
+\end{dmath*}
+The vector and the axial part (\ref{eq:decomp}) have the frame components
+\begin{align}
+  v_0 &= \frac{2Gw_3 + rw_2}{2Gr} , &
+  v_1 &= \frac{2FGw_5 - 2F - rF' + rGw_1}{2FGr} , \nonumber\\
+  s^1 = S_{[023]} &= \frac{2Fw_4 + rw_7}{3Fr} , &
+  s^0 = -S_{[123]} &= -\frac{2Gw_6 + rw_8}{3Gr} ,
+\end{align}
+with $v_2 = v_3 = s^2 = s^3 = 0$. The axial sectors of
+Table~\ref{tab:sectors} are those in which the trace and the tensor part vanish,
+the vector sectors those in which the axial and the tensor part vanish.
+
+\subsection{Euler-Lagrange equations}
+\label{app:staticEL}
+
+The twelve equations are listed below in the order $F$, $N$, $G$, $\rho$,
+$w_1,\dots,w_8$, after the variation, at $N = 0$ and $\rho = r$, multiplied by
+their common denominator and grouped by couplings. In each equation the terms
+with second radial derivatives stand on the left-hand side. The equations of $N$,
+$G$, $\rho$, $w_2$ and $w_8$ have none, they are the constraints of
+Sec.~\ref{sec:ansatz}, and their left-hand side is zero. The cosmological term
+enters only through $\Mp^2\lambda$ in the equations of the vierbein. The equations
+were derived with Maple (\texttt{code/tors/static\_derive.mpl}) and agree with the
+independent SymPy derivation to rounding error at random arguments
+(\texttt{code/tors/static\_compare.py}).
+
+{\small
+\paragraph{Equation of $F$.}
+\begin{dmath*}
+g_3\bigl[2 F F'' G r^{4}\bigr] = g_1\bigl[4 F^{2} G^{3} w_{3}^{4} + 8 F^{2} G^{3} w_{3}^{2} w_{4}^{2} - 8 F^{2} G^{3} w_{3}^{2} w_{5}^{2} - 24 F^{2} G^{3} w_{3}^{2} w_{6}^{2} + 8 F^{2} G^{3} w_{3}^{2} + 32 F^{2} G^{3} w_{3} w_{4} w_{5} w_{6} + 4 F^{2} G^{3} w_{4}^{4} - 24 F^{2} G^{3} w_{4}^{2} w_{5}^{2} - 8 F^{2} G^{3} w_{4}^{2} w_{6}^{2} + 8 F^{2} G^{3} w_{4}^{2} + 4 F^{2} G^{3} w_{5}^{4} + 8 F^{2} G^{3} w_{5}^{2} w_{6}^{2} - 8 F^{2} G^{3} w_{5}^{2} + 4 F^{2} G^{3} w_{6}^{4} - 8 F^{2} G^{3} w_{6}^{2} + 4 F^{2} G^{3} + 8 F^{2} G r^{2} w_{2}^{2} w_{3}^{2} + 8 F^{2} G r^{2} w_{2}^{2} w_{4}^{2} - 8 F^{2} G r^{2} w_{2}^{2} w_{5}^{2} - 8 F^{2} G r^{2} w_{2}^{2} w_{6}^{2} - 16 F^{2} G r^{2} w_{2} w_{3} w_{5}' - 32 F^{2} G r^{2} w_{2} w_{3} w_{6} w_{8} + 16 F^{2} G r^{2} w_{2} w_{3}' w_{5} + 32 F^{2} G r^{2} w_{2} w_{4} w_{5} w_{8} - 16 F^{2} G r^{2} w_{2} w_{4} w_{6}' + 16 F^{2} G r^{2} w_{2} w_{4}' w_{6} - 8 F^{2} G r^{2} w_{3}^{2} w_{8}^{2} + 16 F^{2} G r^{2} w_{3} w_{4}' w_{8} - 8 F^{2} G r^{2} w_{3}^{\prime 2} - 16 F^{2} G r^{2} w_{3}' w_{4} w_{8} - 8 F^{2} G r^{2} w_{4}^{2} w_{8}^{2} - 8 F^{2} G r^{2} w_{4}^{\prime 2} + 8 F^{2} G r^{2} w_{5}^{2} w_{8}^{2} - 16 F^{2} G r^{2} w_{5} w_{6}' w_{8} + 8 F^{2} G r^{2} w_{5}^{\prime 2} + 16 F^{2} G r^{2} w_{5}' w_{6} w_{8} + 8 F^{2} G r^{2} w_{6}^{2} w_{8}^{2} + 8 F^{2} G r^{2} w_{6}^{\prime 2} + 8 G^{3} r^{2} w_{1}^{2} w_{3}^{2} + 8 G^{3} r^{2} w_{1}^{2} w_{4}^{2} - 8 G^{3} r^{2} w_{1}^{2} w_{5}^{2} - 8 G^{3} r^{2} w_{1}^{2} w_{6}^{2} - 32 G^{3} r^{2} w_{1} w_{3} w_{6} w_{7} + 32 G^{3} r^{2} w_{1} w_{4} w_{5} w_{7} - 8 G^{3} r^{2} w_{3}^{2} w_{7}^{2} - 8 G^{3} r^{2} w_{4}^{2} w_{7}^{2} + 8 G^{3} r^{2} w_{5}^{2} w_{7}^{2} + 8 G^{3} r^{2} w_{6}^{2} w_{7}^{2} - 4 G r^{4} w_{1}^{\prime 2} + 4 G r^{4} w_{7}^{\prime 2}\bigr] + M_{\mathrm{p}}^2\bigl[4 F^{2} G^{3} \lambda r^{4} - 4 F^{2} G^{3} r^{2} w_{3}^{2} - 4 F^{2} G^{3} r^{2} w_{4}^{2} + 4 F^{2} G^{3} r^{2} w_{5}^{2} + 4 F^{2} G^{3} r^{2} w_{6}^{2} - 4 F^{2} G^{3} r^{2} - 8 F^{2} G^{2} r^{3} w_{2} w_{3} + 8 F^{2} G^{2} r^{3} w_{5}' + 8 F^{2} G^{2} r^{3} w_{6} w_{8}\bigr] + g_3\bigl[- 2 F^{2} G^{3} r^{2} w_{3}^{2} - 6 F^{2} G^{3} r^{2} w_{4}^{2} + 2 F^{2} G^{3} r^{2} w_{5}^{2} + 6 F^{2} G^{3} r^{2} w_{6}^{2} + 4 F^{2} G^{2} r^{3} w_{6} w_{8} - 4 F^{2} G^{2} r^{2} w_{5} - F^{2} G r^{4} w_{2}^{2} + 2 F^{2} G r^{4} w_{8}^{2} + 2 F^{2} G r^{2} - 4 F F' G r^{3} + 2 F F' G' r^{4} + 2 F G^{2} r^{4} w_{1}' + 4 F G^{2} r^{3} w_{1} + F^{\prime 2} G r^{4} - G^{3} r^{4} w_{1}^{2} + 2 G^{3} r^{4} w_{7}^{2}\bigr]
+\end{dmath*}
+
+\paragraph{Equation of $N$.}
+\begin{dmath*}
+0 = g_1\bigl[- 8 w_{1} w_{2} w_{3}^{2} - 8 w_{1} w_{2} w_{4}^{2} + 8 w_{1} w_{2} w_{5}^{2} + 8 w_{1} w_{2} w_{6}^{2} + 8 w_{1} w_{3} w_{5}' + 16 w_{1} w_{3} w_{6} w_{8} - 8 w_{1} w_{3}' w_{5} - 16 w_{1} w_{4} w_{5} w_{8} + 8 w_{1} w_{4} w_{6}' - 8 w_{1} w_{4}' w_{6} + 16 w_{2} w_{3} w_{6} w_{7} - 16 w_{2} w_{4} w_{5} w_{7} + 8 w_{3}^{2} w_{7} w_{8} - 8 w_{3} w_{4}' w_{7} + 8 w_{3}' w_{4} w_{7} + 8 w_{4}^{2} w_{7} w_{8} - 8 w_{5}^{2} w_{7} w_{8} + 8 w_{5} w_{6}' w_{7} - 8 w_{5}' w_{6} w_{7} - 8 w_{6}^{2} w_{7} w_{8}\bigr] + M_{\mathrm{p}}^2\bigl[4 G r w_{1} w_{3} - 4 G r w_{6} w_{7}\bigr] + g_3\bigl[- 2 G r w_{6} w_{7} + r^{2} w_{1} w_{2} - 2 r^{2} w_{7} w_{8}\bigr]
+\end{dmath*}
+
+\paragraph{Equation of $G$.}
+\begin{dmath*}
+0 = g_1\bigl[4 F^{2} G^{2} w_{3}^{4} + 8 F^{2} G^{2} w_{3}^{2} w_{4}^{2} - 8 F^{2} G^{2} w_{3}^{2} w_{5}^{2} - 24 F^{2} G^{2} w_{3}^{2} w_{6}^{2} + 8 F^{2} G^{2} w_{3}^{2} + 32 F^{2} G^{2} w_{3} w_{4} w_{5} w_{6} + 4 F^{2} G^{2} w_{4}^{4} - 24 F^{2} G^{2} w_{4}^{2} w_{5}^{2} - 8 F^{2} G^{2} w_{4}^{2} w_{6}^{2} + 8 F^{2} G^{2} w_{4}^{2} + 4 F^{2} G^{2} w_{5}^{4} + 8 F^{2} G^{2} w_{5}^{2} w_{6}^{2} - 8 F^{2} G^{2} w_{5}^{2} + 4 F^{2} G^{2} w_{6}^{4} - 8 F^{2} G^{2} w_{6}^{2} + 4 F^{2} G^{2} - 8 F^{2} r^{2} w_{2}^{2} w_{3}^{2} - 8 F^{2} r^{2} w_{2}^{2} w_{4}^{2} + 8 F^{2} r^{2} w_{2}^{2} w_{5}^{2} + 8 F^{2} r^{2} w_{2}^{2} w_{6}^{2} + 16 F^{2} r^{2} w_{2} w_{3} w_{5}' + 32 F^{2} r^{2} w_{2} w_{3} w_{6} w_{8} - 16 F^{2} r^{2} w_{2} w_{3}' w_{5} - 32 F^{2} r^{2} w_{2} w_{4} w_{5} w_{8} + 16 F^{2} r^{2} w_{2} w_{4} w_{6}' - 16 F^{2} r^{2} w_{2} w_{4}' w_{6} + 8 F^{2} r^{2} w_{3}^{2} w_{8}^{2} - 16 F^{2} r^{2} w_{3} w_{4}' w_{8} + 8 F^{2} r^{2} w_{3}^{\prime 2} + 16 F^{2} r^{2} w_{3}' w_{4} w_{8} + 8 F^{2} r^{2} w_{4}^{2} w_{8}^{2} + 8 F^{2} r^{2} w_{4}^{\prime 2} - 8 F^{2} r^{2} w_{5}^{2} w_{8}^{2} + 16 F^{2} r^{2} w_{5} w_{6}' w_{8} - 8 F^{2} r^{2} w_{5}^{\prime 2} - 16 F^{2} r^{2} w_{5}' w_{6} w_{8} - 8 F^{2} r^{2} w_{6}^{2} w_{8}^{2} - 8 F^{2} r^{2} w_{6}^{\prime 2} - 8 G^{2} r^{2} w_{1}^{2} w_{3}^{2} - 8 G^{2} r^{2} w_{1}^{2} w_{4}^{2} + 8 G^{2} r^{2} w_{1}^{2} w_{5}^{2} + 8 G^{2} r^{2} w_{1}^{2} w_{6}^{2} + 32 G^{2} r^{2} w_{1} w_{3} w_{6} w_{7} - 32 G^{2} r^{2} w_{1} w_{4} w_{5} w_{7} + 8 G^{2} r^{2} w_{3}^{2} w_{7}^{2} + 8 G^{2} r^{2} w_{4}^{2} w_{7}^{2} - 8 G^{2} r^{2} w_{5}^{2} w_{7}^{2} - 8 G^{2} r^{2} w_{6}^{2} w_{7}^{2} - 4 r^{4} w_{1}^{\prime 2} + 4 r^{4} w_{7}^{\prime 2}\bigr] + M_{\mathrm{p}}^2\bigl[4 F^{2} G^{2} \lambda r^{4} - 4 F^{2} G^{2} r^{2} w_{3}^{2} - 4 F^{2} G^{2} r^{2} w_{4}^{2} + 4 F^{2} G^{2} r^{2} w_{5}^{2} + 4 F^{2} G^{2} r^{2} w_{6}^{2} - 4 F^{2} G^{2} r^{2} + 8 F G^{2} r^{3} w_{1} w_{5} - 8 F G^{2} r^{3} w_{4} w_{7}\bigr] + g_3\bigl[- 2 F^{2} G^{2} r^{2} w_{3}^{2} - 6 F^{2} G^{2} r^{2} w_{4}^{2} + 2 F^{2} G^{2} r^{2} w_{5}^{2} + 6 F^{2} G^{2} r^{2} w_{6}^{2} + F^{2} r^{4} w_{2}^{2} - 2 F^{2} r^{4} w_{8}^{2} - 2 F^{2} r^{2} - 4 F G^{2} r^{3} w_{4} w_{7} - F^{\prime 2} r^{4} + G^{2} r^{4} w_{1}^{2} - 2 G^{2} r^{4} w_{7}^{2}\bigr]
+\end{dmath*}
+
+\paragraph{Equation of $\rho$.}
+\begin{dmath*}
+0 = g_1\bigl[- 4 F^{2} G^{3} w_{3}^{4} - 8 F^{2} G^{3} w_{3}^{2} w_{4}^{2} + 8 F^{2} G^{3} w_{3}^{2} w_{5}^{2} + 24 F^{2} G^{3} w_{3}^{2} w_{6}^{2} - 8 F^{2} G^{3} w_{3}^{2} - 32 F^{2} G^{3} w_{3} w_{4} w_{5} w_{6} - 4 F^{2} G^{3} w_{4}^{4} + 24 F^{2} G^{3} w_{4}^{2} w_{5}^{2} + 8 F^{2} G^{3} w_{4}^{2} w_{6}^{2} - 8 F^{2} G^{3} w_{4}^{2} - 4 F^{2} G^{3} w_{5}^{4} - 8 F^{2} G^{3} w_{5}^{2} w_{6}^{2} + 8 F^{2} G^{3} w_{5}^{2} - 4 F^{2} G^{3} w_{6}^{4} + 8 F^{2} G^{3} w_{6}^{2} - 4 F^{2} G^{3} + 4 G r^{4} w_{1}^{\prime 2} - 4 G r^{4} w_{7}^{\prime 2}\bigr] + M_{\mathrm{p}}^2\bigl[4 F^{2} G^{3} \lambda r^{4} - 4 F^{2} G^{2} r^{3} w_{2} w_{3} + 4 F^{2} G^{2} r^{3} w_{5}' + 4 F^{2} G^{2} r^{3} w_{6} w_{8} + 4 F G^{3} r^{3} w_{1} w_{5} - 4 F G^{3} r^{3} w_{4} w_{7} + 4 F G^{2} r^{4} w_{1}'\bigr] + g_3\bigl[2 F^{2} G^{2} r^{3} w_{5}' + 2 F^{2} G^{2} r^{3} w_{6} w_{8} - F^{2} G r^{4} w_{2}^{2} + 2 F^{2} G r^{4} w_{8}^{2} + 2 F^{2} G' r^{3} + 2 F F' G^{2} r^{3} w_{5} - 2 F F' G r^{3} - 2 F G^{3} r^{3} w_{4} w_{7} + F^{\prime 2} G r^{4} - 2 F' G^{2} r^{4} w_{1} + G^{3} r^{4} w_{1}^{2} - 2 G^{3} r^{4} w_{7}^{2}\bigr]
+\end{dmath*}
+
+\paragraph{Equation of $w_{1}$.}
+\begin{dmath*}
+g_1\bigl[4 F G r^{2} w_{1}''\bigr] = g_1\bigl[- 8 F G^{3} w_{1} w_{3}^{2} - 8 F G^{3} w_{1} w_{4}^{2} + 8 F G^{3} w_{1} w_{5}^{2} + 8 F G^{3} w_{1} w_{6}^{2} + 16 F G^{3} w_{3} w_{6} w_{7} - 16 F G^{3} w_{4} w_{5} w_{7} - 8 F G r w_{1}' + 4 F G' r^{2} w_{1}' + 4 F' G r^{2} w_{1}'\bigr] + M_{\mathrm{p}}^2\bigl[4 F^{2} G^{3} r w_{5} - 4 F^{2} G^{2} r\bigr] + g_3\bigl[- F F' G^{2} r^{2} + F G^{3} r^{2} w_{1}\bigr]
+\end{dmath*}
+
+\paragraph{Equation of $w_{2}$.}
+\begin{dmath*}
+0 = g_1\bigl[8 F w_{2} w_{3}^{2} + 8 F w_{2} w_{4}^{2} - 8 F w_{2} w_{5}^{2} - 8 F w_{2} w_{6}^{2} - 8 F w_{3} w_{5}' - 16 F w_{3} w_{6} w_{8} + 8 F w_{3}' w_{5} + 16 F w_{4} w_{5} w_{8} - 8 F w_{4} w_{6}' + 8 F w_{4}' w_{6}\bigr] + M_{\mathrm{p}}^2\bigl[- 4 F G r w_{3}\bigr] + g_3\bigl[- F r^{2} w_{2}\bigr]
+\end{dmath*}
+
+\paragraph{Equation of $w_{3}$.}
+\begin{dmath*}
+g_1\bigl[- 4 F^{2} G r^{2} w_{3}''\bigr] = g_1\bigl[4 F^{2} G^{3} w_{3}^{3} + 4 F^{2} G^{3} w_{3} w_{4}^{2} - 4 F^{2} G^{3} w_{3} w_{5}^{2} - 12 F^{2} G^{3} w_{3} w_{6}^{2} + 4 F^{2} G^{3} w_{3} + 8 F^{2} G^{3} w_{4} w_{5} w_{6} + 4 F^{2} G r^{2} w_{2}^{2} w_{3} - 8 F^{2} G r^{2} w_{2} w_{5}' - 8 F^{2} G r^{2} w_{2} w_{6} w_{8} - 4 F^{2} G r^{2} w_{2}' w_{5} - 4 F^{2} G r^{2} w_{3} w_{8}^{2} + 4 F^{2} G r^{2} w_{4} w_{8}' + 8 F^{2} G r^{2} w_{4}' w_{8} + 4 F^{2} G' r^{2} w_{2} w_{5} - 4 F^{2} G' r^{2} w_{3}' - 4 F^{2} G' r^{2} w_{4} w_{8} - 4 F F' G r^{2} w_{2} w_{5} + 4 F F' G r^{2} w_{3}' + 4 F F' G r^{2} w_{4} w_{8} - 4 G^{3} r^{2} w_{1}^{2} w_{3} + 8 G^{3} r^{2} w_{1} w_{6} w_{7} + 4 G^{3} r^{2} w_{3} w_{7}^{2}\bigr] + M_{\mathrm{p}}^2\bigl[- 2 F^{2} G^{3} r^{2} w_{3} - 2 F^{2} G^{2} r^{3} w_{2}\bigr] + g_3\bigl[- F^{2} G^{3} r^{2} w_{3}\bigr]
+\end{dmath*}
+
+\paragraph{Equation of $w_{4}$.}
+\begin{dmath*}
+g_1\bigl[- 4 F^{2} G r^{2} w_{4}''\bigr] = g_1\bigl[4 F^{2} G^{3} w_{3}^{2} w_{4} + 8 F^{2} G^{3} w_{3} w_{5} w_{6} + 4 F^{2} G^{3} w_{4}^{3} - 12 F^{2} G^{3} w_{4} w_{5}^{2} - 4 F^{2} G^{3} w_{4} w_{6}^{2} + 4 F^{2} G^{3} w_{4} + 4 F^{2} G r^{2} w_{2}^{2} w_{4} + 8 F^{2} G r^{2} w_{2} w_{5} w_{8} - 8 F^{2} G r^{2} w_{2} w_{6}' - 4 F^{2} G r^{2} w_{2}' w_{6} - 4 F^{2} G r^{2} w_{3} w_{8}' - 8 F^{2} G r^{2} w_{3}' w_{8} - 4 F^{2} G r^{2} w_{4} w_{8}^{2} + 4 F^{2} G' r^{2} w_{2} w_{6} + 4 F^{2} G' r^{2} w_{3} w_{8} - 4 F^{2} G' r^{2} w_{4}' - 4 F F' G r^{2} w_{2} w_{6} - 4 F F' G r^{2} w_{3} w_{8} + 4 F F' G r^{2} w_{4}' - 4 G^{3} r^{2} w_{1}^{2} w_{4} - 8 G^{3} r^{2} w_{1} w_{5} w_{7} + 4 G^{3} r^{2} w_{4} w_{7}^{2}\bigr] + M_{\mathrm{p}}^2\bigl[- 2 F^{2} G^{3} r^{2} w_{4} - 2 F G^{3} r^{3} w_{7}\bigr] + g_3\bigl[- 3 F^{2} G^{3} r^{2} w_{4} - F G^{3} r^{3} w_{7}\bigr]
+\end{dmath*}
+
+\paragraph{Equation of $w_{5}$.}
+\begin{dmath*}
+g_1\bigl[4 F^{2} G r^{2} w_{5}''\bigr] = g_1\bigl[- 4 F^{2} G^{3} w_{3}^{2} w_{5} + 8 F^{2} G^{3} w_{3} w_{4} w_{6} - 12 F^{2} G^{3} w_{4}^{2} w_{5} + 4 F^{2} G^{3} w_{5}^{3} + 4 F^{2} G^{3} w_{5} w_{6}^{2} - 4 F^{2} G^{3} w_{5} - 4 F^{2} G r^{2} w_{2}^{2} w_{5} + 8 F^{2} G r^{2} w_{2} w_{3}' + 8 F^{2} G r^{2} w_{2} w_{4} w_{8} + 4 F^{2} G r^{2} w_{2}' w_{3} + 4 F^{2} G r^{2} w_{5} w_{8}^{2} - 4 F^{2} G r^{2} w_{6} w_{8}' - 8 F^{2} G r^{2} w_{6}' w_{8} - 4 F^{2} G' r^{2} w_{2} w_{3} + 4 F^{2} G' r^{2} w_{5}' + 4 F^{2} G' r^{2} w_{6} w_{8} + 4 F F' G r^{2} w_{2} w_{3} - 4 F F' G r^{2} w_{5}' - 4 F F' G r^{2} w_{6} w_{8} + 4 G^{3} r^{2} w_{1}^{2} w_{5} - 8 G^{3} r^{2} w_{1} w_{4} w_{7} - 4 G^{3} r^{2} w_{5} w_{7}^{2}\bigr] + M_{\mathrm{p}}^2\bigl[2 F^{2} G^{3} r^{2} w_{5} - 2 F^{2} G^{2} r^{2} - 2 F F' G^{2} r^{3} + 2 F G^{3} r^{3} w_{1}\bigr] + g_3\bigl[F^{2} G^{3} r^{2} w_{5} - F^{2} G^{2} r^{2}\bigr]
+\end{dmath*}
+
+\paragraph{Equation of $w_{6}$.}
+\begin{dmath*}
+g_1\bigl[4 F^{2} G r^{2} w_{6}''\bigr] = g_1\bigl[- 12 F^{2} G^{3} w_{3}^{2} w_{6} + 8 F^{2} G^{3} w_{3} w_{4} w_{5} - 4 F^{2} G^{3} w_{4}^{2} w_{6} + 4 F^{2} G^{3} w_{5}^{2} w_{6} + 4 F^{2} G^{3} w_{6}^{3} - 4 F^{2} G^{3} w_{6} - 4 F^{2} G r^{2} w_{2}^{2} w_{6} - 8 F^{2} G r^{2} w_{2} w_{3} w_{8} + 8 F^{2} G r^{2} w_{2} w_{4}' + 4 F^{2} G r^{2} w_{2}' w_{4} + 4 F^{2} G r^{2} w_{5} w_{8}' + 8 F^{2} G r^{2} w_{5}' w_{8} + 4 F^{2} G r^{2} w_{6} w_{8}^{2} - 4 F^{2} G' r^{2} w_{2} w_{4} - 4 F^{2} G' r^{2} w_{5} w_{8} + 4 F^{2} G' r^{2} w_{6}' + 4 F F' G r^{2} w_{2} w_{4} + 4 F F' G r^{2} w_{5} w_{8} - 4 F F' G r^{2} w_{6}' + 4 G^{3} r^{2} w_{1}^{2} w_{6} + 8 G^{3} r^{2} w_{1} w_{3} w_{7} - 4 G^{3} r^{2} w_{6} w_{7}^{2}\bigr] + M_{\mathrm{p}}^2\bigl[2 F^{2} G^{3} r^{2} w_{6} + 2 F^{2} G^{2} r^{3} w_{8}\bigr] + g_3\bigl[3 F^{2} G^{3} r^{2} w_{6} + F^{2} G^{2} r^{3} w_{8}\bigr]
+\end{dmath*}
+
+\paragraph{Equation of $w_{7}$.}
+\begin{dmath*}
+g_1\bigl[- 2 F G r^{2} w_{7}''\bigr] = g_1\bigl[8 F G^{3} w_{1} w_{3} w_{6} - 8 F G^{3} w_{1} w_{4} w_{5} + 4 F G^{3} w_{3}^{2} w_{7} + 4 F G^{3} w_{4}^{2} w_{7} - 4 F G^{3} w_{5}^{2} w_{7} - 4 F G^{3} w_{6}^{2} w_{7} + 4 F G r w_{7}' - 2 F G' r^{2} w_{7}' - 2 F' G r^{2} w_{7}'\bigr] + M_{\mathrm{p}}^2\bigl[- 2 F^{2} G^{3} r w_{4}\bigr] + g_3\bigl[- F^{2} G^{3} r w_{4} - F G^{3} r^{2} w_{7}\bigr]
+\end{dmath*}
+
+\paragraph{Equation of $w_{8}$.}
+\begin{dmath*}
+0 = g_1\bigl[- 8 F w_{2} w_{3} w_{6} + 8 F w_{2} w_{4} w_{5} - 4 F w_{3}^{2} w_{8} + 4 F w_{3} w_{4}' - 4 F w_{3}' w_{4} - 4 F w_{4}^{2} w_{8} + 4 F w_{5}^{2} w_{8} - 4 F w_{5} w_{6}' + 4 F w_{5}' w_{6} + 4 F w_{6}^{2} w_{8}\bigr] + M_{\mathrm{p}}^2\bigl[2 F G r w_{6}\bigr] + g_3\bigl[F G r w_{6} + F r^{2} w_{8}\bigr]
+\end{dmath*}
+
+}
+
+\subsection{Constraints}
+
+The equations of $w_2$ and $w_8$ are linear in these two functions. Their
+coefficient matrix is, up to the common factor $F$,
+\begin{equation}
+  \begin{pmatrix}
+    g_3r^2 + 8g_1X & 16g_1Y \\
+    8g_1Y & -\left(g_3r^2 + 4g_1X\right)
+  \end{pmatrix} ,
+  \qquad
+  X = w_5^2 + w_6^2 - w_3^2 - w_4^2 , \quad Y = w_3w_6 - w_4w_5 .
+\end{equation}
+Where its determinant does not vanish, the two equations determine $w_2$ and
+$w_8$ algebraically in terms of the other functions and their first
+derivatives. On a torsion-free background, $X = 1/G^2$ and $Y = 0$, the
+determinant vanishes at $g_3r^2G^2 = -8g_1$ or $-4g_1$. This happens at a radius
+of the order of the Planck length if $g_1g_3 < 0$, e.g.\ inside the window
+(\ref{eq:window}). Perturbations of such backgrounds then have a singular point
+of the radial equations, which has to be taken into account in the boundary
+value problems of Sec.~\ref{sec:hair}.
+
+\subsection{Series solutions}
+
+For a regular centre all functions are expanded in powers of $r$ with the
+parities of \eq{eq:smooth}. These parities follow from the requirement that the
+torsion components in a Cartesian frame be smooth. The radial vector $x^a/r$
+carries an odd power of $r$, so that, for example, the radial vector torsion
+$v_1 = \frac32 u$ is odd and the timelike $v_0 = \frac32 z$ even. The series are inserted
+into the equations, each equation is expanded to a fixed order, and the
+conditions are solved order by order. The lowest order is nonlinear in the
+leading coefficients and was solved with resultants. The higher orders are
+linear in the new coefficients. For the general sector we linearised the
+truncated system around known solutions and computed the null space of its
+Jacobian. With the vierbein equations through the fourth and the connection
+equations through the second order beyond the leading one there are 28
+conditions on 30 coefficients. The null space has the dimension 10 at flat spacetime
+and 9 at the radial vector solution, and its projection on the ten leading
+coefficients has rank 6 in both cases. The projected directions are
+$(f_1, k_1, k_6)$, $(h_1, k_1, k_6)$, $(k_2, k_3)$, $k_4$, $k_5$ and $(k_7, k_8)$,
+one for each torsion mode.
+
+\subsection{Radial axial torsion on a torsion-free metric}
+
+In the sector $w_4 = p$, $w_7 = Fp/r$ with $w_1$ and $w_5$ at their torsion-free
+values, the difference of the equations of $w_4$ and $w_7$, after division by the
+common factors, is proportional to $p\,(\mathcal{R}_1 - \mathcal{R}_2 - \mathcal{R}_3 + \mathcal{R}_4)$, with the curvature
+components (\ref{eq:abcd}). This identity holds without approximation. It is the
+basis of the statement in Sec.~\ref{sec:hair}.

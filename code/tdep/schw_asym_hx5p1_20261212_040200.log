@@ -1,0 +1,32 @@
+exgen r_h=5.000 hunt ax5 part 1/2: 51 starts (4 local minima in the map)
+  start 0.005+0.390i -> Omega = -0.02246369 +0.39150285i  resid 2.4e-14 NEW
+  start 0.405+1.200i: left the disc (last 0.6641+1.4638i)
+  start 0.085+0.000i: left the disc (last 0.0685+0.3101i)
+  start 0.205+0.000i: left the disc (last 0.3026+0.3033i)
+  start 0.325+0.000i: left the disc (last 0.4730+0.2393i)
+  start 0.025+0.090i: left the disc (last -0.1064+0.3050i)
+  start 0.145+0.090i: left the disc (last -0.0140+0.3180i)
+  start 0.265+0.090i: left the disc (last 0.2703+0.3849i)
+  start 0.385+0.090i: left the disc (last 0.4920+0.4140i)
+  start 0.085+0.180i: left the disc (last -0.0737+0.3779i)
+  start 0.205+0.180i: left the disc (last -0.0160+0.4277i)
+  start 0.325+0.180i: left the disc (last 0.3385+0.4971i)
+  start 0.025+0.270i: left the disc (last -0.1985+0.3898i)
+  start 0.145+0.270i: left the disc (last -0.0871+0.3718i)
+  start 0.265+0.270i: left the disc (last 0.0530+0.5330i)
+  start 0.385+0.270i: left the disc (last 0.2957+0.5901i)
+  start 0.085+0.360i -> Omega = -0.00360718 +0.40216769i  resid 1.7e-08 not converged
+  start 0.205+0.360i: left the disc (last -0.0166+0.5014i)
+  start 0.325+0.360i: left the disc (last 0.1265+0.6470i)
+  start 0.025+0.450i -> Omega = -0.00000036 +0.46363926i  resid 1.6e-06 not converged
+  start 0.145+0.450i -> Omega = -0.07610796 +0.51221754i  resid 1.4e-03 not converged
+  start 0.265+0.450i: left the disc (last 0.0773+0.6259i)
+  start 0.385+0.450i: left the disc (last 0.2337+0.7099i)
+  start 0.085+0.540i -> Omega = -0.01442031 +0.49973255i  resid 2.4e-06 not converged
+  start 0.205+0.540i: left the disc (last -0.0785+0.7218i)
+  start 0.325+0.540i: left the disc (last 0.0917+0.7897i)
+  start 0.025+0.630i -> Omega = -0.00765995 +0.64213519i  resid 7.2e-02 not converged
+  start 0.145+0.630i -> Omega = -0.01042670 +0.73098631i  resid 2.4e-02 not converged
+  start 0.265+0.630i: left the disc (last 0.5877+0.8052i)
+  start 0.385+0.630i: left the disc (last 0.7906+0.7632i)
+  start 0.085+0.720i -> Omega = -0.00961551 +0.73708818i  resid 3.1e-02 not converged

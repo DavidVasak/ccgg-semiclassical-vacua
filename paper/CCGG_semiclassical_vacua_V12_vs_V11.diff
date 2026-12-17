@@ -1,0 +1,1923 @@
+--- CCGG_semiclassical_vacua_V11.tex
++++ CCGG_semiclassical_vacua_V12.tex
+@@ -4,6 +4,8 @@
+ \usepackage[utf8]{inputenc}
+ \usepackage{amsmath,amssymb}
+ \numberwithin{equation}{section}
++\usepackage{amsthm}
++\newtheorem{proposition}{Proposition}[section]
+ \usepackage{breqn}
+ \usepackage{booktabs}
+ \usepackage{array}
+@@ -42,7 +44,7 @@
+   \small Ruth-Moufang-Strasse 1, 60438 Frankfurt am Main, Germany
+ }
+ 
+-\date{Draft V11, 15 December 2026, 11:18}
++\date{Draft V12, 17 December 2026, 14:34}
+ 
+ % allow a little extra stretch in paragraphs that would otherwise run into the margin (long file names)
+ \setlength{\emergencystretch}{2em}
+@@ -55,46 +57,43 @@
+ the vierbein and the spin connection are independent fields, the curvature
+ enters quadratically, and torsion propagates. We ask which state of empty
+ spacetime is its vacuum. The geometry is classical, and the vacuum energy of
+-matter, the only quantum input, shifts the cosmological term.
+-The field equations admit three classes of vacua, the state of vanishing momenta,
+-torsion-free Einstein spaces, and torsionful states, which cannot be maximally
+-symmetric. In homogeneous and isotropic cosmology we find two de Sitter vacua with
+-vector torsion, A and B, whose connection is the Levi-Civita connection of a
+-conformally rescaled metric. The closed-form spectrum of homogeneous perturbations
+-shows that flat spacetime has a tachyon for all couplings and is never
+-the vacuum, and that vacuum A is always unstable. For $g_1 > 0$ and
+-$\Mp^2/2 \le g_3 \le 8\Mp^2$, vacuum B is stable below a critical value $\lambda_c$
+-of the cosmological term, where its torsion acts as a positive dark energy, and
+-torsion-free de Sitter space is stable in a window above it. The state of vanishing
+-momenta, the ground state of earlier work, is stable in a window of the torsion
+-coupling. Every stable state carries an oscillating spin-1 ghost. The expansion
+-damps it, the nonlinear homogeneous equations return to the stable states after
+-perturbations of moderate size, and no plane-wave perturbation of the vierbein and
+-the connection grows at the couplings computed. Whether the ghost draws energy from
+-ordinary waves nonlinearly remains open. The classical results depend on the
+-couplings only through $g_3/\Mp^2$ and $g_1\lambda$, while $L = \sqrt{g_1}/\Mp$ sets
+-the unit of length. The observed cosmological constant requires
+-$g_1 \gtrsim 10^{120}$, so that $L$ is the Hubble radius. In static spherical
+-symmetry the torsion-free black holes are the Schwarzschild-de Sitter metrics, and a
+-branch of black holes with torsion hair bifurcates from them. Black holes much
+-smaller than $L$, i.e.\ all astrophysical ones, are radially unstable for every
+-torsion coupling, within a few light-crossing times. The observed black holes can
+-therefore not be the Schwarzschild-de Sitter black holes of CCGG, nor the hairy ones
+-close to them. Black holes embedded in vacuum B, found at a large torsion coupling,
+-are Schwarzschild black holes with a boosted connection near the horizon and inherit
+-the same instability. The cosmological sector of CCGG is thus viable, while its
+-strong-field sector needs black holes that differ more from Schwarzschild. A
+-modification of the torsion term removes all tachyons of flat spacetime, and adding
+-the teleparallel torsion scalar to CCGG does so for every positive torsion coupling.
+-Both leave ghosts and reverse the order of the stable vacua. With the square of the
+-curvature tensor as the only curvature-squared term, no quadratic torsion term
+-removes ghosts and tachyons together. In the modified theory asymptotically flat
+-black holes with torsion hair exist near the mass $M_b = 10.1\,\sqrt{g_1}\,\Mp$. Their
+-Rezzolla-Zhidenko coefficients
+-and shadows deviate from Schwarzschild by a few per cent, within the bounds of the
+-Event Horizon Telescope for Sgr A$^*$. Schwarzschild is radially stable only above
+-$4.11\,M_b$, so that stable stellar black holes require $g_1 \lesssim 10^{75}$ in that
+-theory, and then all astrophysical black holes are bald.
++matter, the only quantum input, shifts the cosmological term, with no spin current.
++In homogeneous and isotropic cosmology we find two de Sitter vacua with vector
++torsion, A and B, whose connection is the Levi-Civita connection of a conformally
++rescaled metric. The closed-form spectrum of homogeneous perturbations shows that
++flat spacetime has a tachyon for all couplings and is never the vacuum, and that
++vacuum A is always unstable. For $g_1 > 0$ and $\Mp^2/2 \le g_3 \le 8\Mp^2$, vacuum B
++is stable below a critical value $\lambda_c$ of the cosmological term, where its
++torsion acts as a positive dark energy, and torsion-free de Sitter space is stable
++in a window above it. The torsion-free state of vanishing momenta of earlier work is
++stable in a window of the torsion coupling. On every de Sitter state the kinetic
++term of the perturbations has negative directions, ghosts, in spin 1 and spin 2.
++The expansion damps them, the nonlinear homogeneous equations return to the stable
++states after perturbations of moderate size, and no plane-wave perturbation of the
++vierbein and the connection grew by more than a factor three on the backgrounds
++and at the wavenumbers computed. The nonlinear role of the ghosts remains open.
++The classical results depend on the couplings only through $g_3/\Mp^2$ and
++$g_1\lambda/\Mp^2$, while $L = \sqrt{g_1}/\Mp$ sets the unit of length. If the
++present universe is close to a stable state, the observed cosmological constant
++requires $g_1 \gtrsim 10^{120}$, so that $L$ is at least of the order of the Hubble
++radius. Static black holes much smaller than $L$, i.e.\ all astrophysical ones, are
++radially unstable, with linear e-folding times below one and a half light-crossing
++times. For Schwarzschild-de Sitter black holes this follows from the limit
++$r_h/L \to 0$ of the radial equations at every torsion coupling computed,
++$0.2 \le g_3/\Mp^2 \le 10^3$, checked at finite size, for the hairy black holes close
++to them from continuity and one direct computation, and for the black holes embedded
++in vacuum B from a direct computation along the branch at $g_3 = 10\,\Mp^2$. Vacuum B and
++torsion-free de Sitter space are thus candidates for the late-time vacuum of CCGG,
++while its strong-field sector needs black holes of another kind. A modification of
++the torsion term removes all tachyons of flat spacetime, and adding the teleparallel
++torsion scalar to CCGG does so for every positive torsion coupling. Both leave
++ghosts. With the square of the curvature tensor as the only curvature-squared term,
++we prove that no quadratic torsion term removes ghosts and tachyons together. In the modified
++theory asymptotically flat black holes with torsion hair exist near the mass
++$M_b = 10.1\,\sqrt{g_1}\,\Mp$, with shadows that deviate from Schwarzschild by a few
++per cent. Schwarzschild has growing radial modes below $4.11\,M_b$, and none was found
++above. If the lightest observed black holes are Schwarzschild black holes, the
++theory needs $g_1 \lesssim 10^{75}$ at its example couplings.
+ \end{abstract}
+ 
+ 
+@@ -133,21 +132,57 @@
+ Refs.~\cite{AN,Overview} by vanishing momentum fields, which gives a
+ torsion-free de Sitter or anti-de Sitter space.
+ 
++\medskip
++Torsionful de Sitter states have been found before in a related theory.
++Nikiforova, Randjbar-Daemi and Rubakov \cite{NRR2009,NRR2017} studied an extension
++of the Einstein-Cartan theory that is free of ghosts and gradient instabilities
++around flat spacetime and torsion-free Einstein spaces, and whose spectrum contains,
++besides the graviton, a massive spin-2 particle carried by the torsion. Without a cosmological term it has a self-accelerating solution, a de
++Sitter metric sustained by torsion. Its perturbations grow, mildly in the scalar
++sector when the torsion is large \cite{Nikiforova2017,Nikiforova2018}, and strongly
++in the vector sector, where Nikiforova and Damour \cite{NikiforovaDamour2018} found
++an imaginary propagation speed, a gradient instability, that no choice of the
++couplings removes. The same group studied the black holes of the theory, which they
++call torsion bigravity \cite{DamourNikiforova2019,NikiforovaDamour2020,Nikiforova2021,Nikiforova2022}.
++CCGG differs from it in its quadratic terms. Its curvature-squared term is the square
++of the full Riemann-Cartan curvature and not only of its Ricci part, it has a
++separate term quadratic in the torsion, and it has no second Einstein term for the
++metric. We compare the results where they meet, the self-accelerating vacuum in
++Sec.~\ref{sec:AB}, its stability in Sec.~\ref{sec:late}, the size of the couplings
++in Sec.~\ref{sec:observed} and the black holes in Sec.~\ref{sec:modbh}.
++
+ \paragraph{What we mean by a semiclassical vacuum.} We treat the vierbein and the
+ connection as classical fields. The matter fields are not part of the vacuum
+ geometry, but their quantum zero-point energy is. It enters the field equations
+ as a vacuum energy density $\theta_{\mathrm{vac}}$, which shifts the cosmological
+-term of the theory. A semiclassical vacuum is then a solution of the classical
++term of the theory. Precisely, the source of the vierbein equation is the
++stress-energy tensor $T_k{}^\rho = \theta_{\mathrm{vac}}e_k{}^\rho$ with a constant
++$\theta_{\mathrm{vac}}$, and the source of the connection equation, the spin current
++of matter, is zero. A semiclassical vacuum is then a solution of the classical
+ field equations of geometry with this source and no other matter, which in
+ addition is stable against small perturbations. The second condition is
+ essential. We shall see that the field equations alone admit many solutions, and
+ that the energy of spacetime does not distinguish between them.
+ 
++\medskip
++This is the simplest form of semiclassical gravity, and it leaves out several
++parts of a full quantum source. The renormalised expectation value of the
++stress-energy tensor of quantum fields in a curved spacetime \cite{HollandsWald2015}
++contains, besides a term proportional to the metric, local terms built from the
++curvature, among them terms of the form of the field equations of curvature-squared
++actions, which renormalise couplings such as $g_1$, the trace anomaly, and a part
++that depends on the quantum state of the fields. Fermions moreover carry a spin
++current, which is a source of torsion. On a de Sitter spacetime in a state with the
++symmetry of de Sitter space the expectation value is proportional to the metric and
++only shifts the cosmological term. On the less symmetric states of this paper, and
++for perturbations, the other parts can contribute, and we do not include them.
++
+ \paragraph{Strategy.} Sec.~\ref{sec:method} states the action and derives the
+ field equations for general torsion. It also shows which vacuum states the
+-equations admit before any symmetry is imposed. Three classes appear, the state
+-of vanishing momenta, torsion-free Einstein spaces, and torsionful states. The
+-last class cannot be maximally symmetric. We therefore look for it in the two
++equations admit before any symmetry is imposed. We sort them into three classes
++that guide the search. They are the state of vanishing momenta, the torsion-free
++Einstein spaces, of which that state is one, and the torsionful states. The last class cannot be
++maximally symmetric. We therefore look for it in the two
+ largest symmetry groups that leave room for torsion, spatial homogeneity and
+ isotropy (Sec.~\ref{sec:cosmo}) and staticity with spherical symmetry
+ (Sec.~\ref{sec:static}). The static setting contains black holes, among them
+@@ -178,28 +213,37 @@
+ $\lambda_c$, where the torsion of B vanishes. The torsion of vacuum B adds a
+ positive term to the cosmological constant, so that B realises a torsional dark
+ energy as a property of the stable vacuum. The state of vanishing momenta of
+-Refs.~\cite{AN,Overview} is stable in a window of the torsion coupling. All these
+-stable states carry a spin-1 mode of negative energy, a ghost, which oscillates
+-and does not grow. The expansion damps it, and in the full nonlinear homogeneous
+-equations the stable states attract all nearby solutions. At the couplings
+-computed, small perturbations of the vierbein and the connection that vary in
+-space as plane waves do not grow on them either, at any wavelength. The observed
+-cosmological constant requires the curvature-squared coupling to be
+-$g_1 \gtrsim 10^{120}$, so that the natural length of the theory is the Hubble
+-radius. Black holes with torsion hair exist. Black holes much smaller than the
+-Hubble radius, which includes all astrophysical ones, are radially unstable for
+-every torsion coupling, so that the observed black holes cannot be the
++Refs.~\cite{AN,Overview} is stable in a window of the torsion coupling. On all
++these stable states the kinetic term of the perturbations has negative directions,
++ghosts, in spin 1 and in spin 2. The spin-1 ghost oscillates with negative energy,
++except near $\lambda_c$, where it decays without oscillating. No mode grows. The
++expansion damps the ghosts, and in the full nonlinear homogeneous equations the
++stable states attract all nearby solutions. Small perturbations of the vierbein and
++the connection that vary in space as plane waves stay bounded on them as well, at
++the backgrounds computed. No initial perturbation grew by more than a factor three at
++the wavenumbers computed, from $100$ to $10^4$ times the Hubble rate, once each
++component is weighted as it enters the energy of the wave. If the present universe is close to one of these
++states, the observed cosmological constant requires the curvature-squared coupling
++to be $g_1 \gtrsim 10^{120}$, so that the natural length of the theory is at least
++of the order of the Hubble radius. Black holes with torsion hair exist. Black holes
++much smaller than the Hubble radius, which includes all astrophysical ones, are
++radially unstable at every torsion coupling computed,
++$0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$, so that the observed black holes cannot be the
+ Schwarzschild-de Sitter black holes of CCGG. Black holes embedded in vacuum B exist
+-at a large torsion coupling, but near the horizon they are Schwarzschild black holes
+-with a boosted connection and inherit the same instability, so that CCGG can describe
+-the observed black holes only if it has stable black holes of another kind. Adding the teleparallel torsion scalar to CCGG removes the tachyons of flat
++at a large torsion coupling, $g_3 = 10\,\Mp^2$, and a direct computation of their
++radial modes shows them unstable along the whole branch computed, so that CCGG can
++describe the observed black holes only if it has stable black holes of another kind. Adding the teleparallel torsion scalar to CCGG removes the tachyons of flat
+ spacetime for every positive torsion coupling, in a window of its coefficient. With
+ the square of the curvature tensor as the only curvature-squared term, however, no quadratic
+-torsion term removes both the ghosts and the tachyons of flat spacetime. In the modified theory hairy
++torsion term removes both the ghosts and the tachyons of flat spacetime. We prove this
++for every torsion term. The torsion contains no derivative of the connection, so that the
++curvature-squared term alone gives the connection its kinetic terms, and in spin 2 these
++have opposite signs for its boost and its rotation part. In the modified theory hairy
+ black holes are asymptotically flat, and their deviations from Schwarzschild are
+ of the size that the Event Horizon Telescope can probe. The scaling symmetry of
+-the theory then turns the stability of the observed black holes into the bound
+-$g_1 \lesssim 10^{75}$ for that theory.
++the theory then turns the stability of the observed black holes, if they are
++Schwarzschild black holes, into the bound $g_1 \lesssim 10^{75}$ for that theory at
++its example couplings.
+ 
+ \paragraph{Notation.} We use natural units and the metric signature $(+---)$. Lorentz
+ indices are $i, j, k, \dots \in \{0, \dots, 3\}$, coordinate indices
+@@ -209,7 +253,7 @@
+ that the two kinds of index can be identified (Sec.~\ref{sec:cosmo}). The Riemann
+ tensor has the sign convention of Ref.~\cite{MTW}. With our signature a de Sitter
+ space with Hubble rate $H$ then has $R_{\mu\nu} = -3H^2g_{\mu\nu}$. The
+-stress-energy tensor of matter is denoted by $T$, the energy-momentum tensor of
++stress-energy tensor of matter is denoted by $T$, the metric energy-momentum tensor of
+ spacetime, also called its strain-energy tensor, by $\Theta$. The reduced Planck mass is
+ $\Mp = (8\pi G)^{-1/2}$. Numerical values are quoted in units of $\Mp$, for
+ example a radius $r = 0.3\,\Mp^{-1}$, and where a statement holds only at
+@@ -911,10 +955,13 @@
+ We now ask which vacuum states the field equations admit, before any symmetry
+ is imposed. A vacuum has $\Sigma = 0$ and at most a vacuum energy of matter,
+ $T_{k}{}^\rho = \theta_{\mathrm{vac}}e_k{}^\rho$. On every solution
+-$\Theta_{k}{}^\rho = -\theta_{\mathrm{vac}}e_k{}^\rho$. The strain-energy
++$\Theta_{k}{}^\rho = -\theta_{\mathrm{vac}}e_k{}^\rho$. The metric energy-momentum
+ tensor therefore takes the same value on all vacua and cannot distinguish
+-between them. The field equations admit three classes, which we label by the
+-momenta $q$ and $k$ of \eq{eq:momenta}. Here $k$ is always the torsion momentum,
++between them. We sort the vacua into three classes, which we label by the
++momenta $q$ and $k$ of \eq{eq:momenta}. The classes are a guide to the solutions
++studied in this paper, not a complete classification. They overlap, and a statement
++that a solution does not exist refers to the ansatz and the branches examined.
++Here $k$ is always the torsion momentum,
+ $k = g_3S$, never a curvature. When we speak of flat spacetime we always mean
+ Minkowski spacetime, i.e.\ vanishing curvature and torsion. Spacetimes whose
+ spatial sections are flat but which expand, as in cosmology, are called
+@@ -954,7 +1001,9 @@
+ $\Lambda = \lambda$ are vacua. The class contains de Sitter and anti-de Sitter
+ spacetime, Minkowski spacetime for $\lambda = 0$, and the Schwarzschild-de Sitter
+ and Kerr-de Sitter metrics. They have $q \neq 0$ and, for
+-$\theta_{\mathrm{vac}} = 0$, the same vanishing strain-energy tensor as the state (i).
++$\theta_{\mathrm{vac}} = 0$, the same vanishing metric energy-momentum tensor as the state (i).
++The state (i) itself belongs to this class. It is the de Sitter space with
++$\Lambda = \lambda = \lambda_0$, the one member at which the momentum $q$ vanishes.
+ 
+ Are there torsion-free vacua that are not Einstein spaces? They need a Ricci
+ tensor that satisfies the condition above without being proportional to the
+@@ -978,8 +1027,8 @@
+ \end{itemize}
+ Torsion-free vacua that are not Einstein spaces thus exist, but the examples
+ we know require a special value of $\lambda$, at which the curvature-squared
+-term balances the Einstein term. For a generic $\lambda$ the torsion-free vacua
+-we use are the Einstein spaces.
++term balances the Einstein term. We have not shown that this is true in general.
++For a generic $\lambda$ the torsion-free vacua we use are the Einstein spaces.
+ 
+ \paragraph{(iii) Torsionful vacua.} For $k \neq 0$ the vacuum cannot be
+ maximally symmetric. A maximally symmetric state looks the same in every Lorentz
+@@ -1003,7 +1052,7 @@
+ Without torsion the scalar curvature is $R = -4\lambda$, the value of de Sitter
+ space with $\Lambda = \lambda$. Torsion shifts it away from this value.
+ 
+-\paragraph{Kinetic terms.} Since all vacua have the same strain-energy tensor, the
++\paragraph{Kinetic terms.} Since all vacua have the same metric energy-momentum tensor, the
+ physical vacuum must be selected by its stability. A first indication comes from
+ the signs of the kinetic terms, i.e.\ of the terms quadratic in time derivatives.
+ At a given point we choose coordinates with $g_{\mu\nu} = \eta_{\mu\nu}$ and the
+@@ -1127,7 +1176,7 @@
+ introduction, is a solution of the field equations with $\Sigma = 0$ and
+ $T_k{}^\rho = \theta_{\mathrm{vac}}e_k{}^\rho$ that is stable. The field
+ equations alone do not single out one solution, and on all of them the
+-strain-energy tensor takes the same value $\Theta_k{}^\rho =
++metric energy-momentum tensor takes the same value $\Theta_k{}^\rho =
+ -\theta_{\mathrm{vac}}e_k{}^\rho$. Stability is therefore the decisive criterion.
+ We test it by perturbation theory (Sec.~\ref{sec:stability}). A solution is
+ linearly stable if no small perturbation grows exponentially. This is a
+@@ -1157,7 +1206,8 @@
+ Suppose that all lengths of a solution are multiplied by a factor $\zeta$, at fixed
+ vierbein, which is dimensionless. Then derivatives and the connection scale as
+ $1/\zeta$, the curvature as $1/\zeta^2$, the torsion as $1/\zeta$, and the volume element
+-$\mathrm{d}^4x$ as $\zeta^4$. The four terms of the action (\ref{eq:L}) scale as
++$\mathrm{d}^4x$ as $\zeta^4$. Evaluated on the stretched fields, the four terms of
++the action (\ref{eq:L}) become, in terms of the original fields,
+ \begin{align}
+   g_1RR\,\mathrm{d}^4x &\to g_1RR\,\mathrm{d}^4x , &
+   \Mp^2R\,\mathrm{d}^4x &\to \zeta^2\,\Mp^2R\,\mathrm{d}^4x , \nonumber\\
+@@ -1165,10 +1215,14 @@
+   g_3SS\,\mathrm{d}^4x &\to \zeta^2\,g_3SS\,\mathrm{d}^4x .
+ \end{align}
+ After division by the common factor $\zeta^2$, which does not change the field
+-equations, the action has its old form with $g_1 \to g_1/\zeta^2$ and
+-$\lambda \to \zeta^2\lambda$, while $g_3/\Mp^2$ is unchanged. A solution of the theory
+-with couplings $(g_1, g_3, \lambda)$, stretched by $\zeta$, is thus a solution of the
+-theory with couplings $(g_1/\zeta^2, g_3, \zeta^2\lambda)$. The classical vacuum problem
++equations, the action of the stretched fields in the theory with couplings
++$(g_1, g_3, \lambda)$ is the action of the original fields in the theory with
++couplings $(g_1/\zeta^2, g_3, \zeta^2\lambda)$. The stretched fields solve the first
++theory if and only if the original fields solve the second. Read the other way
++round, a solution of the theory with couplings $(g_1, g_3, \lambda)$, stretched by
++$\zeta$, is a solution of the theory with couplings $(\zeta^2g_1, g_3, \lambda/\zeta^2)$.
++Its lengths and the length $\sqrt{g_1}/\Mp$ of its couplings have both grown by the
++factor $\zeta$. The classical vacuum problem
+ therefore depends on the couplings only through the two numbers that do not
+ change under this map,
+ \begin{equation}
+@@ -1268,8 +1322,8 @@
+ reduced equations follow from one action and therefore obey the reduced form of
+ the Noether identities, which provides a further check. All symbolic and
+ numerical methods of this paper, and the scripts behind each result, are
+-summarised in Appendix~\ref{app:checks}. The scripts are available on request.
+-% V11 review item 6: replace by the address of the public code repository (FIAS account) once it exists
++summarised in Appendix~\ref{app:checks}. The scripts are publicly available at
++\url{https://github.com/DavidVasak/ccgg-semiclassical-vacua}.
+ 
+ %=====================================================================
+ \section{Homogeneous and isotropic vacua}
+@@ -1546,11 +1600,36 @@
+   \dot H = \dot H_0\left(\frac{a_0}{a}\right)^4 ,
+ \end{equation}
+ where $\dot H_0$ and $a_0$ are the values at some initial time. The constraint (\ref{eq:n}) becomes
+-$g_1\dot H(\dot H + 2H^2) + \Mp^2(H^2 - \lambda/3) = 0$. The quadratic curvature
+-term thus acts only through $\dot H$. Constant $H$ with $H^2 = \lambda/3$, i.e.\
+-$\dot H_0 = 0$, solves both equations, and this is de Sitter space. A solution with
+-$\dot H_0 \neq 0$ approaches it as the universe expands, since $\dot H$ falls off like
+-$a^{-4}$, like the energy density of radiation.
++\begin{equation}
++  g_1\dot H\left(\dot H + 2H^2\right) + \Mp^2\left(H^2 - \lambda/3\right) = 0 .
++  \label{eq:ntf}
++\end{equation}
++The quadratic curvature term thus acts only through $\dot H$. Constant $H$ with
++$H^2 = \lambda/3$, i.e.\ $\dot H_0 = 0$, solves both equations, and this is de Sitter
++space. Is there a torsion-free solution with $\dot H \neq 0$? The constraint has to
++hold at all times. Its time derivative, with $\ddot H = -4H\dot H$, is
++$2H\dot H\left[\Mp^2 - 2g_1(\dot H + 2H^2)\right] = 0$, so that an expanding universe
++with $\dot H \neq 0$ needs $\dot H + 2H^2 = \Mp^2/2g_1$. Inserted into
++\eq{eq:ntf} this gives $\dot H + 2H^2 = 2\lambda/3$, and the two conditions agree only
++for the single value
++\begin{equation}
++  \lambda = \frac{3\Mp^2}{4g_1} = \frac{\lambda_0}{2} .
++  \label{eq:lamrad}
++\end{equation}
++For every other $\lambda$ the only torsion-free homogeneous solution with flat
++spatial sections is de Sitter space. At $\lambda = \lambda_0/2$ the condition
++$\dot H + 2H^2 = 2\lambda/3$, multiplied by $2a^4H$, reads
++$\mathrm{d}(a^4H^2)/\mathrm{d}t = (\lambda/3)\,\mathrm{d}a^4/\mathrm{d}t$, so that
++\begin{equation}
++  H^2 = \frac{\lambda}{3} + \frac{C}{a^4}
++\end{equation}
++with a constant $C$. This is the expansion of General Relativity with a cosmological
++constant $\lambda$ and radiation, although no matter is present. The scalar curvature,
++$R = -6(\dot H + 2H^2) = -4\lambda$, is constant, and the extra term falls off like the
++energy density of radiation, so that these solutions approach de Sitter space as the
++universe expands. They are torsion-free vacua that are not Einstein spaces, and they
++exist at the same special value of $\lambda$ as the Einstein static universe of
++Sec.~\ref{sec:vacuumgeneric}.
+ 
+ \subsection{The vacua}
+ \label{sec:vacua}
+@@ -1740,6 +1819,27 @@
+ torsional dark energy of the earlier work \cite{vandeVenn2023,Kirsch2023} is
+ carried by the axial torsion, whereas here it is carried by the vector torsion.
+ 
++\medskip
++Vacuum B is the counterpart in CCGG of the self-accelerating solution of
++Nikiforova, Randjbar-Daemi and Rubakov \cite{NRR2017}, a de Sitter metric sustained
++by torsion without a cosmological term, in a theory whose curvature-squared terms
++contain only the Ricci part of the curvature. The torsion of that solution has,
++besides a vector part along the time direction, an axial part, whereas B carries
++vector torsion only. In CCGG the vacua with both parts form the branch
++(\ref{eq:mixed}), which will turn out to be unstable. The way the torsionful branch
++joins torsion-free de Sitter space is the same in both theories. When a bare
++cosmological term is added, the torsionful branch of Ref.~\cite{NikiforovaDamour2018}
++meets the torsion-free de Sitter branch at a single point, where the two curves
++cross with different tangents, as vacuum B meets torsion-free de Sitter space at
++$\lambda = \lambda_c$, where its torsion vanishes. A special case of A and B is known as
++well. The de Sitter gauge theory of gravity \cite{HuangZhangGuo2008} has, in the
++variables used here, the Lagrangian (\ref{eq:L}) with $g_3 = 2\Mp^2$ and
++$\lambda = \lambda_0$, and Huang and Ma found its two de Sitter solutions with constant
++vector torsion, both with $H^2 = \lambda_0/12$ \cite{HuangMa2009}. At these couplings
++\eq{eq:kappa} gives $H^2 = \lambda_0/12$ for both A and B, with $\Hw = -3H$ and
++$\Hw = 2H$, and the torsion of the two solutions stands in the same ratio as that of
++A and B.
++
+ \subsection{Spatially curved sections}
+ \label{sec:curved}
+ 
+@@ -2090,9 +2190,11 @@
+ = \frac12\dot X^{\mathrm T}A\dot X - \frac12X^{\mathrm T}CX$. On de Sitter space the
+ factor $a^3$ makes $L_2$ depend on time, and $E$ is not conserved. The rescaled
+ variable $Y = a^{3/2}X$ removes this dependence and has a conserved energy of
+-the same form (Sec.~\ref{sec:ghosts}). A mode whose energy is negative is called a
+-\emph{ghost}, as explained in Sec.~\ref{sec:vacuumgeneric}. Tachyons are found
+-from the exponents, ghosts from the energy of the mode.
++the same form (Sec.~\ref{sec:ghosts}). A mode whose kinetic term, and with it the energy of
++its oscillations, is negative is called a \emph{ghost}, as explained in
++Sec.~\ref{sec:vacuumgeneric}. Tachyons are found from the exponents, ghosts from the
++energy of the mode and, where a mode does not oscillate, from the sign of its kinetic
++term.
+ 
+ \subsection{Flat spacetime}
+ \label{sec:flat}
+@@ -2138,8 +2240,11 @@
+ in Einstein-Cartan theory, so that the parts of the torsion that involve
+ velocities of the vierbein are no longer free to oscillate but are fixed by
+ constraints. A mode that needs them has an inertia proportional to $g_3$, and its
+-frequency diverges as the inertia goes to zero. Such a mode freezes and drops out
+-of the spectrum. The $0^+$ and $2b$ modes need them through the volume and the
++squared mass diverges as the inertia goes to zero. A mode with a positive squared
++mass then oscillates ever faster and can no longer be excited at finite energy. It
++freezes and drops out of the spectrum. A mode with a negative squared mass instead
++grows ever faster. For $g_1 > 0$ all four diverging squared masses are negative, so
++that the limit $g_3 \to 0$ does not remove these modes but speeds up their growth. The $0^+$ and $2b$ modes need them through the volume and the
+ shear of the metric. The spin-1 modes change no metric component, but they
+ contain the time components $w_{0b0}$, $w_{bc0}$ of the connection, the Lagrange
+ multipliers of Table~\ref{tab:spincontent}, whose constraint is the Gauss law
+@@ -2207,6 +2312,28 @@
+ \end{equation}
+ which we call the isotropic window. In it the only tachyon is the $2a$ mode.
+ 
++\paragraph{The Einstein-Cartan limit.} For $g_1 = g_3 = 0$ the action (\ref{eq:L})
++is that of the Einstein-Cartan theory with a cosmological term. The connection
++equation then contains no derivative of the connection and fixes the torsion
++algebraically by the spin density of matter, so that in vacuum the torsion vanishes
++and the theory is General Relativity with $\Lambda = \lambda$ \cite{Hehl1976}. Our
++equations reproduce this. At $g_1 = 0$ and without torsion term the propagator of
++flat spacetime contains exactly the graviton (Appendix~\ref{app:checks}). The limit
++is nevertheless singular, in three respects. Firstly, the canonical form of CCGG
++does not exist there, since its Hamiltonian (\ref{eq:H}) contains $1/g_1$ and
++$1/g_3$. Secondly, the torsionful vacua move to infinite curvature. By
++\eq{eq:kappa} the Hubble rate of vacuum B grows like $(g_1g_3)^{-1/2}$, so that these
++vacua, which the Einstein-Cartan theory does not have, are not connected to it
++continuously. Thirdly, the modes of flat spacetime do not decouple. All six squared
++masses (\ref{eq:spectrum}) diverge, like $1/g_1$ or $1/(g_1g_3)$, but for
++$g_1, g_3 > 0$ five of them are negative, so that the instability of flat spacetime
++becomes faster instead of disappearing, and as shown above no choice of the signs
++avoids a tachyon. In terms of the scaling symmetry of Sec.~\ref{sec:where}, $g_1 \to 0$
++shrinks the unit of length $L = \sqrt{g_1}/\Mp$, and the torsion dynamics moves to
++ever shorter times instead of switching off. The Einstein-Cartan theory is thus a
++singular point of the family. Its vacuum solutions are recovered, but small
++couplings do not make CCGG close to General Relativity in its dynamics.
++
+ \begin{figure}[t]
+ \centering
+ \includegraphics[width=0.8\textwidth]{fig_masses.pdf}
+@@ -2649,18 +2776,85 @@
+ definite sign, and a negative energy does not by itself make it unstable. The
+ sign of the energy matters only once the modes interact, through the runaway of
+ Fig.~\ref{fig:ghosttoy}a. Table~\ref{tab:ghosts} lists the signs on the three kinds of
+-stable states of CCGG. On every state one spin-1 multiplet oscillates with negative
+-energy. On torsion-free de Sitter space inside the stability window it is the $1b$
+-multiplet, on vacuum B the oscillating spin-1 multiplet, and on the $q = 0$ state
+-at $g_3 = 3\Mp^2$ the $1a$ multiplet. All other oscillating multiplets have positive
+-energy. The kinetic matrix $A$ keeps negative eigenvalues after the Lagrange
+-multipliers have been eliminated, so that the indefinite kinetic term of the
+-connection (Sec.~\ref{sec:vacuumgeneric}) is not removed by the constraints, at
+-least not in the homogeneous sector. The stable states of CCGG are therefore
+-linearly stable, but they carry a spin-1 ghost. The question is therefore
+-whether the friction of the expansion, which removed the runaway in the toy model
+-of Fig.~\ref{fig:ghosttoy}b, also protects these states when the modes of CCGG
+-interact. This needs the nonlinear equations.
++stable states of CCGG. At each of these points one spin-1 multiplet oscillates
++with negative energy. On torsion-free de Sitter space inside the stability window
++it is the $1b$ multiplet, on vacuum B the multiplet $1'$ (the other spin-1
++multiplet of B, with $m_1^2 = 2H^2$, does not oscillate), and on the
++$q = 0$ state at $g_3 = 3\Mp^2$ the $1a$ multiplet. All other oscillating
++multiplets have positive energy.
++
++\paragraph{Ghosts that do not oscillate.} The energy test fails where the
++multiplet in question does not oscillate. By the closed forms (\ref{eq:dSlines})
++and (\ref{eq:ABaniso}) this happens near $\lambda_c$ on both sides. At the sample
++couplings the spin-1 multiplet of negative energy is overdamped on vacuum B for
++$0.2145\,\Mp^2 < \lambda < \lambda_c = 0.3788\,\Mp^2$, and on de Sitter space the
++$1b$ multiplet oscillates only above $\lambda = 0.3925\,\Mp^2$. In this band no
++multiplet oscillates with negative energy. A test that does not need oscillations
++is the sign of the kinetic term itself. A ghost is, in the usual sense, a degree
++of freedom whose kinetic term has the wrong sign. For the homogeneous
++perturbations the kinetic term is the matrix $A$ of \eq{eq:LY}, after the Lagrange
++multipliers have been eliminated by their own equations. These equations are
++algebraic, $\mu = -D^{-1}(E\dot X + FX)$ for multipliers $\mu$ that enter as
++$\mu^{\mathrm T}(E\dot X + FX) + \frac12\mu^{\mathrm T}D\mu$, and inserting the
++solution replaces $A$ by $A_r = A - E^{\mathrm T}D^{-1}E$. The number of negative
++eigenvalues of $A_r$ does not change under linear redefinitions of the variables,
++also time-dependent ones, and it can change only where $A_r$ or its inverse becomes
++singular. We computed $A_r$ in closed form for one component of each spin
++(Appendix~\ref{app:flrw}). On torsion-free de Sitter space it is diagonal, with the
++entries
++\begin{align}
++  \text{spin 2:}\quad & g_3 , \quad -4g_1 , \quad 4g_1 , \nonumber\\
++  \text{spin 1:}\quad & \frac{4g_1g_3}{4g_1H^2 - g_3} , \quad
++  -\frac{4g_1g_3}{8g_1H^2 - g_3} , \nonumber\\
++  \text{spin 0:}\quad & \frac{6g_1g_3}{4g_1H^2 - g_3} , \quad 6g_1 ,
++  \label{eq:kindS}
++\end{align}
++for the variables $h_{12}$, $w_{0(12)}$, $W_{(12)}$ (spin 2), $w_{0[12]}$,
++$W_{[12]}$ (spin 1), and the perturbations of $\Hw$ and $y$ (spin 0). Here
++$w_{0bc}$ are the boost components of the connection perturbation and $W_{bc}$ its
++rotation components, $w_{bcd} = \epsilon_{bce}W_{ed}$. On the vacua A and B, with
++$r = \Hw/H$, spin 2 has the same entries, and
++\begin{equation}
++  \text{spin 1:}\quad \frac{8g_1g_3(1 + r)}{(4\Mp^2 - g_3)r - 2g_3} , \quad
++  -\frac{4g_1g_3(1 + r)}{4\Mp^2r - g_3} , \qquad
++  \text{spin 0:}\quad \frac{12g_1g_3(1 + r)}{(4\Mp^2 - g_3)r - 2g_3} , \quad 6g_1 .
++  \label{eq:kinB}
++\end{equation}
++For $g_1, g_3 > 0$ the two spin-1 entries are never both positive. On de Sitter
++space the first needs $4g_1H^2 > g_3$ and the second $8g_1H^2 < g_3$, and on B the
++first needs $(4\Mp^2 - g_3)r > 2g_3$ and the second $4\Mp^2r < g_3$, which
++contradict each other since $r > 0$. Every de Sitter state of CCGG with
++$g_1, g_3 > 0$, torsion-free or torsionful, stable or not, therefore has exactly one negative kinetic
++direction in spin 2 and, wherever the multiplier block $D$ is invertible, at least one in
++spin 1, and in parts of the branches one in spin 0. $D$ is singular on de Sitter space
++where $8g_1H^2 = g_3$ or $4g_1H^2 = g_3$, and on A and B where
++$(4\Mp^2 - g_3)r = 2g_3$ or $4\Mp^2r = g_3$. There the multiplier enters linearly, its
++equation becomes a constraint, and $A_r$ is not defined. At the sample couplings these
++points lie outside the stability window of de Sitter space ($\lambda = 0.115$ and
++$0.230\,\Mp^2$) but on the stable branch of B ($\lambda = 0.230$ and $-0.196\,\Mp^2$). At
++each of them only one spin-1 entry has a pole, while the other stays finite and
++negative, so that a negative direction is expected to persist, but we have not
++treated these isolated points directly. Spin 2 has no multiplier and is not affected. Their origin is the kinetic term of the connection, in which the boost
++components have the sign opposite to that of the rotation components
++(Sec.~\ref{sec:vacuumgeneric}). In spin 2, which has no multiplier, the negative
++direction is the boost part $w_{0(12)}$ itself. In spin 1 and spin 0 the eliminated
++multipliers mix boost and rotation parts, and which of them ends up negative depends
++on the background. At the sample couplings, on de Sitter space inside the stability
++window, it is the rotation part $W_{[12]}$ of spin 1. The constraints thus move the
++indefiniteness between the components, but they do not remove it.
++The negative energies of the spin-1 multiplets in Table~\ref{tab:ghosts} are the
++form these directions take where the multiplet oscillates. Where it is
++overdamped, the energy has no sign, but the negative kinetic direction remains,
++and it is this direction that makes a degree of freedom a ghost. At the
++points of Table~\ref{tab:ghosts} every oscillating spin-2 multiplet has positive
++energy, so that the energy test did not reveal the spin-2 direction.
++
++\medskip
++The stable states of CCGG are therefore linearly stable, but they carry ghosts,
++in spin 1 and in spin 2. The question is whether the friction of the expansion,
++which removed the runaway in the toy model of Fig.~\ref{fig:ghosttoy}b, also
++protects these states when the modes of CCGG interact. This needs the nonlinear
++equations.
+ 
+ \begin{table}[t]
+ \centering\small
+@@ -2671,8 +2865,8 @@
+ de Sitter, $\lambda = 0.40\,\Mp^2$ & $1b$ ($m^2 = 0.318$) negative, $2b$ ($0.361$) positive \\
+ de Sitter, $\lambda = 0.45\,\Mp^2$ & $1b$ ($0.471$) negative, $2b$ ($0.454$) and $0^+$ ($0.531$) positive \\
+ de Sitter, $\lambda = 0.50\,\Mp^2$ & $1b$ ($0.624$) negative, $2b$ ($0.548$) and $0^+$ ($0.905$) positive \\
+-vacuum B, $\lambda = 0$ & spin 1 ($1.921$) negative, $0^-$ ($2.105$) positive \\
+-vacuum B, $\lambda = 0.20\,\Mp^2$ & spin 1 ($1.043$) negative, spin 0 ($1.227$) positive \\
++vacuum B, $\lambda = 0$ & $1'$ ($1.921$) negative, $0^-$ ($2.105$) positive \\
++vacuum B, $\lambda = 0.20\,\Mp^2$ & $1'$ ($1.043$) negative, spin 0 ($1.227$) positive \\
+ $q = 0$ state, $g_3 = 3\Mp^2$ & $1a$ ($0.571$) negative, $2a$ ($0.536$) and $0^-$ ($0.857$) positive \\
+ \bottomrule
+ \end{tabular}
+@@ -2681,7 +2875,8 @@
+ Effective squared masses in units of $\Mp^2$. The multiplets not listed have
+ $0 < m^2 < \frac94H^2$ and decay without oscillating, so that their energy has no
+ definite sign. On vacuum B at $\lambda = 0.35\,\Mp^2$ only one singlet oscillates,
+-with positive energy.}
++with positive energy, while the kinetic matrix (\ref{eq:kinB}) still has negative
++directions in spin 1 and spin 2.}
+ \label{tab:ghosts}
+ \end{table}
+ 
+@@ -2852,9 +3047,10 @@
+ \begin{itemize}
+ \item Helicity $\pm2$ contains three waves, the gravitational wave of General
+   Relativity, a shear of space across the direction of propagation without
+-  torsion, and the helicity-2 parts of the two massive spin-2 torsion multiplets.
++  torsion, and the helicity-2 parts of the two massive spin-2 torsion multiplets,
++  which contain the spin-2 ghost direction.
+ \item Helicity $\pm1$ contains four waves, the helicity-1 parts of the two spin-1
+-  and the two spin-2 multiplets, among them the spin-1 ghost. Their metric part is
++  and the two spin-2 multiplets, with parts of both ghosts. Their metric part is
+   the shift, i.e.\ a tilt of the time direction across the direction of propagation.
+ \item Helicity $0$ contains six waves, one of each massive multiplet. Their metric
+   part is the lapse and the volume of space, i.e.\ the scalar perturbations that
+@@ -2875,18 +3071,124 @@
+ torsion-free de Sitter space ($\lambda = 0.42$ and $0.48\,\Mp^2$) and on vacuum B
+ ($\lambda \approx 0$, $0.13$ and $0.35\,\Mp^2$), at the sample couplings.
+ Figure~\ref{fig:planewaves} shows the amplitudes for $\lambda = 0.42\,\Mp^2$. No wave
+-grows. Inside the Hubble radius all waves travel on the light cone. Their amplitudes
++grows exponentially. Inside the Hubble radius all waves travel on the light cone. Their amplitudes
+ decay, with one exception in helicity $\pm2$ whose amplitude stays constant instead
+ of decaying like $1/a$ as a graviton of general relativity does. After a wave has
+ left the Hubble radius its amplitude freezes or decays, as the homogeneous exponents
+-of Sec.~\ref{sec:dSstab} require. In helicity $\pm1$ and $0$ two waves have nearly
+-equal phase velocities, $1 \pm O((H/p)^{1/2})$. A disturbance that is not exactly one
+-of them grows during the first Hubble time by a factor of about
+-$0.13\,x_0^{1/2}$ (at most $4.5$ for $x_0 = 1000$) and decays afterwards. This is
+-the beat of two nearly equal waves, not an instability. The linear stability of
+-vacuum B and of torsion-free de Sitter space thus extends to all wavelengths at
+-these points, including the sector of the spin-1 ghost. Whether nonlinear
+-interactions let the ghost draw energy from ordinary waves remains open.
++of Sec.~\ref{sec:dSstab} require.
++
++\paragraph{A bound for all initial data.} Following single waves does not show that
++every perturbation stays bounded, since a perturbation is in general a
++superposition of waves, which can interfere. We therefore followed a complete set
++of initial data of each block and computed, at each later time, the largest factor
++$G$ by which any initial perturbation has grown. This is the largest singular value
++of the linear map from the initial to the evolved data. It needs a measure of the
++size of a perturbation, and the measure must count each component as it enters the
++energy of a short wave. A component that the wave differentiates along its
++direction of motion contributes its gradient, of order $p$ times its amplitude. This
++holds for the frame components and for the connection components $w_{ija}$ whose
++last index $a$ is transverse to the direction of motion. The components $w_{ij3}$,
++with the index along the direction of motion, and $w_{ij0}$, along time, enter only
++through their time derivatives and algebraically, and contribute their amplitude,
++as the longitudinal and temporal components of a massive vector field do. Time
++derivatives are counted relative to $p$. With this measure no initial perturbation
++grows by more than a factor three, on any of the five backgrounds and for initial
++wavenumbers $x_0 = 100$, $1000$, $3000$ and $10^4$ alike (Table~\ref{tab:planewavesvd}).
++After the first Hubble time all perturbations decay. In the variables of this
++measure the waves of high frequency are well separated at every wavenumber computed,
++up to $x = 10^6$, with exponents
++$\sigma = \pm\mathrm{i}p - aH \pm \mathrm{i}bH$, $0.6 \le a \le 2.5$ and $b \le 0.95$,
++i.e.\ they move on the light cone and are damped. At these points and wavenumbers
++the linear evolution of perturbations of the vierbein and the connection on vacuum B
++and on torsion-free de Sitter space therefore stays bounded, including the sectors of
++the ghosts. The high-frequency structure suggests that the bound holds at every
++wavenumber, but a uniform bound, and the strong hyperbolicity behind it, still need a
++proof.
++
++\medskip
++The measure matters. If all components are counted with equal weight, the
++transverse components of a short wave look smaller by a factor of order
++$(H/p)^{1/2}$ than they are. Two waves of helicity $\pm1$ or $0$ then look nearly
++parallel, because they differ mainly in these components, and their frequencies seem
++to differ by an amount of order $(Hp)^{1/2}$. A single such wave started from
++these variables beats against its partner and rises by about $0.13\,x_0^{1/2}$
++during the first Hubble time (Fig.~\ref{fig:planewaves}), and the largest growth
++of all initial data seems to rise like $x_0$. Both are properties of the measure,
++not of the waves (Appendix~\ref{app:planewaves}). Whether nonlinear interactions let
++the ghosts draw energy from ordinary waves remains open.
++
++\medskip
++The self-accelerating solution of the related theory of Sec.~\ref{sec:AB} behaves
++differently. Nikiforova and Damour \cite{NikiforovaDamour2018} found in its vector
++sector perturbations with an imaginary propagation speed, which grow the faster the
++shorter their wavelength, and no choice of the couplings removes them. Vacuum B shows
++nothing of this kind. All its waves travel on the light cone, and none grows by more
++than a factor three. The two backgrounds and theories differ in three respects. The
++torsion of B is a pure vector, without the axial part of the self-accelerating
++solution. The curvature-squared term of CCGG contains the full curvature and gives
++every component of the connection a kinetic term, while terms built from the Ricci
++part of the curvature leave some components without one, so that their propagation
++is set by terms of lower order and by the background torsion. And CCGG has no
++separate Einstein term for the metric. We have not examined which of these
++differences decides. The price CCGG pays is the indefinite kinetic matrix of
++Sec.~\ref{sec:ghosts}, which the related theory avoids around flat spacetime.
++
++\paragraph{Consistent propagation.} Fields of spin one and higher can lose
++constraints or propagate outside the light cone when they move through a background
++field, as Velo and Zwanziger showed for fields of spin 3/2 and spin 1 in an
++electromagnetic field \cite{VeloZwanziger1969a,VeloZwanziger1969b}. For torsion
++treated as a field of its own, Fabbri and Tecchiolli concluded on these grounds that
++only its vector and axial parts can propagate consistently, as massive vector fields
++\cite{FabbriTecchiolli2019}, and in Poincar\'e gauge theories that let only some
++torsion modes propagate, Yo and Nester found that the constraints change their
++character on nonlinear backgrounds, so that only the two spin-0 modes are safe
++\cite{YoNester1999,YoNester2002}. CCGG avoids the first of these problems by its
++structure. The square of the full curvature gives every spatial component of the
++connection a time derivative, as in a Yang-Mills field, and the torsion term does the
++same for every spatial component of the vierbein, as in a Maxwell field. The matrix
++of these kinetic terms has full rank for $g_1g_3 \neq 0$ on every background with a
++nondegenerate metric,
++so that the only constraints are those of the gauge symmetries, four
++diffeomorphisms and six local Lorentz transformations, and their number cannot change
++from one background to another. The 30 spatial components of vierbein and connection
++minus these 10 constraints leave 20 degrees of freedom on every background, the
++graviton and the six massive multiplets of flat spacetime,
++$2 + 5 + 5 + 3 + 3 + 1 + 1 = 20$. Causality is a separate question. The terms with
++the highest derivatives contain only the metric, but the components that a wave does
++not differentiate along its direction of motion propagate through constraints in
++which the background fields appear, and it is through such constraints that Velo and
++Zwanziger found propagation faster than light. On vacuum B and on torsion-free de
++Sitter space the plane waves support both points. All waves travel on the light cone,
++up to $p = 10^6H$ the high-frequency structure is that of a strongly hyperbolic system
++in the variables of the energy measure, and every helicity block has the same number of free initial data as in flat spacetime.
++Theories without ghosts give some components of the connection no kinetic term, and
++then the propagation of these components depends on the background, which is one way
++to read the gradient instability of the related theory. CCGG pays for its consistent
++propagation with ghosts. A full analysis of the constraints and characteristics on
++arbitrary backgrounds, such as black holes with hair, has not been done.
++
++\begin{table}[t]
++\centering
++\begin{tabular}{lcccccc}
++\toprule
++block & variables & $x_0 = 100$ & $1000$ & $3000$ & $10^4$ & later \\
++\midrule
++helicity $\pm2$ & 3 & 1.24 & 1.22 & 1.22 & 1.22 & 1.06 \\
++helicity $\pm1$ & 7 & 1.01 & 1.00 & 1.00 & 1.00 & 0.55 \\
++helicity 0, odd & 4 & 1.26 & 1.26 & 1.26 & 1.26 & 1.09 \\
++helicity 0, even & 6 & 2.98 & 2.90 & 2.90 & 2.90 & 2.73 \\
++\bottomrule
++\end{tabular}
++\caption{Largest growth factor $G$ of all initial perturbations of a plane-wave
++block, measured with weights that count each component as it enters the energy of a
++short wave (text). Maximum over the five backgrounds (torsion-free de Sitter space
++at $\lambda = 0.42$ and $0.48\,\Mp^2$, vacuum B at $\lambda \approx 0$, $0.13$ and
++$0.35\,\Mp^2$, sample couplings), for initial wavenumbers $x_0 = p_0/H$, and the
++largest growth after the first Hubble time (last column). The parity-even block of
++helicity 0 uses the longitudinal gauge for $x \ge 0.3$. The flat gauge, used for $x \le 3$, gives $G \le 1.99$ from $x_0 = 3$.
++The values do not grow with $x_0$.}
++\label{tab:planewavesvd}
++\end{table}
+ 
+ \begin{figure}[t]
+ \centering
+@@ -2901,8 +3203,10 @@
+ longitudinal gauge, the dotted curves the flat gauge started at $x = 3$ and scaled
+ to the solid curves there (Appendix~\ref{app:planewaves}). The slight rise of the
+ solid curves near horizon crossing is the lapse of the longitudinal gauge, which
+-behaves like a Newtonian potential, and is absent in the flat gauge. No wave grows
+-beyond the beat of two nearly equal waves during the first Hubble time.}
++behaves like a Newtonian potential, and is absent in the flat gauge. The rise of
++some curves in the first Hubble time comes from the equal weighting of frame and
++connection components used here. Measured with the weights of the energy, no
++perturbation grows by more than a factor three (Table~\ref{tab:planewavesvd}).}
+ \label{fig:planewaves}
+ \end{figure}
+ %=====================================================================
+@@ -3279,7 +3583,8 @@
+ is stable, Schwarzschild-de Sitter is the natural black hole of CCGG, with torsion
+ present at most as a perturbation. Its radial stability is analysed in
+ Sec.~\ref{sec:hairy}. It turns out to be unstable for every horizon radius computed at
+-the sample couplings, and small black holes are unstable for every $g_3$.
++the sample couplings, and small black holes are unstable at every $g_3$ computed,
++$0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$.
+ 
+ \paragraph{Torsion outside a horizon.} Can a black hole with the Schwarzschild
+ metric carry a weak static torsion outside its horizon? We answer this sector by
+@@ -3786,8 +4091,10 @@
+ dips are narrow, every candidate minimum of a coarse scan is refined on a fine
+ grid. The rates are given in units of the surface gravity $\kappa_h$ of the
+ black hole, $\Omega/\kappa_h$. Since $1/\kappa_h$ is of the order of the time light
+-needs to cross the black hole, a rate of order one means that the perturbation
+-grows within a few light-crossing times, whatever the size of the black hole.
++needs to cross the black hole, a rate of order one means that the perturbation has a
++linear e-folding time, the time in which the linearised perturbation grows by a factor
++$\mathrm{e}$, of about one light-crossing time, whatever the size of the black hole. How long such growth lasts depends on the initial size of
++the perturbation, since the linear equations hold only while it is small.
+ 
+ \paragraph{Results at the sample couplings.} We computed the modes of
+ Schwarzschild-de Sitter for thirteen black holes (Fig.~\ref{fig:ccggstab}). Six
+@@ -3832,8 +4139,8 @@
+ for them. A mode whose rate is tied to the masses of the torsion modes,
+ $\Omega \sim 1/L$, becomes slow compared with the surface gravity
+ $\kappa_h \sim 1/r_h$ and loses its importance for $r_h \ll L$. A mode whose rate is
+-fixed by the surface gravity, $\Omega = c\,\kappa_h$ with a number $c$, grows within
+-a few light-crossing times of the black hole however small it is. The question is
++fixed by the surface gravity, $\Omega = c\,\kappa_h$ with a number $c$, has a linear
++e-folding time of a few light-crossing times of the black hole however small it is. The question is
+ therefore whether modes of the second kind exist in the limit $r_h \ll L$, and since
+ the scaling symmetry leaves $g_3/\Mp^2$ as the only coupling that can change the
+ answer, how it depends on $g_3$.
+@@ -3954,11 +4261,12 @@
+   $\lvert\mathrm{Im}\,\Omega\rvert \le 1.5\kappa_h$.
+ \end{enumerate}
+ Small Schwarzschild-de Sitter black holes of CCGG are therefore radially unstable
+-for every torsion coupling, with a growth rate of at least $0.7\,\kappa_h$. This
+-result is numerical. It covers $0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$, where the rates
+-have converged at the upper end and grow towards the lower end, and it rests on two
+-independent constructions, the limit system and the full equations at finite
+-size, which give the same modes.
++at every torsion coupling computed, $0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$, with a
++growth rate of at least $0.7\,\kappa_h$. This result is numerical. In this interval
++the rates have converged at the upper end and grow towards the lower end, and the
++result rests on two independent constructions, the limit system and the full
++equations at finite size, which give the same modes. Below $0.2\,\Mp^2$, where the
++number of growing modes increases, and for $g_3 < 0$ we have not computed the modes.
+ 
+ \medskip
+ The zero crossings also tell us which hairy black holes can branch off when they
+@@ -4017,13 +4325,13 @@
+ are therefore unstable as well, with at least two growing modes.
+ 
+ \paragraph{Virtual black holes.} A black hole with a growing mode of rate
+-$\Omega \sim \kappa_h$ decays within a few light-crossing times. For a black hole of
+-ten solar masses, with $1/\kappa_h = 2r_h/c = 0.2\,$ms, this would be about a
+-millisecond. In a semiclassical picture such a black
++$\Omega \sim \kappa_h$ is perturbed away from its initial state with a linear
++e-folding time of about one light-crossing time. For a black hole of ten solar masses, with
++$1/\kappa_h = 2r_h/c = 0.2\,$ms, this would be a fraction of a millisecond. In a semiclassical picture such a black
+ hole is not a state but a saddle point of the dynamics, a configuration through
+ which the system can pass but in which it cannot stay. We call it a virtual
+ object. At the sample couplings every black hole of CCGG is virtual in this sense,
+-and for small black holes this holds for every $g_3$.
++and for small black holes this holds at every $g_3$ computed.
+ 
+ \paragraph{The black hole inside vacuum B.} For $\lambda < \lambda_c$ the stable state
+ is vacuum B, and a black hole has to be embedded in it, i.e.\ the region near its
+@@ -4136,8 +4444,10 @@
+ \item \emph{Instability.} Schwarzschild-de Sitter is unstable against radial
+   perturbations at the sample couplings for every computed horizon radius and
+   $\lambda$, with rates of order the surface gravity, and so are the hairy black
+-  holes, by continuity and by the direct computation at $\chi = -0.037\,\Mp$. Small black holes are unstable for every $g_3$, with rates
+-  proportional to the surface gravity and growth rates of at least $0.7\,\kappa_h$.
++  holes, by continuity and by the direct computation at $\chi = -0.037\,\Mp$. Small
++  black holes are unstable at every $g_3$ computed, $0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$,
++  with rates proportional to the surface gravity and growth rates of at least
++  $0.7\,\kappa_h$.
+ \end{enumerate}
+ %=====================================================================
+ \section{Which state is the vacuum?}
+@@ -4154,7 +4464,13 @@
+ the vacuum on its own grounds we keep it as a separate class. Minkowski spacetime has $R = 0$ and hence the constant momentum
+ $q = -g_1\bar R \neq 0$. The vacua A and B and the axial vacuum belong to the
+ class (iii). Fig.~\ref{fig:decay} places all these states in their classes and
+-shows how the unstable ones decay.
++shows how the unstable ones decay. The torsion-free vacua that are not Einstein
++spaces, the Einstein static universe and the radiation-like expansion
++(\ref{eq:lamrad}) at $\lambda = \lambda_0/2$ and the products of two-dimensional
++spaces at $\lambda_0/6$, exist only at these values of $\lambda$ and are not shown.
++Their stability has not been analysed. The classes thus organise the states that we
++have found, and they do not exclude further vacua outside the symmetric ans\"atze
++of Secs.~\ref{sec:cosmo} and \ref{sec:static}.
+ 
+ \begin{figure}[t]
+ \centering
+@@ -4200,7 +4516,7 @@
+ Sec.~\ref{sec:vacuumgeneric}, and their decays. The state of class (i), with
+ vanishing momenta, is the member of class (ii) at $\lambda = \lambda_0$ (dotted
+ line). Green, stable against all homogeneous perturbations in the range given,
+-but with a spin-1 ghost (Sec.~\ref{sec:ghosts}). Red, unstable for all
++but with ghosts in spin 1 and spin 2 (Sec.~\ref{sec:ghosts}). Red, unstable for all
+ couplings. Grey, not analysed. Arrows show the growing modes and where they lead.
+ The solid arrow is a computed nonlinear evolution (Fig.~\ref{fig:evolution}). The
+ dashed arrows follow from the linear instabilities, with end states that are
+@@ -4217,10 +4533,10 @@
+ $R = 0$, not $q = 0$. This argument concerns the Hamiltonian density at a point.
+ It does not take into account the dynamics, and the dynamics will overrule it.
+ 
+-\paragraph{The energy-momentum tensor of spacetime cannot decide.} The vierbein equation in the
++\paragraph{The metric energy-momentum tensor of spacetime cannot decide.} The vierbein equation in the
+ momentum form (\ref{eq:Vq}) is the zero-energy condition
+ $\Theta_k{}^\rho + T_k{}^\rho = 0$ \cite{Overview}. On every vacuum solution the
+-strain-energy tensor is therefore $\Theta_k{}^\rho =
++metric energy-momentum tensor is therefore $\Theta_k{}^\rho =
+ -\theta_{\mathrm{vac}}e_k{}^\rho$, on de Sitter spacetime, on the
+ Schwarzschild-de Sitter metrics and on the torsionful vacua alike. It takes the
+ same value on all candidates and cannot rank them. Off the solutions it is not
+@@ -4263,9 +4579,10 @@
+ defined at infinity should be bounded below. The first of these conditions is
+ what Sec.~\ref{sec:stability} tests for homogeneous perturbations. The second
+ fails. Sec.~\ref{sec:ghosts} showed that every state that passes the first test
+-carries an oscillating spin-1 mode of negative energy. The expansion damps this
+-mode, and in the homogeneous sector the stable states are stable also beyond the
+-linear level. An indefinite
++has kinetic terms of the wrong sign in spin 1 and spin 2, and that the spin-1
++multiplet concerned oscillates with negative energy except near $\lambda_c$. The
++expansion damps these modes, and in the homogeneous sector the stable states are
++stable also beyond the linear level. An indefinite
+ quadratic form of the kind found here is known to lead to ghost or tachyon modes
+ in quadratic Poincar\'e gauge theories unless the couplings are restricted
+ \cite{Sezgin1980,YoNester1999}. In CCGG, flat spacetime keeps at least one
+@@ -4354,8 +4671,10 @@
+ The curvature-squared coupling is thus a very large number, and the cosmological
+ constant problem reappears in a new form. Instead of a cosmological term
+ $10^{120}$ times smaller than the Planck scale, the theory needs a dimensionless
+-coupling $10^{120}$ times larger than one. The tuning of the vacuum energy of
+-matter is not removed. On B, $3H^2 = \Lambda_{\mathrm{obs}}$ requires
++coupling $10^{120}$ times larger than one. The self-accelerating solution of
++Ref.~\cite{NRR2017} makes the same trade, since its small effective cosmological
++constant requires a large hierarchy between the dimensionless couplings of its
++quadratic terms. The tuning of the vacuum energy of matter is not removed. On B, $3H^2 = \Lambda_{\mathrm{obs}}$ requires
+ $\lambda_c - \lambda = g_3(\Lambda_{\mathrm{obs}} - \lambda_c)/4\Mp^2$, so that
+ $\lambda = \lambda_0 + \theta_{\mathrm{vac}}/\Mp^2$ must itself be of the size of
+ $\Lambda_{\mathrm{obs}}$, as in General Relativity. For larger positive $\lambda$
+@@ -4365,11 +4684,19 @@
+ \paragraph{Consequences.} The bound (\ref{eq:g1lower}) changes the meaning of
+ the scales of this paper.
+ \begin{enumerate}
+-\item \emph{The natural length is the Hubble radius.} The unit of length
+-  $L = \sqrt{g_1}/\Mp$ of the scaling symmetry is then about $10^{26}\,$m, the
+-  size of the observable universe, and the masses of the torsion modes,
+-  $m \sim \Mp/\sqrt{g_1}$, are of the order of the present Hubble rate,
+-  $10^{-33}\,$eV. All numerical results of Secs.~\ref{sec:cosmo} and
++\item \emph{The natural length is at least of the order of the Hubble radius.} With
++  $\Lambda_{\mathrm{obs}} = 3\Omega_\Lambda H_0^2$ the bound (\ref{eq:g1lower}) reads
++  $L > R_H\sqrt{(4\Mp^2 + g_3)/(16\,\Omega_\Lambda\Mp^2)}$ for the unit of length
++  $L = \sqrt{g_1}/\Mp$ of the scaling symmetry, where $R_H = 1/H_0 \approx 10^{26}\,$m
++  is the Hubble radius. For $g_3 = \frac57\Mp^2$ this is $L > 0.66\,R_H$. This
++  lower bound is nearly reached in the window of torsion-free de
++  Sitter space, where $\lambda_c < \lambda < \lambda_{\mathrm{ax}}$ and
++  $\lambda_{\mathrm{ax}} < 4\lambda_c$, in the $q = 0$ state, where
++  $\lambda_0 = 8\lambda_c/(4 + g_3/\Mp^2)$, and on vacuum B close to $\lambda_c$. There,
++  for $g_3$ of order $\Mp^2$, $L$ is of the order of the Hubble radius. On B far below
++  $\lambda_c$, or for $g_3 \gg \Mp^2$, $L$ is larger. The masses of the torsion
++  modes, $m \sim \Mp/\sqrt{g_1}$, are thus at most of the order of the present Hubble
++  rate, $10^{-33}\,$eV. All numerical results of Secs.~\ref{sec:cosmo} and
+   \ref{sec:stability} were obtained at $g_1\lambda$ of order one, and by the
+   scaling symmetry they describe this physical regime directly. The relaxation of
+   the homogeneous states, which takes a few Planck times at $g_1 = 7/3$
+@@ -4378,19 +4705,22 @@
+ \item \emph{Every black hole is small.} A black hole of the mass of the Sun has
+   $r_h \approx 3\,$km, Sgr A$^*$ about $10^{10}\,$m and M87$^*$ about $2\times10^{13}\,$m.
+   All astrophysical black holes, and all black holes down to the Planck mass, have
+-  $r_h/L$ between $10^{-61}$ and $10^{-13}$. Their stability is therefore decided
++  $r_h/L$ below $10^{-13}$. Their stability is therefore decided
+   by the limit $r_h \ll L$ of Sec.~\ref{sec:hairy}. There, small Schwarzschild-de
+-  Sitter black holes are unstable for every $g_3$, with growth rates of at least
+-  $0.7\,\kappa_h$, i.e.\ within a millisecond for a stellar black hole. If CCGG is
++  Sitter black holes are unstable at every $g_3$ computed,
++  $0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$, with growth rates of at least
++  $0.7\,\kappa_h$, i.e.\ with linear e-folding times below a millisecond for a stellar black
++  hole. How long the linear growth lasts depends on the size of the initial
++  perturbation, and the end state is not known. If CCGG is
+   to describe the observed black holes, they must be other solutions, which are not
+   known.
+ \item \emph{The torsional dark energy.} If the universe is in vacuum B, the
+   observed dark energy is the torsional term $\Lambda_T$ of \eq{eq:LambdaT}
+   together with $\lambda$. For $g_3 > 4\Mp^2$ empty spacetime, $\lambda = \lambda_0$,
+   lies below $\lambda_c$ and its stable state is B. This makes vacuum B a
+-  candidate for the present state of the universe, with $g_1 \approx 10^{120}$ and
+-  $g_3 > 4\Mp^2$. Black holes do not select this range, since the
+-  Schwarzschild-de Sitter black holes are unstable for every $g_3$ (item 2).
++  candidate for the present state of the universe, with $g_1 \gtrsim 10^{120}$ and
++  $g_3 > 4\Mp^2$. Black holes do not select this range, since the small
++  Schwarzschild-de Sitter black holes are unstable at every $g_3$ computed (item 2).
+ \item \emph{The early universe.} Any epoch with a Hubble rate far above $H_0$, such
+   as inflation or the radiation era, has $\lambda \gg \lambda_{\mathrm{ax}}$ if it is
+   described by a de Sitter state. There the axial mass (\ref{eq:dSmasses}) is
+@@ -4522,7 +4852,7 @@
+ modification thus trades the tachyons of CCGG for ghosts. Flat spacetime becomes
+ linearly stable, but its energy is not bounded below.
+ 
+-% NEW 14 Dec 2026 (V11-T13), for the author's review
++% V12 (referee report on V11, comment M4): proposition, physical reason, comparison with Lin2019; proof in App. B
+ \paragraph{Ghosts for every torsion term.} The energies of Sec.~\ref{sec:ghosts}
+ are evaluated one coupling point at a time, and only for modes that have a rest
+ frame. The propagator gives the signs for all couplings at once, and it also
+@@ -4537,28 +4867,67 @@
+ $k^2 = m^2 < 0$ is a tachyon. A massless particle has no rest frame, and its pole
+ is found by expanding $W$ near $k^2 = 0$ at fixed light-like momentum. This is the
+ spin-projection method of \cite{Sezgin1980,Lin2019}. We evaluated $W$ in Maple for
+-the general term (\ref{eq:Lmod}) (script \texttt{code/mod/spin\_projection.mpl},
+-Appendix~\ref{app:checks}). It reproduces the six masses (\ref{eq:spectrummod}) and
+-the signs of the energies at the example point. For all couplings with
+-$g_1 \neq 0$ it gives three results. Firstly, the residues of $0^-$, $1b$ and $2a$
++the general term (\ref{eq:Lmod}) (scripts \texttt{code/mod/spin\_projection.mpl}
++and \texttt{code/mod/nogo\_spin2.mpl}, Appendix~\ref{app:checks}). It reproduces
++the six masses (\ref{eq:spectrummod}) and the signs of the energies at the example
++point. For all couplings with $g_1 \neq 0$ the residues of $0^-$, $1b$ and $2a$
+ have the sign of $g_1$, while for $g_1 > 0$ the modes $0^+$, $1a$ and $2b$ are
+-ghosts whenever their squared masses are positive. The ghosts of the example
+-point thus persist in the whole tachyon-free region. Secondly,
+-\eq{eq:spectrummod} gives $m^2_{2b} = 2\Mp^2 m^2_{2a}/g_{\mathrm t}$. For $g_1 > 0$
+-either $g_{\mathrm t} < 2\Mp^2$, and $2a$ is a tachyon, or $g_{\mathrm t} > 2\Mp^2$,
+-and $2b$ is a ghost of positive squared mass. For $g_1 < 0$ the mode $2a$ itself is
+-a ghost or a tachyon. Thirdly, on the line $g_{\mathrm t} = 2\Mp^2$ the masses of
+-$2a$, $2b$, $1a$ and $1b$ vanish. The light cone then carries, for all couplings,
+-a massless spin-2 ghost besides the graviton. In the spin-1 and spin-0 parts we
+-found, at six points of the line, poles of second order in $k^2$, which do not
+-describe particles, or a massless spin-1 ghost. Away from this line the only
+-massless particle is the graviton, with positive residue, in the spin-2 part for
+-all couplings and in the spin-1 and spin-0 parts at the five coupling points
+-tested. Hence, as long as
+-$R_{ij\mu\nu}R^{ij\mu\nu}$ is the only quadratic curvature term, no choice of
++ghosts whenever their squared masses are positive. The ghosts of the example point
++thus persist in the whole tachyon-free region. The spin-2 part alone settles the
++question for every torsion term.
++
++\begin{proposition}[No healthy flat spacetime]
++\label{prop:nogo}
++Let the action consist of the curvature-squared term
++$-\frac{g_1}{4}R_{ij\mu\nu}R^{ij\mu\nu}$ with $g_1 \neq 0$, the Einstein-Cartan term
++and the torsion term (\ref{eq:Lmod}) with arbitrary real $\alpha_1$, $\alpha_2$ and
++$\alpha_3$. Then the spin-2 sector of flat spacetime contains a ghost or a tachyon.
++For $g_{\mathrm t} \neq 2\Mp^2$ it is one of the massive multiplets $2a$ and $2b$,
++for $g_{\mathrm t} = 2\Mp^2$ a massless spin-2 ghost.
++\end{proposition}
++
++The reason is simple. The torsion contains no derivative of the connection, so
++the kinetic terms of the connection come from the curvature-squared term alone. In
++spin 2 the connection has a boost part and a rotation part, with the kinetic
++coefficients $-4g_1$ and $+4g_1$, the same as on de Sitter space (\ref{eq:kindS}),
++and for either sign of $g_1$ one of them has the wrong sign. The torsion term
++decides only, through $g_{\mathrm t}$, in which form this part appears. By
++\eq{eq:spectrummod}, $m^2_{2b} = 2\Mp^2m^2_{2a}/g_{\mathrm t}$. For $g_1 > 0$ either
++$g_{\mathrm t} < 2\Mp^2$, and $2a$ is a tachyon, or $g_{\mathrm t} > 2\Mp^2$, and $2b$
++is a ghost of positive squared mass. For $g_1 < 0$ the mode $2a$ itself is a ghost
++or a tachyon. On the line $g_{\mathrm t} = 2\Mp^2$ both masses vanish, and the
++part of the connection with the wrong sign becomes a massless spin-2 ghost beside
++the graviton. The proof in Appendix~\ref{app:checks} shows that every spin-2
++source is conserved, so that these signs are physical. It holds on all the special
++surfaces of the couplings, where masses vanish or diverge, where the canonical form
++of Sec.~\ref{sec:modweights} does not exist ($g_{\mathrm t}g_{\mathrm v}g_{\mathrm a} = 0$,
++since the Legendre transformation of a term $\frac12gx^2$ needs $g \neq 0$), or
++where further gauge symmetries appear in spin 1 and spin 0. The spin-2 sector
++depends only on $g_1$ and $g_{\mathrm t}$, contains no gauge direction for any of
++them, and changes its form only at $g_{\mathrm t} = 0$ and $2\Mp^2$, which are
++treated separately. The condition $g_1 \neq 0$ is needed. Without the
++curvature-squared term the connection has no kinetic term, and Einstein-Cartan
++theory and the teleparallel equivalent of General Relativity contain only the
++graviton.
++
++\medskip
++Lin, Hobson and Lasenby \cite{Lin2019} analysed the general parity-even
++Poincar\'e gauge theory with all curvature-squared and torsion-squared terms. In
++their notation our family has the curvature-squared couplings
++$r_1 = r_2 = 2r_3 = -g_1/2$ and $r_4 = r_5 = 0$ (Appendix~\ref{app:checks}). Their
++masses of the generic case, evaluated on our family, are the masses
++(\ref{eq:spectrummod}), their conditions for the absence of ghosts and tachyons
++give our residue signs, and these conditions cannot be met together. The proposition extends this to the special
++cases of the family. Away from the line $g_{\mathrm t} = 2\Mp^2$ the only massless
++particle is the graviton, with positive residue, in the spin-2 part for all
++couplings and in the spin-1 and spin-0 parts at the five coupling points tested.
++On the line we found, at six points, poles of second order in $k^2$ in spin 1 and
++spin 0, which do not describe particles, or a massless spin-1 ghost. Hence, as long
++as $R_{ij\mu\nu}R^{ij\mu\nu}$ is the only curvature-squared term, no choice of
+ $\alpha_1$, $\alpha_2$, $\alpha_3$ makes flat spacetime free of both ghosts and
+ tachyons. Poincar\'e gauge theories without ghosts and tachyons exist
+-\cite{Lin2019}, but they need further curvature-squared terms.
++\cite{Lin2019}, but they need further curvature-squared terms, which change the
++kinetic terms of the spin parts of the connection separately.
+ 
+ \paragraph{CCGG plus the teleparallel term.} The teleparallel term alone does not
+ remove the tachyons, but added to the torsion term of CCGG it does. For
+@@ -4756,8 +5125,23 @@
+ back $A_H/4G$. A
+ curvature-squared term makes the derivative depend on the curvature at the
+ horizon and adds a correction to the area law. In CCGG the curvature is that of
+-the independent connection, and the construction applies to the connection in
+-the same way. For the reduced Lagrangian of the static ansatz the result is
++the independent connection, and the vierbein and the connection are independent
++fields. Jacobson and Mohd \cite{JacobsonMohd2015} carried out Wald's construction
++for this case, for Lagrangians built from the vierbein and the curvature. A time
++translation also moves the vierbein, and a vierbein that is regular at the
++horizon stays unchanged only if the translation is combined with a local Lorentz
++transformation. On the bifurcation surface, where the future and the past
++horizon meet, this is a boost with the rate $\kappa_h$. The entropy is the Noether
++charge of the combined symmetry, and it is given by \eq{eq:Waldgeneral} with the
++curvature of the connection. Their analysis does not include a torsion term. Such a
++term contains the vierbein with one derivative, $S^i{}_{\mu\nu}$, and its part of
++the Noether charge is $\partial\mathcal{L}/\partial S^i{}_{\mu\nu}$ times the change
++of the vierbein along the time translation, which is proportional to
++$\xi^\mu e^i{}_\mu$, the vierbein contracted with the Killing vector $\xi$ of the
++translation. On the bifurcation surface $\xi$ vanishes, and so does this part. The
++torsion term therefore leaves \eq{eq:Waldgeneral} unchanged. We have not written
++out this extension in full, and we test it numerically below. For the reduced
++Lagrangian of the static ansatz the result is
+ \begin{equation}
+   S_{\mathrm W} = \frac{A_H}{4G}\left(1 - \frac{2g_1}{\Mp^2}\,R^{01}{}_{01}(r_h)\right) ,
+   \qquad A_H = 4\pi r_h^2 ,
+@@ -4771,15 +5155,36 @@
+ it makes the entropy negative for $r_h < \sqrt{2g_1}/\Mp$. Only differences of
+ entropy enter the first law and the comparison of black holes. Along the hairy
+ branch the first law $\mathrm{d}M = T_H\,\mathrm{d}S_{\mathrm W}$ holds to within
+-a few per cent, the numerical error of the differences, and to one per cent far
+-from the mass maximum, where both sides vanish, while $T_H\,\mathrm{d}(A_H/4G)$
+-differs from $\mathrm{d}M$ by factors of ten to a hundred. The hairy black holes
+-thus obey the first law with the Wald entropy and not with the area. Integrating
+-$\mathrm{d}S_{\mathrm W} = \mathrm{d}M/T_H$ along the branch from the bifurcation
+-point gives the entropy of a hairy black hole relative to Schwarzschild of the
+-same mass (Fig.~\ref{fig:modstab}d). It is lower by up to $3.2\times10^{-3}$, out
+-of $|S_{\mathrm W}| \approx 107$, except on the short segment
+-$\chi_f < \chi < 0$, where it is higher by about $2\times10^{-6}$.
++a few per cent, while $T_H\,\mathrm{d}(A_H/4G)$ differs from $\mathrm{d}M$ by
++factors of ten to a hundred. The remaining deviation changes when the far field
++from which $M$ is read off is fitted over a different range of $r$, so that it is
++an error of $M$ and not of the entropy. The hairy black holes thus obey the first
++law with the Wald entropy and not with the area. Since $M$ and $T_H$ are computed
++without \eq{eq:Wald}, this is also a test of the entropy formula, including the
++statement that the torsion term does not contribute.
++
++\medskip
++The entropy of a hairy black hole relative to Schwarzschild of the same mass is a
++small difference of two numbers of size $|S_{\mathrm W}| \approx 107$. Taken
++directly from \eq{eq:Wald} it is not resolved, since the error of $M$ enters it
++through the Schwarzschild entropy. It follows more accurately from the first law
++itself. Integrating $\mathrm{d}S = \mathrm{d}M/T_H$ along the branch from the
++bifurcation point, where the two entropies agree, gives the difference at equal
++mass (Fig.~\ref{fig:modstab}d). The hairy black hole has the lower entropy, by up
++to $3.2\times10^{-3}$, except on the short segment $\chi_f < \chi < 0$ between the
++bifurcation point and the mass maximum. On this segment it is cooler than
++Schwarzschild of the same mass, $T_H/T_S - 1 \approx -10^{-4}$, while its mass
++grows. By $\mathrm{d}S = \mathrm{d}M/T_H$ its entropy then grows faster than that
++of Schwarzschild, and it ends higher, by about $2\times10^{-6}$. Beyond the maximum
++the mass decreases, and the difference changes sign. This is the cusp that the
++entropy forms at a maximum of the mass along a branch, and its sign is fixed by
++the signs of $T_H - T_S$ and $\mathrm{d}M$. To estimate the errors we repeated the
++integration with four fits of the far field and three interpolations along the
++branch (script \texttt{code/bhm/entropy\_error\_check.py}). The sign of the
++difference is the same in all twelve variants at every point. Its size changes by
++about $\pm6$ per cent far from the bifurcation point and by about $\pm35$ per cent
++on the segment, and next to the bifurcation point on the side $\chi > 0$, where it
++is below $10^{-6}$, only its sign is resolved.
+ 
+ \paragraph{Radial stability.} We use the method of Sec.~\ref{sec:hairy}, with the
+ outgoing condition at the cosmological horizon replaced by decay at large $r$.
+@@ -4818,6 +5223,23 @@
+ black holes smaller than about the Compton wavelength of the massive field.
+ 
+ \medskip
++Torsion bigravity, the theory of Nikiforova, Randjbar-Daemi and Rubakov
++(Sec.~\ref{sec:AB}), whose only massive particle is a spin-2 field carried by the
++torsion, gives a comparable picture for large black holes. There Schwarzschild is a
++black hole for all couplings, it is linearly stable against perturbations of every
++multipole order as long as the range of the massive field is shorter than about the
++horizon radius, and it admits no infinitesimal torsion hair
++\cite{NikiforovaDamour2020,Nikiforova2021,Nikiforova2022}. For smaller black holes
++the perturbation equations of that theory become singular, and this range was not
++analysed. In the modified theory, with six massive multiplets, Schwarzschild is
++likewise free of growing modes above $M_*$, where the ranges of all multiplets are
++shorter than the horizon radius (the longest range is $1/m_{2b} = 2.45\,\sqrt{g_1}/\Mp$,
++against $r_* = 3.31\,\sqrt{g_1}/\Mp$). The growing modes below $M_*$ and the branch of
++hairy black holes, which leaves Schwarzschild at a static zero mode at
++$r_b = 0.80\,\sqrt{g_1}/\Mp$, lie in the range of small black holes that the analysis
++of torsion bigravity leaves open.
++
++\medskip
+ A growing mode could also oscillate, with a complex $\Omega$ whose real part is the
+ growth rate and whose imaginary part is the frequency. We searched for such modes with
+ an exact condition at infinity, which App.~\ref{app:numerics} explains. Three of the
+@@ -4832,12 +5254,16 @@
+ mass $0.408\,\Mp$ of $2b$. As for the hydrogen atom, ever more weakly bound states
+ accumulate at each mass, with decay rates that tend to zero. Those very close to a
+ mass are not resolved by our search, but all the resolved ones decay.
+-Schwarzschild is therefore stable against radial
+-perturbations only above
++Schwarzschild therefore has growing radial modes below the mass
+ \begin{equation}
+   M_* = 4\pi\Mp^2 r_* = 41.5\,\Mp = 4.11\,M_b .
+   \label{eq:Mstar}
+ \end{equation}
++and above it we found none, neither real ones, which we followed at all radii, nor
++oscillating ones, which we searched for at three radii. A proof of stability above
++$M_*$ would need a count of all modes in the region of the complex plane that our
++search leaves out, near the masses of the torsion modes. In this sense $M_*$ marks
++the end of the instabilities that we have found.
+ On the hairy branch family 2 continues with almost unchanged rate,
+ $\Omega = 0.427$ to $0.448\,\Mp$, at every computed point. Family 1 has no growing
+ mode with $\Omega > 5\times10^{-4}\,\Mp$ at any computed point, and near the
+@@ -4853,8 +5279,10 @@
+ $\Omega = 2\times10^{-5}\,\Mp$, at the limit of our resolution.
+ 
+ The entropy does not predict these results. A hairy black hole with $\chi > 0$ has
+-fewer growing modes than Schwarzschild of the same mass and a lower Wald entropy,
+-and on the segment $\chi_f < \chi < 0$ it is the other way round. The familiar rule
++fewer growing modes than Schwarzschild of the same mass, although its entropy is
++lower. On the segment $\chi_f < \chi < 0$ both relations are reversed, with an
++entropy difference whose size is uncertain but whose sign is fixed by the cusp
++described above. The familiar rule
+ that the equilibrium of higher entropy at given mass is the more stable one rests
+ on a positive canonical energy of the perturbations \cite{HollandsWald2013}, the
+ conserved energy that the field equations assign to a linear perturbation. With
+@@ -4865,8 +5293,8 @@
+ every property computed here depends on one parameter, the mass in units of
+ $M_b$. The black holes fall into three classes.
+ \begin{enumerate}
+-\item $M > M_* = 4.11\,M_b$. Only Schwarzschild is known, and it is stable against
+-  radial perturbations. These are the ordinary black holes of the theory.
++\item $M > M_* = 4.11\,M_b$. Only Schwarzschild is known, and it has no growing
++  radial mode in our search. These are the ordinary black holes of the theory.
+ \item $M_b < M < M_*$. Schwarzschild has one growing mode, from family 2. Near
+   $M_b$ it coexists with hairy black holes, which have one growing mode on the
+   outer part of the branch and two on the segment $\chi_f < \chi < 0$.
+@@ -4874,8 +5302,8 @@
+   $\chi > 0$ and with $\chi < \chi_f$ have one, from family 2.
+ \end{enumerate}
+ All black holes lighter than $41.5\,\Mp$ are thus unstable. Their growth rates are
+-of order $1/L$, so that they decay within a few times $L/c$, i.e.\ within a few Planck
+-times at the example point, $g_1 = 1$. As in
++of order $1/L$, i.e.\ their perturbations grow with linear e-folding times of a few $L/c$,
++a few Planck times at the example point, $g_1 = 1$. As in
+ Sec.~\ref{sec:hairy} they are virtual objects, saddle points of the dynamics rather than
+ states. The hairy black holes with a single growing mode are the closest analogue
+ of a critical bubble in a first-order transition. One direction leads down to a
+@@ -4929,8 +5357,9 @@
+ and open squares for $\chi > 0$. The black square is the bifurcation from
+ Schwarzschild, the triangle the mass maximum. Schwarzschild of the same mass lies
+ on the horizontal line. (b) Horizon radius and photon sphere. (c) Hawking
+-temperature. (d) Wald entropy (\ref{eq:Wald}) relative to Schwarzschild of the
+-same mass, from the integrated first law. (e) Boost contortion at the horizon and
++temperature. (d) Entropy relative to Schwarzschild of the same mass, from the
++integrated first law $\mathrm{d}S = \mathrm{d}M/T_H$, which the Wald entropy
++(\ref{eq:Wald}) satisfies. (e) Boost contortion at the horizon and
+ total boost $\eta_\infty$ across the aura. (f) Profile of the aura, the boost
+ contortion normalised to its horizon value, for three values of $\chi$.}
+ \label{fig:modstab}
+@@ -5071,8 +5500,9 @@
+ examined above $M_* = 4\pi\Mp^2 r_* = 24.3\,\sqrt{g_1}\,\Mp$ (T3) and
+ $54.2\,\sqrt{g_1}\,\Mp$ (T57), against $41.5\,\sqrt{g_1}\,\Mp$ at the example point. The
+ lightest observed black holes have a few solar masses, $M_\odot \approx 4.6\times10^{38}\,\Mp$.
+-They are free of these instabilities if $M_* \lesssim 3\,M_\odot$, i.e.\ for
+-$g_1 \lesssim 3\times10^{75}$ (T3) and $7\times10^{74}$ (T57).
++If they are Schwarzschild black holes, they are free of these instabilities if
++$M_* \lesssim 3\,M_\odot$, i.e.\ for $g_1 \lesssim 3\times10^{75}$ (T3) and
++$7\times10^{74}$ (T57).
+ 
+ \medskip
+ CCGG plus the teleparallel term behaves like the example point in every respect
+@@ -5118,7 +5548,7 @@
+ torsional dark energy & $\Lambda_T > 0$ where B is stable & $\Lambda_T > 0$ where B is stable \\
+ static torsion core & none near de Sitter in the window & not found in the even sector \\
+ black holes with torsion hair & branch off SdS at $\lambda_b(r_h)$, background unstable for $r_h > 0.16\,L$; inside vacuum B at $g_3 = 10\,\Mp^2$ & branch off at $r_b(\lambda)$ in stable flat and de Sitter space \\
+-radial stability of black holes & at the sample couplings all computed SdS unstable, $\Omega \approx 0.9\kappa_h$ and $1.9\kappa_h$, hairy ones too; small holes unstable for every $g_3$, rates $\ge 0.7\,\kappa_h$; inside vacuum B unstable ($g_3 = 10\,\Mp^2$) & Schwarzschild stable for $M > 41.5\,\sqrt{g_1}\,\Mp$, all lighter and all hairy ones unstable \\
++radial stability of black holes & at the sample couplings all computed SdS unstable, $\Omega \approx 0.9\kappa_h$ and $1.9\kappa_h$, hairy ones too; small holes unstable for $0.2 \le g_3/\Mp^2 \le 10^3$, rates $\ge 0.7\,\kappa_h$; inside vacuum B unstable ($g_3 = 10\,\Mp^2$) & Schwarzschild without growing radial mode found for $M > 41.5\,\sqrt{g_1}\,\Mp$, all lighter and all hairy ones unstable \\
+ \bottomrule
+ \end{tabular}
+ \caption{Comparison of CCGG and the modified theory with the term $\alpha_3v_\mu v^\mu$.
+@@ -5327,8 +5757,11 @@
+ \cite{Psaltis2020,Kocherlakota2021}. Along the branch, $\delta$ runs from $-0.065$
+ at $\chi = -0.256\,\Mp$ to $+0.031$ at $\chi = 0.080\,\Mp$ (Fig.~\ref{fig:rz}b). It
+ follows the photon sphere, $\delta \approx r_{\mathrm{ph}}/3M - 1$. All computed
+-hairy black holes lie within one standard deviation of both bounds for Sgr A$^*$.
+-The size of the shadow alone could therefore not exclude this hair, if black
++hairy black holes lie within one standard deviation of the bound obtained with the
++Keck mass, $-0.14 \le \delta \le 0.05$. The bound obtained with the VLTI mass,
++$-0.17 \le \delta \le 0.01$, admits the branch except its end with $\chi > 0$, where
++$0.01 < \delta \le 0.031$. That part lies outside one standard deviation but within
++two. The size of the shadow alone could therefore not exclude this hair, if black
+ holes of astrophysical mass carried it. The hair of CCGG changes the metric by
+ less than $2\times10^{-3}$ (Sec.~\ref{sec:hairy}) and its shadow by a similar
+ amount, far below the present accuracy.
+@@ -5337,8 +5770,9 @@
+ geometry, not the field equations, and therefore says nothing about stability
+ \cite{MaRezzolla2024}. The black holes of Table~\ref{tab:rz} are all lighter than
+ $M_* = 4.11\,M_b$ and have growing modes (Sec.~\ref{sec:modbh}). A black hole
+-with $\delta = +0.03$ passes the shadow test, but in the theory that produces it
+-it decays on the time scale of its light-crossing time. The theory adds the
++with $\delta = +0.03$ passes the shadow test at the level of two standard
++deviations, but in the theory that produces it its perturbations grow with a linear
++e-folding time of the order of its light-crossing time. The theory adds the
+ dynamical information that the parametrised metric cannot provide.
+ 
+ \subsection{Black holes of astrophysical mass}
+@@ -5359,17 +5793,20 @@
+   Hairy black holes would then exist only in the narrow mass window
+   $0.989\,M_b < M < 1.0006\,M_b$. Moreover, every black hole lighter than
+   $M_* \approx 1.6\times10^7\,M_\odot$, the hairy ones included, would have growing
+-  modes with rates of the order of the surface gravity, i.e.\ e-folding times of
++  modes with rates of the order of the surface gravity, i.e.\ linear e-folding times of
+   about a minute for Sgr A$^*$ and below a millisecond for stellar black holes. Hair at
+   an astrophysical mass and the stability of the observed black holes thus exclude
+   each other.
+ \item \emph{Stable stellar black holes.} The lightest black holes observed have
+-  masses of a few $M_\odot$. They are radially stable only if
+-  $M_* \lesssim 3\,M_\odot$, i.e.\ for
++  masses of a few $M_\odot$. If they are Schwarzschild black holes, they are free
++  of the growing modes of Sec.~\ref{sec:modbh} only if $M_* \lesssim 3\,M_\odot$,
++  i.e.\ for
+   \begin{equation}
+     g_1 \lesssim 10^{75} .
+     \label{eq:g1bound}
+   \end{equation}
++  This bound holds at the example couplings, where $M_*$ was computed, and it
++  rests on the absence of growing modes above $M_*$ in our search.
+   Then all observed black holes are heavier than $M_*$ and are described by
+   Schwarzschild, or by Kerr if they rotate, and no member of the computed hairy
+   branch has their mass. If $g_1$ lies well below the bound, the masses of
+@@ -5385,15 +5822,17 @@
+ to look for deviations.
+ 
+ \paragraph{CCGG.} In CCGG the black holes live in de Sitter space, and the hair is
+-too weak to be seen. The relevant question is stability. The observed
+-cosmological constant requires $g_1 \gtrsim 10^{120}$ in every stable state of CCGG
+-(Sec.~\ref{sec:observed}), so that the length $\sqrt{g_1}/\Mp$ is the Hubble radius
+-and every astrophysical black hole is small compared with it. For such black holes
+-the growing modes found in Sec.~\ref{sec:hairy} have rates of at least
+-$0.7\,\kappa_h$, and they exist for every torsion coupling, as real rates below
+-$g_3 = 2.93\,\Mp^2$ and as a complex pair above. Every astrophysical black hole of
+-Schwarzschild-de Sitter type would therefore decay within a few light-crossing
+-times, a millisecond for a stellar black hole, in contradiction with observation, and
++too weak to be seen. The relevant question is stability. If the present
++universe is close to a stable state of CCGG, the observed cosmological constant
++requires $g_1 \gtrsim 10^{120}$ (Sec.~\ref{sec:observed}), so that the length $\sqrt{g_1}/\Mp$ is at least of the
++order of the Hubble radius and every astrophysical black hole is small compared with
++it. For such black holes the growing modes found in Sec.~\ref{sec:hairy} have rates
++of at least $0.7\,\kappa_h$, and they exist at every torsion coupling computed,
++$0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$, as real rates below $g_3 = 2.93\,\Mp^2$ and as
++a complex pair above. In every astrophysical black hole of Schwarzschild-de Sitter
++type a perturbation would therefore grow with a linear e-folding time of at most
++$1/0.7\kappa_h \approx 1.4$ light-crossing times, below a millisecond for a stellar
++black hole, in contradiction with observation, and
+ so would the hairy black holes close to it and the black holes inside vacuum B found
+ at $g_3 = 10\,\Mp^2$. If
+ CCGG is to describe the observed black holes, they must be other solutions, which
+@@ -5418,15 +5857,31 @@
+   form for all couplings. Plane-wave perturbations of the vierbein and the
+   connection, of all helicities, were integrated with their
+   exact time dependence on two torsion-free de Sitter spaces and three vacua B at
+-  the sample couplings, and none grows (Sec.~\ref{sec:late}). Since every linear
+-  perturbation of a homogeneous background is a superposition of plane waves, this
+-  settles the linear stability at these points. At other couplings it rests on the
+-  plausibility argument of Sec.~\ref{sec:late}.
++  the sample couplings (Sec.~\ref{sec:late}). Measured with weights that count each
++  component as it enters the energy of a short wave, no initial perturbation grows
++  by more than a factor three, for initial wavenumbers from $100H$ to $10^4H$, and up to
++  $p = 10^6H$ the high-frequency structure is that of a strongly hyperbolic system in
++  these variables. Since every linear perturbation of a homogeneous background is a
++  superposition of plane waves, this supports linear stability at these points. A
++  bound uniform in the wavenumber and the strong hyperbolicity behind it still need a
++  proof, since we have checked the high-frequency structure only numerically, with
++  the exact coefficients. At other couplings the linear
++  stability at finite wavelength rests on the plausibility argument of
++  Sec.~\ref{sec:late}. That the number of degrees of freedom does not change from one
++  background to another follows from the structure of the action, and causal
++  propagation was checked on these backgrounds only. A full analysis of constraints
++  and characteristics on arbitrary backgrounds, the Velo-Zwanziger problem of CCGG,
++  remains to be done.
+ \item \emph{Ghosts.} The kinetic term of the connection is indefinite
+-  (Sec.~\ref{sec:vacuumgeneric}). Every linearly stable state of CCGG carries an
+-  oscillating spin-1 mode of negative energy (Sec.~\ref{sec:ghosts}), and in the
+-  modified theory three multiplets of flat spacetime are ghosts. In the homogeneous
+-  sector the expansion damps the ghost, and the full nonlinear equations return to
++  (Sec.~\ref{sec:vacuumgeneric}). On every de Sitter state of CCGG with
++  $g_1, g_3 > 0$ the kinetic matrix of the homogeneous perturbations keeps negative
++  directions in spin 1 and spin 2 after the constraints are solved (in spin 1 apart from
++  isolated backgrounds where the multiplier block is singular, which were not treated
++  directly), and where the
++  spin-1 multiplet concerned oscillates its energy is negative
++  (Sec.~\ref{sec:ghosts}). In the modified theory three multiplets of flat spacetime
++  are ghosts. In the homogeneous
++  sector the expansion damps the ghosts, and the full nonlinear equations return to
+   the stable states after perturbations of moderate size. For perturbations of
+   short wavelength, where the damping is weak, and for flat spacetime of the
+   modified theory, where there is none, the nonlinear question is open. So is the
+@@ -5434,11 +5889,11 @@
+   quanta, a process that lies outside the semiclassical framework of this paper.
+   With $R_{ij\mu\nu}R^{ij\mu\nu}$ as the only quadratic curvature term, no
+   quadratic torsion term makes flat spacetime free of both ghosts and tachyons
+-  (Sec.~\ref{sec:modflat}). Whether further curvature-squared terms, which can do
+-  so in flat spacetime \cite{Lin2019}, also remove the ghost of the stable
++  (Proposition~\ref{prop:nogo}). Whether further curvature-squared terms, which can
++  do so in flat spacetime \cite{Lin2019}, also remove the ghosts of the stable
+   de Sitter states requires an analysis that we have not done.
+ \item \emph{Couplings.} By the scaling symmetry (\ref{eq:scaling}) the
+-  classical results depend only on $g_3/\Mp^2$ and $g_1\lambda$. The homogeneous
++  classical results depend only on $g_3/\Mp^2$ and $g_1\lambda/\Mp^2$. The homogeneous
+   spectrum is known in closed form for all couplings, and the stable states are
+   charted for all signs of $g_1$ and $g_3$ (Fig.~\ref{fig:chartall}). Torsion-free
+   anti-de Sitter space, $\lambda < 0$ without torsion, needs a different slicing and
+@@ -5477,6 +5932,10 @@
+   should start a second branch of hairy black holes, which has not been computed.
+   The nonlinear evolution of the unstable black holes, which describes their decay
+   and the growth of bubbles of one vacuum inside another, has not been addressed.
++  The Wald entropy of the hairy black holes rests on an extension of the
++  first-order Noether charge of Jacobson and Mohd \cite{JacobsonMohd2015} to the torsion term, which we
++  have argued for and tested through the first law (Sec.~\ref{sec:wald}), but not
++  written out in full.
+ \item \emph{Rotation and observations.} The comparison with the Event Horizon
+   Telescope in Sec.~\ref{sec:rz} uses non-rotating black holes and the size of
+   the shadow only. Rotating hairy black holes, their description in the KRZ
+@@ -5490,9 +5949,14 @@
+   $\lambda_{\mathrm{ax}}$ if it is treated as a de Sitter state, and there the axial
+   torsion grows like the scale factor. How matter changes this, and whether the
+   growth is physical, is open.
+-\item \emph{Literature.} We have not checked to what extent the torsionful de
+-  Sitter vacua and the classification of Sec.~\ref{sec:notorsion} are contained
+-  in the literature on quadratic Poincar\'e gauge theories. The values and signs
++\item \emph{Literature.} We compared the results with the closest earlier work, the
++  self-accelerating torsionful de Sitter solution and the black holes of the theory
++  of Nikiforova, Randjbar-Daemi, Rubakov and Damour (Secs.~\ref{sec:AB},
++  \ref{sec:late}, \ref{sec:observed} and \ref{sec:modbh}). Why vacuum B is free of
++  the gradient instability of that solution, and whether its absence persists when
++  axial torsion or Ricci-type curvature-squared terms are added, has not been
++  examined. A systematic comparison with the cosmological solutions of general
++  quadratic Poincar\'e gauge theories remains to be done, and the values and signs
+   of $g_1$ and $g_3$ used in the CCGG cosmology
+   \cite{vandeVenn2023,Kirsch2023,Benisty2021} have to be compared with the
+   conditions of Sec.~\ref{sec:stability}.
+@@ -5504,10 +5968,10 @@
+ 
+ We have asked which state of empty spacetime is the vacuum of CCGG, treating the
+ geometry classically and the vacuum energy of matter as a shift of the
+-cosmological term. The field equations admit three classes of vacua, the state of
+-vanishing momenta, torsion-free Einstein spaces and torsionful states, and the
+-energy-momentum tensor of spacetime takes the same value on all of them. The vacuum
+-must therefore be identified by its stability. Torsion-free vacua that are not
++cosmological term. The vacua we found fall into three overlapping classes, the
++state of vanishing momenta, the torsion-free Einstein spaces and the torsionful
++states. The metric energy-momentum tensor of spacetime takes the same value on all
++of them, so that the vacuum must be identified by its stability. Torsion-free vacua that are not
+ Einstein spaces exist only at special values of the cosmological term.
+ 
+ \medskip
+@@ -5537,32 +6001,39 @@
+ multiplet moves the boundaries, and for $g_3 < \Mp^2/2$ a narrow interval around
+ $\lambda_c$ has no stable state at all. The state of vanishing momenta, proposed in
+ earlier work as the ground state, is stable in the window $\Mp^2 < g_3 < 4\Mp^2$.
+-Each stable state carries an oscillating spin-1 ghost. The expansion damps it, and
++On each stable state the kinetic term of the perturbations has negative directions
++in spin 1 and spin 2, which the constraints do not remove. These are ghosts. The
++spin-1 ghost oscillates with negative energy except near $\lambda_c$, where it is
++overdamped. The expansion damps the ghosts, and
+ the full nonlinear homogeneous equations return to the stable states after
+ perturbations that change the Hubble rate or the torsion by amounts comparable to
+ their own values. Plane waves, integrated with their exact time dependence on
+-vacuum B and on torsion-free de Sitter space, do not grow at any wavelength at the
+-couplings computed, so that these states are linearly stable at all wavelengths
+-there. Whether ghosts of short wavelength remain harmless when they interact
+-nonlinearly is open.
++vacuum B and on torsion-free de Sitter space, stay bounded at the couplings
++computed. Once each component is weighted as it enters the energy of the wave, no
++initial perturbation grew by more than a factor three at the wavenumbers computed, and
++all decay after they leave the Hubble radius. A uniform bound still needs a proof. Whether ghosts of short wavelength
++remain harmless when they interact nonlinearly is open.
+ 
+ \medskip
+ By a scaling symmetry the classical results depend only on $g_3/\Mp^2$ and
+-$g_1\lambda$, and $L = \sqrt{g_1}/\Mp$ is the unit of length and time. All processes we
++$g_1\lambda/\Mp^2$, and $L = \sqrt{g_1}/\Mp$ is the unit of length and time. All processes we
+ computed take a few such units. The decay of flat spacetime into vacuum B, for
+ example, is complete after a few Hubble times of B. This is a few Planck times
+ for $g_1$ of order one, but the observed cosmological constant fixes the scale
+ differently. In every stable state of CCGG the Hubble rate exceeds
+-$\sqrt{\lambda_c/3}$, which requires $g_1 \gtrsim 10^{120}$. The unit of length is then
+-the Hubble radius, the torsion modes have masses of the order of the present
+-Hubble rate, and the homogeneous dynamics unfolds over cosmological times. The
++$\sqrt{\lambda_c/3}$. If the present universe is close to such a state, this
++requires $g_1 \gtrsim 10^{120}$. The unit of length is then at least of the order of
++the Hubble radius, and of that order in the window of de Sitter space, in the $q = 0$
++state and on B near $\lambda_c$. The torsion modes have masses at most of the order of
++the present Hubble rate, and the homogeneous dynamics unfolds over cosmological
++times. The
+ cosmological constant problem is not solved by this, it is moved into the large
+ coupling $g_1$, and the vacuum energy of matter must still be tuned.
+ 
+ \medskip
+ In the static setting, the torsion-free solutions are exactly the
+ Schwarzschild-de Sitter metrics, and the vacua A and B reappear in static
+-coordinates. Vector torsion alone cannot give vacuum B a mass. Black holes with
++coordinates. In the static ansatz, vector torsion alone cannot give vacuum B a mass. Black holes with
+ torsion hair branch off Schwarzschild-de Sitter. Their hair sits at the horizon
+ and barely changes the metric, and small ones coexist with Schwarzschild-de
+ Sitter where de Sitter space is stable, so that black holes are not unique in
+@@ -5573,18 +6044,22 @@
+ black hole computed is unstable. The growth rates are of the order of the surface
+ gravity $\kappa_h$, the acceleration that holds an observer at rest near the horizon,
+ which for Schwarzschild is $c^2/2r_h$. Divided into $c$ it gives $2r_h/c$, the time
+-light needs to cross the black hole, so that a perturbation grows within a few such
+-light-crossing times. With $g_1 \gtrsim 10^{120}$ every astrophysical black hole is
++light needs to cross the black hole, so that the linear e-folding time of a
++perturbation is of the order of one light-crossing time. How long this
++linear growth lasts depends on the initial size of the perturbation, and the
++nonlinear end state is not known. With $g_1 \gtrsim 10^{120}$ every astrophysical black hole is
+ small compared with $L$. Near the horizon of such a black hole the curvature-squared
+ term freezes all perturbations except a boost of the connection, a rescaling of the
+ vierbein and one further direction. Along these the Einstein and the torsion term
+ act, with the horizon radius as the only length, and the growth rates are fixed
+ multiples of $\kappa_h$. We found such growing modes, with rates of at least
+-$0.7\,\kappa_h$, for every $g_3$ computed, real ones below $2.93\,\Mp^2$ and above it
++$0.7\,\kappa_h$, for every $g_3$ computed, $0.2\,\Mp^2 \le g_3 \le 10^3\,\Mp^2$,
++real ones below $2.93\,\Mp^2$ and above it
+ a complex pair, a perturbation that grows while it oscillates. At $g_3 = 2\Mp^2$ every Schwarzschild-de Sitter black hole has an
+ exact static torsion mode, and for small black holes such modes recur at the
+ couplings $4\Mp^2/((n + 2)^2 - 2)$, where further real modes begin to grow. The black
+-holes inside vacuum B inherit the complex growing mode of the small Schwarzschild
++holes inside vacuum B, whose radial modes we computed directly along the branch for
++two horizon radii, carry the complex growing mode of the small Schwarzschild
+ black hole, which the hair makes grow faster. The observed black holes can therefore not be the
+ Schwarzschild-de Sitter black holes of CCGG, nor the hairy ones close to them, nor,
+ at $g_3 = 10\,\Mp^2$, the black holes inside vacuum B.
+@@ -5595,9 +6070,11 @@
+ A modified torsion term can make flat spacetime free of tachyons, but it leaves
+ ghosts, and it reverses the order of the stable states along the cosmological
+ term. The ghosts cannot be avoided as long as $R_{ij\mu\nu}R^{ij\mu\nu}$ is the only
+-curvature-squared term. The propagator of flat spacetime shows that for every
+-quadratic torsion term the two spin-2 torsion multiplets contain a ghost or a
+-tachyon. The teleparallel torsion scalar alone does not remove the tachyons, but CCGG
++curvature-squared term. For every quadratic torsion term the spin-2 sector of flat
++spacetime contains a ghost or a tachyon (Proposition~\ref{prop:nogo}). The reason is
++that the torsion contains no derivative of the connection. The curvature-squared
++term alone gives the connection its kinetic terms, and in spin 2 these have
++opposite signs for the boost and the rotation part. The teleparallel torsion scalar alone does not remove the tachyons, but CCGG
+ plus this scalar is free of them for every positive torsion coupling, in a window of its coefficient,
+ \eq{eq:CCGGtele}. At two points of that window we find the picture of the modified theory
+ (Sec.~\ref{sec:ccggtele}). De Sitter space is stable for $0 \le \lambda < \lambda_c$, the multiplets
+@@ -5608,9 +6085,9 @@
+ and their hair changes the horizon and the photon sphere at the per cent level.
+ Their properties depend on the single parameter $M/M_b$, where
+ $M_b = 10.1\,\sqrt{g_1}\,\Mp$ is the mass at which the hair appears. Schwarzschild
+-is stable against radial perturbations only above
+-$M_* = 4.11\,M_b = 41.5\,\sqrt{g_1}\,\Mp$. Lighter black holes, bald or hairy, have
+-one or two growing modes. The hairy ones obey the first law with the Wald entropy
++has growing radial modes below $M_* = 4.11\,M_b = 41.5\,\sqrt{g_1}\,\Mp$, and above it
++we found none, real ones at all radii and oscillating ones at three radii. Lighter
++black holes, bald or hairy, have one or two growing modes. The hairy ones obey the first law with the Wald entropy
+ and are saddle points with, apart from a short segment of the branch, a single
+ unstable direction.
+ 
+@@ -5619,37 +6096,47 @@
+ vanishing far-field coefficients, $a_0 = b_0 = 0$, because the torsion has a
+ finite range, and near-horizon coefficients of a few per cent, which a fit with
+ one or two terms of the continued fractions reproduces to $10^{-3}$. Their shadows
+-differ from Schwarzschild by $-6.5$ to $+3.1$ per cent, within the bounds of the
+-Event Horizon Telescope for Sgr A$^*$. Placing such hair at the mass of Sgr A$^*$,
+-however, would make all lighter black holes unstable. The stability of stellar
+-black holes requires $g_1 \lesssim 10^{75}$ in the modified theory, and then all
++differ from Schwarzschild by $-6.5$ to $+3.1$ per cent. This is within one
++standard deviation of the bound of the Event Horizon Telescope for Sgr A$^*$ with
++the Keck mass, and of the bound with the VLTI mass except for deviations above
++$+1$ per cent. Placing such hair at the mass of Sgr A$^*$,
++however, would make all lighter black holes unstable. If the lightest observed
++black holes are Schwarzschild black holes and stable, the modified theory needs
++$g_1 \lesssim 10^{75}$ at its example couplings, and then all
+ astrophysical black holes are bald. The parametrised framework thus provides the
+ interface between these theories and the observations, and the field equations
+ add what a parametrised metric cannot show, the stability of the black hole it
+ describes.
+ 
+ \medskip
+-What do these results mean for CCGG? Its cosmological sector is viable. It has a
+-stable vacuum, which is linearly stable at all wavelengths where computed and
+-returns from perturbations of moderate size in the nonlinear homogeneous equations,
+-and in vacuum B the torsion supplies a positive dark energy. The tachyon of flat
+-spacetime does no harm locally, since with $g_1 \gtrsim 10^{120}$ its mass is of the
+-order of the present Hubble rate. Its strong-field sector fails as far as it is
++What do these results mean for CCGG? Its cosmological sector passes the tests
++made here. Vacuum B and torsion-free de Sitter space are candidates for the
++late-time vacuum. They are stable against homogeneous perturbations, their plane
++waves grew by less than a factor three at all wavenumbers computed, they return from perturbations of
++moderate size in the nonlinear homogeneous equations, and in vacuum B the torsion
++supplies a positive dark energy. Vacuum B is thus free of the gradient instability
++that the torsionful de Sitter solution of a related theory has \cite{NikiforovaDamour2018}. Open are their evolution in the presence of
++matter, their nonlinear stability against inhomogeneous perturbations, and the
++role of their ghosts. The tachyon of flat
++spacetime does no harm locally, since with $g_1 \gtrsim 10^{120}$ its mass is at most
++of the order of the present Hubble rate. Its strong-field sector fails as far as it is
+ known. Black holes exist, the Schwarzschild-de Sitter metrics and branches with
+ torsion hair, but every one computed is unstable. For black holes much smaller than
+ the Hubble radius the growth rates are fixed by the surface gravity, so that no
+ value of $g_1$ removes them. A black hole embedded in vacuum B, the vacuum of CCGG
+-below $\lambda_c$, exists at $g_3 = 10\,\Mp^2$. Near its horizon it is a Schwarzschild
+-black hole with a boosted connection, and it inherits the instability of the small
+-Schwarzschild black hole. It is therefore not the end state of that instability. At
++below $\lambda_c$, exists at $g_3 = 10\,\Mp^2$. Its radial modes, computed directly
++along the branch, contain the complex growing mode of the small Schwarzschild black
++hole, which grows faster with the hair. Near its horizon this black hole is a
++Schwarzschild black hole with a boosted connection. It is therefore not the end
++state of that instability. At
+ the sample coupling such a black hole has not been found, and if it exists in the
+ same form, it is expected to be unstable for the same reason. In quadratic gravity
+ non-Schwarzschild black holes appear at the onset of the corresponding instability
+ \cite{LPPS2015}. In CCGG the end state is not known. A stable black hole of CCGG would
+ have to differ from Schwarzschild in the neighbourhood of its horizon by more than a
+ boost of the connection, and none has been found. As far as computed, CCGG with the
+-quadratic terms used here is ruled out by the existence of long-lived black holes,
+-for every torsion coupling examined. The modified theory passes this test for
++quadratic terms used here is in conflict with the existence of long-lived black
++holes, for every torsion coupling examined. The modified theory passes this test for
+ $g_1 \lesssim 10^{75}$, at the price of ghosts in a flat vacuum that, unlike de Sitter
+ space, does not damp them.
+ 
+@@ -5877,7 +6364,7 @@
+ which is \eq{eq:Ricanti} with $\nu = \rho$ and $\mu = \sigma$.
+ 
+ %---------------------------------------------------------------------
+-% \input{sC_comparison}   % deleted at the author's request (V101, tag at L4607)
++% \input{sC_comparison}   % deleted at the author's request (V101, tag at L4607); file removed in V12, see tag V11
+ %---------------------------------------------------------------------
+ \section{Methods and checks}
+ \label{app:checks}
+@@ -5885,9 +6372,16 @@
+ This appendix summarises how the results of the paper were obtained and how they
+ were checked. Every result is produced by a script that names, in its header,
+ the place in the paper it serves, its method and the command that runs it. The
+-scripts and their intermediate data are available on request, together with an
+-index that lists the script behind each result.
+-% V11 review item 6: replace by the address of the public code repository once it exists
++scripts, their intermediate data and an index that lists the script behind each
++result are publicly available under the MIT licence at
++\url{https://github.com/DavidVasak/ccgg-semiclassical-vacua}. Four benchmark results, the
++plane-wave gain of Table~\ref{tab:planewavesvd}, a real and a complex growth rate of
++small black holes (Sec.~\ref{sec:hairy}) and the static zero mode behind $M_*$
++(\eq{eq:Mstar}), are recomputed from the scripts alone by a single command, which
++starts from the Maple derivations, deletes all stored intermediate results and
++compares the outcome with the expected values. A file that accompanies the code
++lists for each benchmark the inputs, the numerical settings, the tolerance tests
++and the expected output. Together they take about two minutes.
+ 
+ \subsection{Tools}
+ 
+@@ -6002,7 +6496,6 @@
+ reproduces the ghosts found independently from the kinetic matrix after the
+ constraints are solved.
+ 
+-% NEW 14 Dec 2026 (V11-T13), for the author's review
+ \paragraph{Propagator residues.} The exchange amplitude of Sec.~\ref{sec:modflat}
+ was computed from the quadratic Lagrangian of all 40 field components around flat
+ spacetime. Averaged over a plane wave it gives a Hermitian $40\times40$ matrix
+@@ -6020,6 +6513,113 @@
+ equivalent of general relativity give exactly the graviton, two healthy states of
+ helicity $\pm2$, as they must.
+ 
++% V12 (referee report on V11, comment M4)
++\paragraph{Proof of Proposition~\ref{prop:nogo}.} The proof uses only the spin-2
++part of $\mathcal{O}(k)$. All steps are done in closed form in
++\texttt{code/mod/nogo\_spin2.mpl}. Residues are normalised so that a healthy scalar
++field, $L = \frac12(\partial\phi)^2 - \frac12m^2\phi^2$, has the residue $+1$.
++
++\medskip
++Firstly, the spin-2 part depends on the torsion couplings only through
++$g_{\mathrm t}$. In the rest frame, $k = (\omega, 0, 0, 0)$ and $k^2 = \omega^2$, the
++multiplet $2a$ is a single component, the rotation part of the connection with a
++symmetric traceless pair of spatial indices, and its block is
++$4g_1k^2 + 2\Mp^2 - g_{\mathrm t}$. The multiplet $2b$ couples the metric component
++$h_{xy}$ to the boost part $w_{0(xy)}$ of the connection,
++\begin{equation}
++  a(2b) = \begin{pmatrix} g_{\mathrm t}\,k^2 & \mathrm{i}\left(2\Mp^2 - g_{\mathrm t}\right)\omega \\
++  -\mathrm{i}\left(2\Mp^2 - g_{\mathrm t}\right)\omega & -4g_1k^2 - 2\Mp^2 + g_{\mathrm t} \end{pmatrix} .
++  \label{eq:a2b}
++\end{equation}
++The coefficients of $\omega^2$ are the kinetic coefficients, $g_{\mathrm t}$ for the
++metric, $-4g_1$ for the boost part and $+4g_1$ for the rotation part. The torsion
++terms contain no derivative of the connection and cannot change the last two.
++
++\medskip
++Secondly, every spin-2 source is conserved. The gauge vectors, the translations
++$\xi^i$ and the local Lorentz rotations $\lambda_{ij}$, are a vector and an
++antisymmetric tensor. They carry spin and helicity at most 1 and have no component
++in the spin-2 blocks, which we also verified directly. A further gauge symmetry at
++special couplings would be a null vector of $\mathcal{O}(k)$ for every $k$, and its
++helicity-2 part would be a null vector of the helicity-2 block $\mathcal{O}_2$ for
++every $k$. With the unit vectors $e_t$, $e_x$, $e_y$, $e_z$ along the axes,
++$k = (k_0, 0, 0, k_z)$ and $e_\pm = (e_x \pm \mathrm{i}e_y)/\sqrt2$, the block acts on
++the vierbein component $e_+e_+$ and the connection components
++$(e_+\wedge e_t)\,e_+$ (boost part) and $(e_+\wedge e_z)\,e_+$ (rotation part), and
++\begin{equation}
++  \det\mathcal{O}_2 = -\tfrac14\,k^2\left(4g_1k^2 + 2\Mp^2 - g_{\mathrm t}\right)
++  \left(2g_1g_{\mathrm t}k^2 + \Mp^2\left(2\Mp^2 - g_{\mathrm t}\right)\right) .
++  \label{eq:detO2}
++\end{equation}
++For $g_1 \neq 0$ the first bracket is not identically zero, and the second would
++need $g_{\mathrm t} = 0$ and $g_{\mathrm t} = 2\Mp^2$ at once. The poles and residues
++of the spin-2 blocks are therefore physical for every coupling with $g_1 \neq 0$,
++also where the spin-1 and spin-0 sectors change their structure.
++
++\medskip
++Thirdly, the massive poles. The two rest-frame blocks give the masses
++(\ref{eq:spectrummod}) and the residues
++\begin{equation}
++  \mathrm{Res}_{2a} = \frac{1}{4g_1} , \qquad
++  \mathrm{Res}_{2b} = -\frac{\Mp^4 + 4g_1^2m_{2b}^2}{4g_1\Mp^4} .
++  \label{eq:res2}
++\end{equation}
++For a real mass the second has the sign of $-g_1$. The helicity-2 block gives
++residues of the same signs at every momentum on the mass shell. With
++$m_{2b}^2 = 2\Mp^2m_{2a}^2/g_{\mathrm t}$ and $m_{2a}^2 = (g_{\mathrm t} - 2\Mp^2)/4g_1$
++there are four cases.
++\begin{itemize}
++\item $g_1 > 0$, $g_{\mathrm t} < 2\Mp^2$. Then $m_{2a}^2 < 0$, and $2a$ is a tachyon.
++\item $g_1 > 0$, $g_{\mathrm t} > 2\Mp^2$. Then $m_{2a}^2 > 0$ and $m_{2b}^2 > 0$, and the
++  residue of $2b$ is negative, so $2b$ is a ghost.
++\item $g_1 < 0$, $g_{\mathrm t} < 2\Mp^2$. Then $m_{2a}^2 > 0$ with the residue
++  $1/4g_1 < 0$, and $2a$ is a ghost.
++\item $g_1 < 0$, $g_{\mathrm t} > 2\Mp^2$. Then $m_{2a}^2 < 0$, and $2a$ is a tachyon.
++\end{itemize}
++At $g_{\mathrm t} = 0$ the $2b$ pole is absent, and the first or the third case
++applies.
++
++\medskip
++Fourthly, the line $g_{\mathrm t} = 2\Mp^2$. There
++\begin{equation}
++  \mathcal{O}_2 = k^2\,\mathrm{diag}\left(\Mp^2, -2g_1, 2g_1\right)
++  \label{eq:O2line}
++\end{equation}
++in the basis above, for every $k$. A source $J = (J_1, J_2, J_3)$ of helicity 2
++gives the amplitude
++$W = \left(\lvert J_1\rvert^2/\Mp^2 - \lvert J_2\rvert^2/2g_1 + \lvert J_3\rvert^2/2g_1\right)/k^2$.
++These are three massless states of helicity 2, of which one has negative norm for
++either sign of $g_1$, the boost part for $g_1 > 0$ and the rotation part for
++$g_1 < 0$. Since no gauge vector has helicity 2, the source is conserved. This
++completes the proof.
++
++\paragraph{Map to the couplings of Lin, Hobson and Lasenby.} Ref.~\cite{Lin2019}
++writes the general parity-even Lagrangian with an Einstein-Cartan coupling
++$\lambda_{\mathrm{LHL}}$, curvature-squared couplings $r_1, \dots, r_5$ and
++torsion-squared couplings $t_1, t_2, t_3$ (their Eq.~(49)), with the same signature
++and curvature and with the torsion $T = -2S$. Comparing term by term,
++\begin{align}
++  & \lambda_{\mathrm{LHL}} = \frac{\Mp^2}{2} , \quad
++  r_1 = r_2 = 2r_3 = -\frac{g_1}{2} , \quad r_4 = r_5 = 0 , \nonumber\\
++  & t_1 = \frac{g_{\mathrm t} - 2\Mp^2}{4} , \quad
++  t_2 = \frac{g_{\mathrm a} + \Mp^2}{2} , \quad
++  t_3 = \frac{g_{\mathrm v} + 4\Mp^2}{8} .
++  \label{eq:LHLmap}
++\end{align}
++The $t_i$ vanish together for the teleparallel equivalent of General Relativity,
++$\Upsilon = \Mp^2/2$, so they measure the distance from it. With this map the masses
++of their generic case (their Eq.~(58)) are exactly \eq{eq:spectrummod}, and their
++no-ghost conditions (their Eq.~(59)) have the signs of our residues wherever the
++squared mass is positive, which we checked at 400 random coupling points. Their
++special (critical) cases, in which extra gauge symmetries can appear, are in our
++couplings $g_{\mathrm t} = 2\Mp^2$ ($t_1 = 0$), $g_{\mathrm a} = -\Mp^2$ ($t_2 = 0$),
++$g_{\mathrm v} = -4\Mp^2$ ($t_3 = 0$), $g_{\mathrm s} = 0$ ($t_1 + t_2 = 0$),
++$g_{\mathrm t} + \alpha_3 = 0$ ($t_1 + t_3 = 0$), $g_{\mathrm t} = 0$
++($t_1 + \lambda_{\mathrm{LHL}} = 0$) and $g_{\mathrm v} = 0$
++($t_3 = \lambda_{\mathrm{LHL}}$). Their conditions on the $r_i$ never hold for
++$g_1 \neq 0$. Of these surfaces only $g_{\mathrm t} = 2\Mp^2$ and $g_{\mathrm t} = 0$
++touch the spin-2 sector, and both are covered by the proof above.
++
+ \paragraph{Nonlinear homogeneous evolution.} For Sec.~\ref{sec:ghosts} the field
+ equations were written for a general homogeneous tetrad and connection, 30
+ dynamical variables and 10 constraints after gauge fixing
+@@ -6462,6 +7062,32 @@
+ and symmetric and $B_a$ real and antisymmetric. Since $E$ is conserved, the
+ average equals its value at any time.
+ 
++\paragraph{Reduced kinetic matrix.} The entries (\ref{eq:kindS}) and
++(\ref{eq:kinB}) were obtained as follows. For spin 2 and spin 1 we perturbed one
++component of each multiplet, as for the masses (\ref{eq:dSlines}) and
++(\ref{eq:ABaniso}). Spin 2 has the metric perturbation $h_{12} = h_{21}$ and the
++symmetric parts of the boost and rotation components of the connection,
++$w_{0(12)}$ and $W_{(12)}$. Spin 1 has the antisymmetric parts $w_{0[12]}$ and
++$W_{[12]}$ and two time components of the connection, $w_{030}$ and $w_{120}$,
++which have no time derivative and are the multipliers. The Lagrangian density of
++the full theory, expanded to second order and divided by $a^3$, has constant
++coefficients. Its Hessian in the velocities gives $A$, its mixed Hessian in
++multipliers and velocities $E$, and its Hessian in the multipliers $D$. On de Sitter
++space $D = \mathrm{diag}(4g_1H^2 - \frac12g_3,\; g_3 - 4g_1H^2)$ for spin 1, so that
++the entries of $A_r = A - E^{\mathrm T}D^{-1}E$ have poles where a multiplier
++block vanishes, and these are the places where their signs change. Spin 2 has no
++multiplier, and $A$ is the matrix of \eq{eq:kindS} directly. For spin 0 we
++perturbed the reduced action $\int na^3\mathcal{L}\,\mathrm{d}t$ of \eq{eq:Lred} by
++$n = 1 + \nu$, $\Hw = W + w$ and $y = z$, at fixed $a$. A shift of time
++$t \to t + \xi(t)$ changes $\delta a/a$ by $H\xi$, so that $\delta a = 0$ fixes this
++freedom, and the equation of $a$ follows from the others by the Noether identity
++(\ref{eq:noetherflrw}). The lapse perturbation $\nu$ is then the multiplier, with
++$D = -\frac32H^2(4g_1H^2 - g_3)$ on de Sitter space. On the vacua A and B we
++eliminated $\lambda$ by $H^2 = \kappa$ and $g_1$ by \eq{eq:Pc} with $y = 0$. At the
++points of Table~\ref{tab:ghosts} the numbers of negative entries agree with the
++energy signs where the multiplets oscillate. The calculation is
++\texttt{code/cosmo/ghost\_kinetic.mpl}.
++
+ \paragraph{Mode content.} The content of the modes in Fig.~\ref{fig:content} was
+ obtained from the null vectors of $M(\sigma)$ at the exponents
+ $\sigma = \sqrt{-m^2}$ of Minkowski spacetime. From each null vector we computed
+@@ -6489,7 +7115,8 @@
+ 
+ \begin{table}[p]
+ \centering\small
+-\begin{tabular}{>{\raggedright}p{1.5cm}>{\raggedright}p{4.6cm}>{\raggedright}p{2.0cm}>{\raggedright\arraybackslash}p{5.6cm}}
++\setlength{\tabcolsep}{4pt}
++\begin{tabular}{>{\raggedright}p{1.5cm}>{\raggedright}p{4.9cm}>{\raggedright}p{2.0cm}>{\raggedright\arraybackslash}p{6.0cm}}
+ \toprule
+ symbol & formula & sample value & meaning \\
+ \midrule
+@@ -6525,7 +7152,7 @@
+ $g_{\mathrm v}$ & $g_3 + 3\alpha_3$ & $-3\Mp^2$ & weight of the vector torsion \\
+ $\lambda_c$, $\lambda_\kappa$ & $3(4\Mp^2 + g_{\mathrm v})/16g_1$, $3(4\Mp^2 + g_{\mathrm v})^2/64\Mp^2g_1$ & $0.1875$, $0.047\,\Mp^2$ & thresholds with $g_3 \to g_{\mathrm v}$ \\
+ $r_b$, $M_b$ & numerical, $4\pi\Mp^2r_b$ & $0.804\,\Mp^{-1}$, $10.1\,\Mp$ & hair appears ($\lambda = 0$) \\
+-$r_*$, $M_*$ & numerical, $4\pi\Mp^2r_*$ & $3.31\,\Mp^{-1}$, $41.5\,\Mp$ & Schwarzschild stable above \\
++$r_*$, $M_*$ & numerical, $4\pi\Mp^2r_*$ & $3.31\,\Mp^{-1}$, $41.5\,\Mp$ & Schwarzschild without growing radial mode found above \\
+ \bottomrule
+ \end{tabular}
+ \caption{Constants and thresholds. Numerical values are at the sample couplings
+@@ -6948,7 +7575,14 @@
+ central differences of $M$ and $S_{\mathrm W}$ between neighbouring points. The
+ entropy at equal mass was obtained by integrating $\mathrm{d}M/T_H$ along the
+ branch with a monotone cubic interpolation in $\chi$, which avoids the cancellation
+-between the two terms of (\ref{eq:Wald}).
++between the two terms of (\ref{eq:Wald}). The mass is read off from a least-squares
++fit of the far field, a constant plus the Yukawa tails of the three massive
++multiplets, on $r_h + 4 \le r \le r_h + 10$. For the error estimate of
++Sec.~\ref{sec:wald} the fit was repeated on $r_h + 3$ and $r_h + 6$ to $r_h + 10$
++and with a fourth Yukawa rate, and the interpolation with a cubic spline and an
++Akima spline. Two of the 28 points of the branch, whose outer integration did not
++reproduce the stored mass to $10^{-5}$ when repeated, were left out of this
++estimate.
+ 
+ \paragraph{Full homogeneous system.} For Sec.~\ref{sec:ghosts} we wrote the
+ Lagrangian of CCGG for a homogeneous but otherwise general tetrad $e^i{}_\mu(t)$ and
+@@ -7265,11 +7899,12 @@
+ \begin{itemize}
+ \item Helicity $\pm2$ contains the shear of the frame across $z$ and the
+   corresponding boost and rotation parts of the connection, three variables per block
+-  and no constraint.
++  and no constraint. Its kinetic matrix is that of spin 2 in \eq{eq:kindS}, with
++  one negative direction, the boost part.
+ \item Helicity $\pm1$ contains the shift $h^a{}_0$ ($a = 1, 2$), the boost parts
+   $w_{0a3}$ and $w_{03a}$, two rotation parts, and the time components $w_{0a0}$ and
+   $w_{a30}$, seven variables per block. The spin-1 ghost of Sec.~\ref{sec:ghosts}
+-  lives here.
++  lives here, together with the helicity-1 part of the spin-2 ghost direction.
+ \item The parity-even block of helicity 0 contains the lapse $h^0{}_0$, one scalar
+   part of the spatial frame, the boost parts $w_{033}$ and $w_{011} + w_{022}$, one
+   rotation part, and the time component $w_{030}$, six variables.
+@@ -7375,16 +8010,61 @@
+ like a Newtonian potential sourced by the waves, $\propto 1/p^2$, while the wave as a
+ whole decays.
+ 
+-In helicity $\pm1$ and in both blocks of helicity 0 two of the waves have phase
+-velocities $1 \pm O((H/p)^{1/2})$, nearly equal deep inside the Hubble radius. Their
+-eigenvectors are then nearly parallel, and a start vector computed at fixed $x_0$ is
+-not exactly one wave. The two parts beat against each other, and the amplitude rises
+-during the first Hubble time before it decays. For the parity-odd block on
+-torsion-free de Sitter space ($H = 3/8\,\Mp$) the largest factor is 1.61, 4.18, 6.97
+-and 12.4 for $x_0 = 100$, 1000, 3000 and $10^4$, close to $0.13\,x_0^{1/2}$. A growth
+-rate would instead give a factor that grows exponentially with a power of $x_0$. After the first
+-Hubble time no wave grows by more than 13\,\% in any block and on any background, and
+-this small rise is the lapse near horizon crossing in the longitudinal gauge.
++\paragraph{The evolution map and its weights.} A single wave started at $x_0$ is
++not a bound on the evolution, since a general perturbation is a superposition of
++waves. We therefore integrate a complete basis of the constraint surface at $x_0$,
++$d$ vectors for a block with $d$ free data, and form the matrix $Z(x)$ of the evolved
++vectors. The largest growth of any initial perturbation is the largest singular
++value $G(x)$ of $Z(x)$, once the basis is orthonormal at $x_0$ in the chosen measure
++and the evolved vectors are measured in the same way at $x$. We use
++\begin{equation}
++  \lVert z\rVert_x^2 = \sum_i d_i(x)^2\left(\lvert Y_i\rvert^2
++  + \frac{\lvert\dot Y_i\rvert^2}{p^2 + H^2}\right) ,
++  \label{eq:pwnorm}
++\end{equation}
++with $d_i = x$ for the components with a gradient along the wave vector and $d_i = 1$
++for the others. This is the measure of the computations (script
++\texttt{code/cosmo/planewave\_svd.py}, norm \texttt{phys}). Constant factors for the frame
++and the connection components, such as their kinetic coefficients $g_3$ and $g_1$
++(\ref{eq:kindS}), would change $G$ at most by the factor $(g_1/g_3)^{1/2} \approx 1.8$ at
++the sample couplings, and not its dependence on $x_0$. The
++components with $d_i = x$ are the frame components and the connection components
++$w_{ija}$ with a transverse last index, $a = 1, 2$. Those with $d_i = 1$ are
++$w_{ij3}$ and $w_{ij0}$. In helicity $\pm1$ these are the boost part $w_{0a3}$, the
++rotation part $\Pi_{a3}$ and the multipliers $w_{0a0}$, $w_{a30}$, in the
++parity-odd block of helicity 0 the rotation part $\Pi_{33}$ and the multiplier
++$w_{120}$, in the parity-even block $w_{033}$ and $w_{030}$. The weights follow from
++the field strengths. The curvature contains $\partial_z w_{ija}$ for a transverse
++index $a$, but $w_{ij3}$ and $w_{ij0}$ enter only through $\partial_t$ and without
++derivatives, and the torsion contains $\partial_z h$. In the language of
++partial differential equations, the components carry different orders, the
++Douglis-Nirenberg weights of the system.
++
++\medskip
++With the measure (\ref{eq:pwnorm}) $G$ stays below 3 on all five backgrounds and
++does not grow with $x_0$ (Table~\ref{tab:planewavesvd}). With equal weights,
++$d_i = 1$ for all components, the same integrations give $G \approx 0.95\,x_0$ in
++the parity-odd block of helicity 0 and $G \approx 0.19\,x_0$ in helicity $\pm1$ on
++de Sitter space with $H = 3/8$, e.g.\ $G = 2850$ for $x_0 = 3000$, also with the
++multipliers left out of the measure. The reason is seen in the matrix of the system
++at high frequency. In scaled variables $(D\,Y, D\,\dot Y/p)$ with $D = \mathrm{diag}(d_i)$,
++the matrix $A$ restricted to the constraint surface and divided by $p$ has
++eigenvalues near $\pm\mathrm{i}$. With equal weights two of its eigenvectors in
++helicity $\pm1$ and $0$ become parallel as $x \to \infty$. The condition number of
++the matrix of eigenvectors grows like $3\,x^{1/2}$, from 95 at $x = 10^2$ to 3020 at
++$x = 10^5$. This is the signature of two coalescing eigenvectors, a Jordan block,
++split by terms of relative order $1/x$, which produce the apparent frequency
++splitting of order $(Hp)^{1/2}$. The two eigenvectors differ mainly in the
++transverse components, which the equal weights make smaller by $x^{-1/2}$. With the
++weights $d_i$ the condition number stays between 4 and 130 for all $x$ up to $10^6$
++on all backgrounds, the eigenvalues are separated by amounts of order $H/p$, and
++their real parts are negative, between $-0.6H$ and $-2.5H$. In these variables the
++high-frequency system is diagonalisable with a bounded condition number at every $x$
++computed, the numerical signature of strong hyperbolicity, so that a bound uniform in
++the wavenumber is what one expects. A proof of either is open. The single-wave
++transient of $0.13\,x_0^{1/2}$ and the growth $G \propto x_0$ with equal weights are
++thus properties of the measure. The frozen growth rate $\propto(Hp)^{1/2}$ mentioned
++below has the same origin.
+ 
+ The longitudinal gauge degenerates as $x \to 0$, because it needs $k \neq 0$. It is
+ used for $x \geq 0.3$. The flat gauge contains a fast spurious direction at large
+@@ -7737,9 +8417,58 @@
+ \bibitem{Wald1993} R.~M.~Wald, Phys.\ Rev.\ D \textbf{48}, R3427 (1993).
+ 
+ \bibitem{IyerWald1994} V.~Iyer and R.~M.~Wald, Phys.\ Rev.\ D \textbf{50}, 846 (1994).
++\bibitem{NRR2009} V.~Nikiforova, S.~Randjbar-Daemi and V.~Rubakov, \emph{Infrared
++  modified gravity with dynamical torsion}, Phys.\ Rev.\ D \textbf{80}, 124050 (2009),
++  arXiv:0905.3732.
++\bibitem{NRR2017} V.~Nikiforova, S.~Randjbar-Daemi and V.~Rubakov,
++  \emph{Self-accelerating Universe in modified gravity with dynamical torsion},
++  Phys.\ Rev.\ D \textbf{95}, 024013 (2017), arXiv:1606.02565.
++\bibitem{Nikiforova2017} V.~Nikiforova, \emph{On the stability of self-accelerating
++  Universe in modified gravity with dynamical torsion}, Int.\ J.\ Mod.\ Phys.\ A
++  \textbf{32}, 1750137 (2017), arXiv:1705.00856.
++\bibitem{Nikiforova2018} V.~Nikiforova, \emph{Stability of self-accelerating Universe
++  in modified gravity with dynamical torsion: the case of small background torsion},
++  Int.\ J.\ Mod.\ Phys.\ A \textbf{33}, 1850039 (2018), arXiv:1711.03718.
++\bibitem{NikiforovaDamour2018} V.~Nikiforova and T.~Damour, \emph{Infrared modified
++  gravity with propagating torsion: instability of torsionfull de Sitter-like
++  solutions}, Phys.\ Rev.\ D \textbf{97}, 124014 (2018), arXiv:1804.09215.
++\bibitem{DamourNikiforova2019} T.~Damour and V.~Nikiforova, \emph{Spherically
++  symmetric solutions in torsion bigravity}, Phys.\ Rev.\ D \textbf{100}, 024065
++  (2019), arXiv:1906.11859.
++\bibitem{NikiforovaDamour2020} V.~Nikiforova and T.~Damour, \emph{Black holes in
++  torsion bigravity}, Phys.\ Rev.\ D \textbf{102}, 084027 (2020), arXiv:2007.08606.
++\bibitem{Nikiforova2021} V.~Nikiforova, \emph{Spherically symmetric perturbations of a
++  Schwarzschild black hole in torsion bigravity}, Phys.\ Rev.\ D \textbf{104}, 024032
++  (2021), arXiv:2103.11156.
++\bibitem{Nikiforova2022} V.~Nikiforova, \emph{Perturbations of a Schwarzschild black
++  hole in torsion bigravity}, Phys.\ Rev.\ D \textbf{105}, 064060 (2022),
++  arXiv:2201.02259.
++\bibitem{VeloZwanziger1969a} G.~Velo and D.~Zwanziger, \emph{Propagation and quantization
++  of Rarita-Schwinger waves in an external electromagnetic potential}, Phys.\ Rev.\
++  \textbf{186}, 1337 (1969).
++\bibitem{VeloZwanziger1969b} G.~Velo and D.~Zwanziger, \emph{Noncausality and other
++  defects of interaction Lagrangians for particles with spin one and higher}, Phys.\
++  Rev.\ \textbf{188}, 2218 (1969).
++\bibitem{FabbriTecchiolli2019} L.~Fabbri and M.~Tecchiolli, \emph{Restrictions on
++  torsion-spinor field theory}, Mod.\ Phys.\ Lett.\ A \textbf{34}, 1950311 (2019),
++  arXiv:1811.12060.
++\bibitem{YoNester2002} H.-J.~Yo and J.~M.~Nester, \emph{Hamiltonian analysis of
++  Poincar\'e gauge theory: higher spin modes}, Int.\ J.\ Mod.\ Phys.\ D \textbf{11},
++  747 (2002), arXiv:gr-qc/0112030.
++\bibitem{HuangZhangGuo2008} C.-G.~Huang, H.-Q.~Zhang and H.-Y.~Guo, \emph{Cosmological
++  solutions with torsion in a model of de Sitter gauge theory of gravity}, JCAP
++  \textbf{0810}, 010 (2008), arXiv:0801.0905.
++\bibitem{HuangMa2009} C.-G.~Huang and M.-S.~Ma, \emph{De Sitter spacetimes with torsion in
++  the model of dS gauge theory of gravity}, Phys.\ Rev.\ D \textbf{80}, 084033 (2009),
++  arXiv:0906.2837.
++\bibitem{JacobsonMohd2015} T.~Jacobson and A.~Mohd, \emph{Black hole entropy and
++  Lorentz-diffeomorphism Noether charge}, Phys.\ Rev.\ D \textbf{92}, 124010 (2015),
++  arXiv:1507.01054.
+ 
+ \bibitem{HollandsWald2013} S.~Hollands and R.~M.~Wald, Commun.\ Math.\ Phys.\
+   \textbf{321}, 629 (2013).
++\bibitem{HollandsWald2015} S.~Hollands and R.~M.~Wald, \emph{Quantum fields in curved
++  spacetime}, Phys.\ Rep.\ \textbf{574}, 1 (2015).
+ 
+ \bibitem{GregoryLaflamme1993} R.~Gregory and R.~Laflamme, Phys.\ Rev.\ Lett.\
+   \textbf{70}, 2837 (1993).

@@ -1,0 +1,17 @@
+Warning, (in anonymous procedure) `l` is implicitly declared local
+|static_torsionfree.mpl:17|
+Warning, (in anonymous procedure) `m` is implicitly declared local
+|static_torsionfree.mpl:18|
+Warning, (in anonymous procedure) `s` is implicitly declared local
+|static_torsionfree.mpl:20|
+Warning, (in anonymous procedure) `i` is implicitly declared local
+|static_torsionfree.mpl:23|
+Warning, (in Y) `k` is implicitly declared local |static_torsionfree.mpl:25|
+Warning, (in Y) `j` is implicitly declared local |static_torsionfree.mpl:25|
+Warning, (in Y) `i` is implicitly declared local |static_torsionfree.mpl:25|
+Warning, (in E) `k` is implicitly declared local |static_torsionfree.mpl:26|
+E^t_t - (E.a) = 0
+E^r_r - (E.b) = 0
+E^th_th - (E.c) = 0
+difference of the first two, factorised: 2*(diff(G(r),r)*F(r)+diff(F(r),r)*G(r))*(Mp^2*F(r)*G(r)^3*r-2*F(r)*diff(G(r),r)*g1+2*G(r)*diff(F(r),r)*g1)/r^2/F(r)^2/G(r)^6
+Schwarzschild-de Sitter: E^t_t = 0, E^r_r = 0, E^th_th = 0

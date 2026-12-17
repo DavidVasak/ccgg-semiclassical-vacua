@@ -1,0 +1,7 @@
+== q0g3=2 H=0.4629  max Re sigma (non-gauge) = -0.4629
+   spin-1 oscillating sigma: []
+  random eps=0.1  start dH=+5.42e-02 sh2=1.54e-02 dSS=-2.63e-02 | end t=80 dH=-3.8e-13 sh2=0.0e+00 dSS=+1.2e-23 cons=3e-12 -> back
+  random eps=0.3  start dH=-1.80e-01 sh2=1.29e-01 dSS=-2.02e-02 | end t=1 dH=-1.2e+00 sh2=8.3e+00 dSS=+3.3e-01 cons=4e-11 -> LEAVES (blow-up)
+  random eps=1    start dH=-5.00e-01 sh2=2.22e+00 dSS=+9.08e-01 | end t=0 dH=+1.6e+00 sh2=4.4e+01 dSS=+1.3e+01 cons=2e-08 -> LEAVES (blow-up)
+  random eps=2    start dH=+2.59e+00 sh2=6.52e+01 dSS=-9.33e-01 | end t=0 dH=+2.0e+00 sh2=3.5e+01 dSS=+1.7e+01 cons=3e-08 -> LEAVES (blow-up)
+  random eps=3    start dH=+3.30e-01 sh2=5.79e+00 dSS=-3.54e-01 | end t=80 dH=-5.7e-14 sh2=0.0e+00 dSS=+3.4e-26 cons=5e-11 -> back
